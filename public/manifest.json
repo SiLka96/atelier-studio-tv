@@ -1,0 +1,26 @@
+{
+  "name": "Atelier Studio",
+  "short_name": "atelier",
+  "description": "Calm, luminous ambient wallpaper and art studio for large displays.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#EAE7E1",
+  "theme_color": "#EAE7E1",
+  "categories": ["lifestyle", "entertainment", "photo"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

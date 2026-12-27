@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EAE7E1">
+  <title>atelier — Studio Backdrop &amp; Light</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="tv-body">
+  <canvas id="studio-canvas"></canvas>
+
+  <div id="media-stage" class="media-stage">
+    <div class="media-stage-inner">
+      <div class="media-empty" id="media-empty">
+        <h2 id="media-empty-title">Фото и видео не загружены</h2>
+        <p id="media-empty-sub">Откройте пульт на смартфоне по QR, чтобы передать файлы по Wi-Fi.</p>
+      </div>
+      <img id="media-img" class="is-hidden" alt="Studio backdrop media">
+      <video id="media-video" class="is-hidden" autoplay loop muted playsinline></video>
+    </div>
+  </div>
+
+  <!-- Teleprompter Stage Overlay -->
+  <div id="teleprompter-stage" class="teleprompter-stage" aria-hidden="true">
+    <div class="teleprompter-eyeline"></div>
+    <div class="teleprompter-scroller" id="teleprompter-scroller">
+      <p class="teleprompter-text" id="teleprompter-text">Добро пожаловать в телесуфлёр Atelier.
+
+Откройте пульт на смартфоне, чтобы отправить сценарий, настроить размер шрифта, включить зеркало для стекла и управлять плавной прокруткой.</p>
+    </div>
+  </div>
+
+  <div class="grain-overlay" id="grain-overlay" aria-hidden="true"></div>
+  <div class="sleep-dim-overlay" id="sleep-dim-overlay" aria-hidden="true"></div>
+
+  <!-- Level 1: Clean Primary Home Hub -->
+  <main class="tv-home" id="tv-home">
+    <header class="tv-topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">atelier</span>
+        <span class="brand-badge" id="brand-badge">STUDIO</span>
+      </div>
+      <div class="topbar-actions" id="topbar-actions">
+        <button type="button" id="more-open-btn" class="glass-pill-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span id="more-open-label">Ещё</span>
+          <span class="more-badge-sub" id="more-badge-sub">+4 режима · 26 сцен</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="glass-pill-btn pill-icon-only" title="Сменить тему" aria-label="Сменить тему">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="qr-open-btn" class="glass-pill-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+            <path d="M14 14h3v3h-3zM20 14v3M14 20h6"/>
+          </svg>
+          <span id="qr-btn-label">Пульт</span>
+          <span class="status-dot" id="remote-dot"></span>
+          <span class="status-label" id="remote-status-text">Подключить</span>
+        </button>
+
+        <button type="button" id="pro-pill-btn" class="glass-pill-btn pro-cta-pill">
+          <span class="pro-check-dot is-hidden" id="pro-check-dot"></span>
+          <span id="pro-pill-label">✦ Atelier Pro · 7 дней бесплатно</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="mode-grid" id="mode-grid" aria-label="Основные режимы студии"></section>
+
+    <footer class="tv-bottom">
+      <div class="quick-strip" id="quick-strip" aria-label="Быстрый старт"></div>
+      <div class="tv-remote-hint" id="tv-remote-hint">
+        <span class="tv-hint-item"><span class="keycap">◀ ▶ ▲ ▼</span><span id="hint-arrows-label">Выбор</span></span>
+        <span class="tv-hint-item"><span class="keycap">OK</span><span id="hint-ok-label">Открыть</span></span>
+        <span class="tv-hint-item"><span class="keycap" id="hint-back-key">Назад</span><span id="hint-back-label">Меню / Назад</span></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Live auto-hiding HUD -->
+  <div class="hud-autohide-badge" id="hud-autohide-badge">
+    <span class="mini-dot"></span>
+    <span id="hud-countdown-text">Скрывается автоматически</span>
+  </div>
+
+  <div class="oled-toast" id="oled-toast">
+    <strong id="oled-toast-title">Бережный режим OLED</strong>
+    <span id="oled-toast-body">Лёгкое смещение и мягкое зерно защищают матрицу при длительной работе.</span>
+  </div>
+
+  <div class="lock-flash" id="lock-flash">Экран зафиксирован</div>
+
+  <div class="live-hud-bar" id="live-hud-bar">
+    <div class="hud-segments" id="hud-segments"></div>
+    <div class="hud-divider"></div>
+    <span class="hud-metric" id="hud-metric-1">82%</span>
+    <div class="hud-divider"></div>
+    <span class="hud-metric" id="hud-metric-2">50 Hz</span>
+    <div class="hud-divider"></div>
+    <button type="button" class="hud-action-btn" id="hud-more-btn">Ещё режимы</button>
+    <button type="button" class="hud-action-btn" id="hud-home-btn">Главная</button>
+    <button type="button" class="hud-action-btn" id="hud-qr-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <path d="M14 14h3v3h-3zM20 14v3M14 20h6"/>
+      </svg>
+      <span id="hud-qr-label">Пульт</span>
+    </button>
+  </div>
+
+  <!-- 15-Second Live Pro Preview Bar -->
+  <div class="pro-preview-bar" id="pro-preview-bar" role="region" aria-live="polite" aria-label="Демо Atelier Pro">
+    <div class="preview-bar-info">
+      <div class="preview-bar-head">
+        <span class="preview-bar-title" id="preview-title">✦ Демо Atelier Pro</span>
+        <span class="preview-countdown" id="preview-countdown">15 сек</span>
+      </div>
+      <div class="preview-bar-value" id="preview-value-text">Разблокируйте 16 Pro-сцен, Окна и Гобо, Split-свет и Телесуфлёр — заменяет свет на $150+</div>
+    </div>
+    <div class="preview-bar-actions">
+      <button type="button" class="preview-bar-btn is-primary" id="preview-trial-btn">Попробовать 7 дней бесплатно</button>
+      <button type="button" class="preview-bar-btn" id="preview-plans-btn">Все плюсы Pro и QR</button>
+      <button type="button" class="preview-bar-btn" id="preview-exit-btn">Назад</button>
+    </div>
+  </div>
+
+  <!-- Level 2: Secondary Menu Drawer -->
+  <div class="modal-backdrop" id="more-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Все режимы, сцены и настройки">
+    <div class="more-drawer">
+      <div class="drawer-header">
+        <div class="drawer-tabs" id="drawer-tabs" role="tablist">
+          <button type="button" class="drawer-tab-btn is-active" data-tab="modes" role="tab" aria-selected="true" id="drawer-tab-modes">Все режимы и утилиты</button>
+          <button type="button" class="drawer-tab-btn" data-tab="presets" role="tab" aria-selected="false" id="drawer-tab-presets">Коллекция сцен (26)</button>
+          <button type="button" class="drawer-tab-btn" data-tab="settings" role="tab" aria-selected="false" id="drawer-tab-settings">Настройки ТВ</button>
+        </div>
+        <button type="button" class="glass-pill-btn" id="drawer-close-btn">Закрыть</button>
+      </div>
+
+      <div class="drawer-body">
+        <section id="drawer-panel-modes" class="drawer-panel" role="tabpanel">
+          <div class="drawer-modes-grid" id="drawer-modes-grid"></div>
+        </section>
+
+        <section id="drawer-panel-presets" class="drawer-panel is-hidden" role="tabpanel">
+          <div class="drawer-preset-toolbar">
+            <div class="drawer-filter-row" id="drawer-filter-row"></div>
+            <button type="button" class="sequencer-toggle-pill" id="drawer-sequencer-btn">Авто-смена сцен ✦ PRO</button>
+          </div>
+          <div class="preset-gallery-grid" id="preset-gallery-grid"></div>
+        </section>
+
+        <section id="drawer-panel-settings" class="drawer-panel is-hidden" role="tabpanel">
+          <div class="settings-grid" id="settings-grid"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Pairing Modal -->
+  <div class="modal-backdrop" id="qr-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal">
+      <h3 id="qr-modal-title">Управление со смартфона</h3>
+      <p id="qr-modal-desc">Наведите камеру телефона в той же сети Wi-Fi. Установка приложения не требуется.</p>
+      <div class="qr-frame" id="qr-frame"></div>
+      <div class="qr-url-box" id="qr-url-box">Загрузка…</div>
+      <span class="qr-sub-link"><a href="./remote.html" target="_blank" rel="noopener">Открыть локальный пульт ↗</a></span>
+      <button type="button" class="btn-primary-pill" id="qr-close-btn">Готово</button>
+    </div>
+  </div>
+
+  <!-- Upgraded Atelier Pro Upgrade Modal -->
+  <div class="modal-backdrop" id="pro-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+    <div class="pro-modal">
+      <div>
+        <span class="pro-modal-eyebrow" id="pro-modal-eyebrow">✦ Atelier Studio Pro</span>
+        <h3 id="pro-modal-title">Свет, фоны и телесуфлёр в одном ТВ</h3>
+        <p class="pro-modal-lead" id="pro-modal-lead">Расширьте студию до полного набора: живые тени Гобо, Split-свет, 26 пастельных сцен и зеркальный суфлёр без лишних приборов.</p>
+
+        <div class="pro-compare-grid">
+          <div class="pro-compare-col">
+            <h4 id="pro-free-col-title">Бесплатно</h4>
+            <ul class="pro-compare-list">
+              <li><span class="pro-value-dot"></span><span id="pro-free-b1">Базовые фоны, блики и мягкий свет</span></li>
+              <li><span class="pro-value-dot"></span><span id="pro-free-b2">10 готовых студийных сцен</span></li>
+              <li><span class="pro-value-dot"></span><span id="pro-free-b3">Пульт со смартфона по Wi-Fi</span></li>
+              <li><span class="pro-value-dot"></span><span id="pro-free-b4">Часы интерьера и калибровка экрана</span></li>
+            </ul>
+          </div>
+          <div class="pro-compare-col is-pro-col">
+            <h4 id="pro-paid-col-title">✦ Atelier Pro</h4>
+            <ul class="pro-compare-list">
+              <li><span class="pro-value-dot"></span><span id="pro-paid-b1">Окна и Гобо: жалюзи, арка, живая листва</span></li>
+              <li><span class="pro-value-dot"></span><span id="pro-paid-b2">Все 26 сцен, Split-свет и Dual-светофор</span></li>
+              <li><span class="pro-value-dot"></span><span id="pro-paid-b3">Телесуфлёр с зеркалом и Reels 9:16</span></li>
+              <li><span class="pro-value-dot"></span><span id="pro-paid-b4">Рамка Паспарту и авто-смена сцен</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="plan-grid" id="tv-plan-grid">
+          <button type="button" class="plan-card" data-plan="monthly">
+            <div class="plan-card-name" id="plan-monthly-name">Месяц</div>
+            <div class="plan-card-price">$2.99</div>
+            <div class="plan-card-note" id="plan-monthly-note">/ мес</div>
+          </button>
+          <button type="button" class="plan-card is-selected" data-plan="annual">
+            <span class="plan-card-badge" id="plan-annual-badge">Выгода 48%</span>
+            <div class="plan-card-name" id="plan-annual-name">Год</div>
+            <div class="plan-card-price">$19.99</div>
+            <div class="plan-card-note" id="plan-annual-note">$1.67 / мес</div>
+          </button>
+          <button type="button" class="plan-card" data-plan="lifetime">
+            <span class="plan-card-badge" id="plan-lifetime-badge">Лучший выбор</span>
+            <div class="plan-card-name" id="plan-lifetime-name">Навсегда</div>
+            <div class="plan-card-price">$29.99</div>
+            <div class="plan-card-note" id="plan-lifetime-note">один платёж</div>
+          </button>
+        </div>
+
+        <div class="pro-modal-actions">
+          <button type="button" class="btn-primary-pill" id="pro-trial-btn">Попробовать 7 дней бесплатно</button>
+          <button type="button" class="btn-ghost-pill" id="pro-buy-btn">Активировать демо-доступ</button>
+          <button type="button" class="btn-ghost-pill" id="pro-close-btn">Закрыть</button>
+        </div>
+        <div class="pro-status-note" id="pro-status-note"></div>
+      </div>
+
+      <div class="pro-qr-side">
+        <div class="qr-frame" id="pro-qr-frame"></div>
+        <small id="pro-qr-caption">Наведите камеру смартфона, чтобы открыть тарифы и оплату без ввода на ТВ.</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="./shared.js"></script>
+  <script src="./billing.js"></script>
+  <script src="./qr.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./i18n-tv.js"></script>
+  <script src="./tv.js"></script>
+</body>
+</html>

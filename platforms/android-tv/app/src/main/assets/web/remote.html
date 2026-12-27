@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#EAE7E1">
+  <title>atelier — Phone Remote</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="remote-body">
+  <div class="remote-shell">
+    <!-- Primary control card -->
+    <section class="remote-card">
+      <header class="remote-header">
+        <div class="remote-brand-group">
+          <span class="remote-brand">atelier</span>
+          <button type="button" class="remote-pro-pill" id="remote-pro-pill">Pro</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <div class="remote-lang-switch" id="remote-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="ru" class="is-active">RU</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+          <span class="remote-status">
+            <span class="status-dot is-connected" id="conn-dot"></span>
+            <span id="conn-label">Studio TV · Live</span>
+          </span>
+        </div>
+      </header>
+
+      <button type="button" class="remote-pro-banner" id="remote-pro-banner" style="margin-bottom:12px;">
+        <span>
+          <strong id="remote-pro-banner-title">Откройте Atelier Pro · 7 дней бесплатно</strong>
+          <small id="remote-pro-banner-sub">Гобо, 26 сцен, Split-свет, Паспарту и Телесуфлёр</small>
+        </span>
+        <span class="remote-pro-banner-cta" id="remote-pro-banner-cta">Смотреть ▸</span>
+      </button>
+
+      <!-- 8-Mode Selector (4x2 segmented grid) -->
+      <div class="remote-segmented-8" role="tablist" aria-label="Studio modes">
+        <button type="button" class="remote-seg-btn" data-mode="backdrop">Backdrop</button>
+        <button type="button" class="remote-seg-btn" data-mode="sweep">Sweep</button>
+        <button type="button" class="remote-seg-btn" data-mode="fill">Fill</button>
+        <button type="button" class="remote-seg-btn" data-mode="vfx">VFX</button>
+        <button type="button" class="remote-seg-btn is-pro-mode" data-mode="gobos">Gobos<span class="seg-pro-dot" data-pro-dot></span></button>
+        <button type="button" class="remote-seg-btn is-pro-mode" data-mode="teleprompter">Prompter<span class="seg-pro-dot" data-pro-dot></span></button>
+        <button type="button" class="remote-seg-btn" data-mode="calibrate">Calibrate</button>
+        <button type="button" class="remote-seg-btn" data-mode="ambient">Ambient</button>
+      </div>
+
+      <div class="remote-preview-box">
+        <canvas id="remote-preview-canvas" width="640" height="360"></canvas>
+        <span class="remote-preview-badge" id="preview-badge">HOME</span>
+      </div>
+
+      <!-- Light / Backdrop / Sweep / Fill / Gobos / Ambient Controls -->
+      <div class="control-group" id="studio-controls">
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span>Brightness</span>
+            <span class="slider-value" id="val-brightness">82%</span>
+          </div>
+          <input id="sl-brightness" class="atelier-slider" type="range" min="10" max="100" value="82">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span>Color Temp</span>
+            <span class="slider-value" id="val-colorTemp">4200K</span>
+          </div>
+          <input id="sl-colorTemp" class="atelier-slider is-kelvin" type="range" min="2700" max="6500" step="50" value="4200">
+        </div>
+
+        <!-- BACKDROP -->
+        <div class="slider-row mode-only" data-for="backdrop">
+          <div class="slider-label-row">
+            <span>Soft Blur</span>
+            <span class="slider-value" id="val-blur">64%</span>
+          </div>
+          <input id="sl-blur" class="atelier-slider" type="range" min="0" max="100" value="64">
+        </div>
+
+        <div class="slider-row mode-only" data-for="backdrop">
+          <div class="slider-label-row">
+            <span>Bokeh Density</span>
+            <span class="slider-value" id="val-bokehDensity">45%</span>
+          </div>
+          <input id="sl-bokehDensity" class="atelier-slider" type="range" min="0" max="100" value="45">
+        </div>
+
+        <div class="slider-row mode-only" data-for="backdrop">
+          <div class="slider-label-row">
+            <span>Vignette</span>
+            <span class="slider-value" id="val-vignette">18%</span>
+          </div>
+          <input id="sl-vignette" class="atelier-slider" type="range" min="0" max="100" value="18">
+        </div>
+
+        <!-- SWEEP -->
+        <div class="slider-row mode-only" data-for="sweep">
+          <div class="slider-label-row">
+            <span>Sweep Speed</span>
+            <span class="slider-value" id="val-sweepSpeed">Slow</span>
+          </div>
+          <input id="sl-sweepSpeed" class="atelier-slider" type="range" min="0" max="100" value="35">
+        </div>
+
+        <div class="slider-row mode-only" data-for="sweep">
+          <div class="slider-label-row">
+            <span>Manual Position</span>
+            <span class="slider-value" id="val-sweepPosition">50%</span>
+          </div>
+          <input id="sl-sweepPosition" class="atelier-slider" type="range" min="0" max="100" value="50">
+        </div>
+
+        <div class="slider-row mode-only" data-for="sweep">
+          <div class="slider-label-row">
+            <span>Beam Width</span>
+            <span class="slider-value" id="val-sweepWidth">38%</span>
+          </div>
+          <input id="sl-sweepWidth" class="atelier-slider" type="range" min="10" max="80" value="38">
+        </div>
+
+        <div class="slider-row mode-only" data-for="sweep">
+          <div class="slider-label-row">
+            <span>Beam Angle</span>
+            <span class="slider-value" id="val-sweepAngle">32°</span>
+          </div>
+          <input id="sl-sweepAngle" class="atelier-slider" type="range" min="-60" max="60" value="32">
+        </div>
+
+        <div class="toggle-row mode-only is-pro-row" id="sweep-dual-row" data-for="sweep">
+          <span>Dual Rim Beam <span class="pro-badge" data-pro-tag>✦ PRO</span></span>
+          <button type="button" class="toggle-switch" id="sweep-dual-toggle" aria-label="Toggle Dual Rim Beam"></button>
+        </div>
+
+        <!-- FILL -->
+        <div class="slider-row mode-only" data-for="fill">
+          <div class="slider-label-row">
+            <span>Pastel Tint Mix</span>
+            <span class="slider-value" id="val-fillTintMix">18%</span>
+          </div>
+          <input id="sl-fillTintMix" class="atelier-slider" type="range" min="0" max="100" value="18">
+        </div>
+
+        <div class="mode-only" data-for="fill">
+          <div class="toggle-row is-pro-row" id="fill-split-row">
+            <span>Dual-Zone Split Rim <span class="pro-badge" data-pro-tag>✦ PRO</span></span>
+            <button type="button" class="toggle-switch" id="fill-split-toggle" aria-label="Toggle Dual-Zone Split Rim"></button>
+          </div>
+          <div class="sub-zone-card is-hidden" id="fill-split-panel" style="margin-top:8px;">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span>Right Color Temp</span>
+                <span class="slider-value" id="val-fillRightTemp">5600K</span>
+              </div>
+              <input id="sl-fillRightTemp" class="atelier-slider is-kelvin" type="range" min="2700" max="6500" step="50" value="5600">
+            </div>
+            <div>
+              <div class="slider-label-row" style="margin-bottom:6px;">
+                <span>Right Swatch</span>
+              </div>
+              <div class="swatch-row" id="fill-right-swatch-row" style="margin:0;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GOBOS -->
+        <div class="mode-only" data-for="gobos">
+          <div class="slider-label-row" style="margin-bottom:7px;">
+            <span>Pattern</span>
+          </div>
+          <div class="chip-grid" id="gobo-pattern-chips"></div>
+        </div>
+
+        <div class="slider-row mode-only" data-for="gobos">
+          <div class="slider-label-row">
+            <span>Softness</span>
+            <span class="slider-value" id="val-goboSoftness">48%</span>
+          </div>
+          <input id="sl-goboSoftness" class="atelier-slider" type="range" min="0" max="100" value="48">
+        </div>
+
+        <div class="slider-row mode-only" data-for="gobos">
+          <div class="slider-label-row">
+            <span>Angle</span>
+            <span class="slider-value" id="val-goboAngle">-14°</span>
+          </div>
+          <input id="sl-goboAngle" class="atelier-slider" type="range" min="-60" max="60" value="-14">
+        </div>
+
+        <div class="slider-row mode-only" data-for="gobos">
+          <div class="slider-label-row">
+            <span>Sun Drift</span>
+            <span class="slider-value" id="val-goboDrift">28%</span>
+          </div>
+          <input id="sl-goboDrift" class="atelier-slider" type="range" min="0" max="100" value="28">
+        </div>
+
+        <!-- AMBIENT -->
+        <div class="mode-only" data-for="ambient">
+          <div class="slider-label-row" style="margin-bottom:7px;">
+            <span>Ambient Style</span>
+          </div>
+          <div class="chip-grid" id="ambient-style-chips"></div>
+        </div>
+
+        <div class="toggle-row mode-only" data-for="ambient">
+          <span>Show Clock</span>
+          <button type="button" class="toggle-switch is-on" id="ambient-clock-toggle" aria-label="Toggle Clock"></button>
+        </div>
+
+        <div class="mode-only" data-for="ambient">
+          <div class="slider-label-row" style="margin-bottom:7px;">
+            <span>Sleep Timer</span>
+            <span class="slider-value" id="val-sleep-status">Off</span>
+          </div>
+          <div class="chip-grid" id="sleep-timer-chips"></div>
+        </div>
+      </div>
+
+      <!-- VFX Controls -->
+      <div class="control-group is-hidden" id="vfx-controls">
+        <div>
+          <div class="slider-label-row" style="margin-bottom:7px;">
+            <span>Key Surface</span>
+          </div>
+          <div class="chip-grid" id="vfx-color-chips"></div>
+        </div>
+
+        <div>
+          <div class="slider-label-row" style="margin-bottom:7px;">
+            <span>Tracking Markers</span>
+          </div>
+          <div class="chip-grid" id="vfx-marker-chips"></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span>Chroma Gain</span>
+            <span class="slider-value" id="val-vfxGain">80%</span>
+          </div>
+          <input id="sl-vfxGain" class="atelier-slider" type="range" min="20" max="100" value="80">
+        </div>
+      </div>
+
+      <!-- Teleprompter Controls -->
+      <div class="control-group is-hidden" id="teleprompter-controls">
+        <textarea id="prompter-script-input" class="atelier-textarea" placeholder="Paste or type your studio script here…"></textarea>
+        <button type="button" class="btn-primary-pill" id="prompter-send-btn">Send Script to TV</button>
+        <div class="remote-row-actions" style="margin-top:0;">
+          <button type="button" class="remote-secondary-btn" id="prompter-play-btn">Play</button>
+          <button type="button" class="remote-secondary-btn" id="prompter-reset-btn">Reset Top</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span>Scroll Speed</span>
+            <span class="slider-value" id="val-prompterSpeed">36%</span>
+          </div>
+          <input id="sl-prompterSpeed" class="atelier-slider" type="range" min="5" max="100" value="36">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span>Font Size</span>
+            <span class="slider-value" id="val-prompterFontSize">46px</span>
+          </div>
+          <input id="sl-prompterFontSize" class="atelier-slider" type="range" min="24" max="88" value="46">
+        </div>
+        <div class="toggle-row">
+          <span>Mirror Glass (Horizontal Flip)</span>
+          <button type="button" class="toggle-switch" id="prompter-mirror-toggle" aria-label="Toggle Mirror Glass"></button>
+        </div>
+      </div>
+
+      <!-- Calibrate Controls -->
+      <div class="control-group is-hidden" id="calibrate-controls">
+        <div>
+          <div class="slider-label-row" style="margin-bottom:7px;">
+            <span>Calibration Pattern</span>
+          </div>
+          <div class="chip-grid" id="calibrate-pattern-chips"></div>
+        </div>
+      </div>
+
+      <!-- Pastel Swatches -->
+      <div class="swatch-row" id="swatch-row" aria-label="Pastel tint presets"></div>
+
+      <!-- Anti-flicker guide -->
+      <div class="info-strip">
+        <span id="flicker-text">Anti-flicker · 50 Hz · Shutter 1/50s</span>
+        <button type="button" id="hz-toggle-btn">50 Hz</button>
+      </div>
+
+      <button type="button" class="btn-primary-pill full-lock-btn" id="lock-btn">Lock TV &amp; Hide UI</button>
+
+      <div class="remote-row-actions">
+        <button type="button" class="remote-secondary-btn" id="home-btn">TV Home Menu</button>
+        <button type="button" class="remote-secondary-btn" id="theme-btn">Dark Menu</button>
+      </div>
+    </section>
+
+    <!-- Presets & Sequencer card -->
+    <section class="remote-card">
+      <div class="section-header-row">
+        <h2 class="section-title">Presets &amp; Sequencer</h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-pill-btn" id="export-presets-btn">Export JSON</button>
+          <label class="mini-pill-btn" for="import-presets-input" style="cursor:pointer;">Import JSON<input id="import-presets-input" type="file" accept="application/json,.json" class="sr-only"></label>
+        </div>
+      </div>
+
+      <div class="preset-save-row">
+        <input id="preset-name-input" class="atelier-input" type="text" maxlength="32" placeholder="Name current look…">
+        <button type="button" class="btn-primary-pill" style="padding:8px 16px;font-size:0.8rem;" id="preset-save-btn">Save</button>
+      </div>
+
+      <div class="chip-scroll-row" id="remote-category-strip"></div>
+      <div class="preset-browser-grid" id="saved-presets-grid"></div>
+
+      <div class="divider-line">
+        <div class="toggle-row is-pro-row" id="sequencer-row">
+          <span>Scene Cue Sequencer <span class="pro-badge" data-pro-tag>✦ PRO</span></span>
+          <button type="button" class="toggle-switch" id="sequencer-toggle" aria-label="Toggle Scene Cue Sequencer"></button>
+        </div>
+        <div class="slider-row" style="margin-top:6px;">
+          <div class="slider-label-row">
+            <span>Cycle Interval</span>
+            <span class="slider-value" id="val-sequencerIntervalSec">15s</span>
+          </div>
+          <input id="sl-sequencerIntervalSec" class="atelier-slider" type="range" min="5" max="120" step="5" value="15">
+        </div>
+      </div>
+    </section>
+
+    <!-- My Media local upload card -->
+    <section class="remote-card">
+      <h2 class="section-title" style="margin-bottom:10px;">My Media · Local Wi-Fi</h2>
+      <label class="upload-zone" for="media-file-input">
+        <div>
+          <strong>Send photo or loop video</strong>
+          <small id="upload-hint">JPG, PNG, WebP, GIF, MP4, WebM · max 25 MB</small>
+        </div>
+        <span class="mini-pill-btn">Choose</span>
+        <input id="media-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" class="sr-only">
+      </label>
+
+      <div class="chip-grid" style="margin-top:10px;">
+        <button type="button" class="mini-pill-btn" id="fit-cover-btn">Fill Screen</button>
+        <button type="button" class="mini-pill-btn" id="fit-contain-btn">Fit Inside</button>
+        <button type="button" class="mini-pill-btn is-pro-pill" id="fit-matte-btn">Gallery Matte <span class="pro-badge" data-pro-tag>✦ PRO</span></button>
+        <button type="button" class="mini-pill-btn" id="show-media-btn">Show on TV</button>
+      </div>
+
+      <div class="media-list" id="media-list"></div>
+    </section>
+
+    <!-- Studio Preferences -->
+    <section class="remote-card">
+      <h2 class="section-title" style="margin-bottom:10px;">Studio Guard &amp; Preferences</h2>
+      <div class="toggle-row">
+        <span>OLED Guard (micro-shift &amp; warning)</span>
+        <button type="button" class="toggle-switch is-on" id="oled-toggle" aria-label="Toggle OLED Guard"></button>
+      </div>
+      <div class="toggle-row">
+        <span>Film Grain (prevents banding)</span>
+        <button type="button" class="toggle-switch" id="grain-toggle" aria-label="Toggle Film Grain"></button>
+      </div>
+      <div class="toggle-row">
+        <span>Subtle TV navigation click</span>
+        <button type="button" class="toggle-switch" id="sound-toggle" aria-label="Toggle sound click"></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Atelier Pro Upgrade Sheet -->
+  <div class="modal-backdrop" id="upgrade-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="upgrade-sheet-title">
+    <div class="upgrade-sheet">
+      <div class="upgrade-sheet-head">
+        <div>
+          <span class="pro-modal-eyebrow">Studio Membership</span>
+          <h3 id="upgrade-sheet-title">Atelier Pro</h3>
+        </div>
+        <button type="button" class="mini-pill-btn" id="upgrade-close-btn">Close</button>
+      </div>
+      <p>16 Pro Presets, Window &amp; Gobos, Teleprompter Sync, Dual Rim Beams, Gallery Matte framing, and Unlimited Media.</p>
+
+      <div class="plan-grid" id="remote-plan-grid">
+        <button type="button" class="plan-card" data-plan="monthly">
+          <div class="plan-card-name">Monthly</div>
+          <div class="plan-card-price">$2.99</div>
+          <div class="plan-card-note">per month</div>
+        </button>
+        <button type="button" class="plan-card is-selected" data-plan="annual">
+          <span class="plan-card-badge">Save 44%</span>
+          <div class="plan-card-name">Annual</div>
+          <div class="plan-card-price">$19.99</div>
+          <div class="plan-card-note">$1.67 / mo</div>
+        </button>
+        <button type="button" class="plan-card" data-plan="lifetime">
+          <span class="plan-card-badge">Best Value</span>
+          <div class="plan-card-name">Lifetime</div>
+          <div class="plan-card-price">$29.99</div>
+          <div class="plan-card-note">one-time</div>
+        </button>
+      </div>
+
+      <button type="button" class="btn-primary-pill" style="width:100%;margin-bottom:8px;" id="remote-trial-btn">Start 7-Day Free Trial</button>
+      <button type="button" class="btn-ghost-pill" style="width:100%;margin-bottom:12px;" id="remote-buy-selected-btn">Activate Selected Plan (Sandbox)</button>
+
+      <div class="preset-save-row" style="margin-bottom:6px;">
+        <input id="promo-code-input" class="atelier-input" type="text" placeholder="License or promo code (e.g. ATELIER-PRO-2026)">
+        <button type="button" class="btn-ghost-pill" style="padding:8px 14px;" id="promo-redeem-btn">Redeem</button>
+      </div>
+      <div class="pro-status-note" id="upgrade-status-note"></div>
+
+      <div class="sandbox-footer">
+        <span id="sandbox-tier-label">Current tier: Free</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-pill-btn" id="sandbox-switch-btn">Switch Free ↔ Pro</button>
+          <button type="button" class="mini-pill-btn" id="sandbox-reset-btn">Reset to Free</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./shared.js"></script>
+  <script src="./billing.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./i18n-tv.js"></script>
+  <script src="./remote.js"></script>
+</body>
+</html>

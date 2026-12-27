@@ -1,0 +1,33 @@
+name: AtelierTV
+options:
+  bundleIdPrefix: com.atelier
+  deploymentTarget:
+    tvOS: "16.0"
+  xcodeVersion: "15.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "2.1.0"
+    CURRENT_PROJECT_VERSION: "210"
+    SWIFT_VERSION: "5.9"
+
+targets:
+  AtelierTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Atelier Studio
+        CFBundleShortVersionString: "2.1.0"
+        CFBundleVersion: "210"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.atelier.studio
+        TARGETED_DEVICE_FAMILY: "3"
+        ENABLE_BITCODE: NO
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_FILE: Info.plist

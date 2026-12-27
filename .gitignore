@@ -1,0 +1,12 @@
+node_modules/
+uploads/
+data/*.json
+keystore/
+*.p12
+*.jks
+*.key
+*.crt
+.env*
+dist/
+releases/
+releases-cloud/

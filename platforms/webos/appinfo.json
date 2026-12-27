@@ -1,0 +1,13 @@
+{
+  "id": "com.atelier.studio",
+  "version": "2.1.0",
+  "vendor": "Atelier Studio",
+  "type": "web",
+  "main": "index.html",
+  "title": "Atelier Studio",
+  "resolution": "1920x1080",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#EAE7E1",
+  "disableBackHistoryAPI": true
+}

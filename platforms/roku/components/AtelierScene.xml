@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="AtelierScene" extends="Scene">
+  <interface>
+    <field id="isScreensaver" type="boolean" value="false" onChange="onScreensaverModeChanged" />
+    <field id="launchContentId" type="string" value="" />
+    <field id="exitApp" type="boolean" value="false" />
+  </interface>
+
+  <script type="text/brightscript" uri="pkg:/components/AtelierScene.brs" />
+
+  <children>
+    <!-- Primary matte pastel canvas -->
+    <Rectangle id="bgBase" width="1920" height="1080" color="0xEAE7E1FF" />
+
+    <!-- Backdrop soft ambient bands -->
+    <Group id="backdropLayer" visible="true">
+      <Rectangle id="bdWarmBand" translation="[-180, -140]" width="1260" height="1360" color="0xE3D5C166" />
+      <Rectangle id="bdMistBand" translation="[840, -120]" width="1280" height="1320" color="0xC9D9E455" />
+      <Rectangle id="bdPearlCard" translation="[180, 140]" width="1560" height="800" color="0xF5F2EC80" />
+      <Rectangle id="bdAccentLine" translation="[180, 140]" width="1560" height="3" color="0x2E303324" />
+      <Label id="bdCaption" translation="[236, 480]" width="1448" height="120"
+             text="ATELIER STUDIO" horizAlign="center" vertAlign="center"
+             color="0x2E303338" font="font:LargeBoldSystemFont" />
+    </Group>
+
+    <!-- Light Sweep animated diagonal band -->
+    <Group id="sweepLayer" visible="false">
+      <Rectangle id="sweepBg" width="1920" height="1080" color="0xE8E4DCFF" />
+      <Rectangle id="sweepShadow" translation="[0, -240]" width="560" height="1560" color="0xD6CCC060" />
+      <Rectangle id="sweepBandOuter" translation="[420, -240]" width="460" height="1560" color="0xF6F2EA99" />
+      <Rectangle id="sweepBandCore" translation="[560, -240]" width="180" height="1560" color="0xFFFDF8DD" />
+      <Rectangle id="sweepMistEdge" translation="[760, -240]" width="240" height="1560" color="0xC8DAE666" />
+    </Group>
+
+    <!-- Fill Light Kelvin studio panel -->
+    <Group id="fillLayer" visible="false">
+      <Rectangle id="fillRect" width="1920" height="1080" color="0xFFF1E0FF" />
+      <Label id="fillKelvinLabel" translation="[0, 440]" width="1920" height="120"
+             text="5600K DAYLIGHT" horizAlign="center" vertAlign="center"
+             color="0x2E303355" font="font:LargeBoldSystemFont" />
+      <Label id="fillHintLabel" translation="[0, 560]" width="1920" height="48"
+             text="Use Up / Down to cycle Kelvin presets (2700K - 6500K)" horizAlign="center"
+             color="0x2E303344" font="font:SmallSystemFont" />
+    </Group>
+
+    <!-- Window & Gobos (PRO) architectural shadow slats -->
+    <Group id="gobosLayer" visible="false">
+      <Rectangle id="gobosWall" width="1920" height="1080" color="0xE5DDD1FF" />
+      <Rectangle id="gobosLightWash" translation="[180, 90]" width="1560" height="900" color="0xFBF4E8BB" />
+      <Group id="gobosSlats" />
+      <Rectangle id="gobosProBadgeBg" translation="[1560, 72]" width="248" height="52" color="0x2E3033CC" />
+      <Label id="gobosProBadgeText" translation="[1560, 72]" width="248" height="52"
+             text="PRO PREVIEW" horizAlign="center" vertAlign="center"
+             color="0xF5F2ECFF" font="font:SmallBoldSystemFont" />
+    </Group>
+
+    <!-- VFX Key calibrated plate + 3x3 crosshairs -->
+    <Group id="vfxLayer" visible="false">
+      <Rectangle id="vfxPlate" width="1920" height="1080" color="0x39A96BFF" />
+      <Group id="vfxMarkers" />
+      <Label id="vfxTag" translation="[84, 56]" width="600" height="40"
+             text="VFX KEY • CHROMA GREEN #39A96B" color="0x112B1CCC" font="font:SmallBoldSystemFont" />
+    </Group>
+
+    <!-- SMPTE Calibrate bars -->
+    <Group id="smpteLayer" visible="false">
+      <!-- Top 75% color bars (height 720) -->
+      <Rectangle translation="[0, 0]" width="275" height="720" color="0xC0C0C0FF" />
+      <Rectangle translation="[275, 0]" width="274" height="720" color="0xC0C000FF" />
+      <Rectangle translation="[549, 0]" width="274" height="720" color="0x00C0C0FF" />
+      <Rectangle translation="[823, 0]" width="274" height="720" color="0x00C000FF" />
+      <Rectangle translation="[1097, 0]" width="274" height="720" color="0xC000C0FF" />
+      <Rectangle translation="[1371, 0]" width="274" height="720" color="0xC00000FF" />
+      <Rectangle translation="[1645, 0]" width="275" height="720" color="0x0000C0FF" />
+      <!-- Middle castellations (height 90) -->
+      <Rectangle translation="[0, 720]" width="275" height="90" color="0x0000C0FF" />
+      <Rectangle translation="[275, 720]" width="274" height="90" color="0x131313FF" />
+      <Rectangle translation="[549, 720]" width="274" height="90" color="0xC000C0FF" />
+      <Rectangle translation="[823, 720]" width="274" height="90" color="0x131313FF" />
+      <Rectangle translation="[1097, 720]" width="274" height="90" color="0x00C0C0FF" />
+      <Rectangle translation="[1371, 720]" width="274" height="90" color="0x131313FF" />
+      <Rectangle translation="[1645, 720]" width="275" height="90" color="0xC0C0C0FF" />
+      <!-- Bottom pluge & ramp (height 270) -->
+      <Rectangle translation="[0, 810]" width="340" height="270" color="0x00214CFF" />
+      <Rectangle translation="[340, 810]" width="340" height="270" color="0xFFFFFFFF" />
+      <Rectangle translation="[680, 810]" width="340" height="270" color="0x32006AFF" />
+      <Rectangle translation="[1020, 810]" width="350" height="270" color="0x131313FF" />
+      <Rectangle translation="[1370, 810]" width="92" height="270" color="0x090909FF" />
+      <Rectangle translation="[1462, 810]" width="92" height="270" color="0x131313FF" />
+      <Rectangle translation="[1554, 810]" width="92" height="270" color="0x1D1D1DFF" />
+      <Rectangle translation="[1646, 810]" width="274" height="270" color="0x131313FF" />
+    </Group>
+
+    <!-- Ambient Clock -->
+    <Group id="clockLayer" visible="false">
+      <Rectangle id="clockBg" width="1920" height="1080" color="0xEAE7E1FF" />
+      <Rectangle id="clockCard" translation="[560, 320]" width="800" height="400" color="0xF5F2ECCC" />
+      <Label id="clockTimeLabel" translation="[560, 390]" width="800" height="170"
+             text="12:00" horizAlign="center" vertAlign="center"
+             color="0x2E3033EE" font="font:LargeBoldSystemFont" />
+      <Label id="clockDateLabel" translation="[560, 560]" width="800" height="72"
+             text="ATELIER AMBIENT" horizAlign="center" vertAlign="center"
+             color="0x6E7278FF" font="font:MediumSystemFont" />
+    </Group>
+
+    <!-- Restrained matte bottom navigation dock (D-pad controlled) -->
+    <Group id="hudDock" translation="[96, 904]" visible="true">
+      <Rectangle width="1728" height="116" color="0xF5F2ECE6" />
+      <Rectangle width="1728" height="2" color="0x2E303326" />
+      <Label id="hudBrand" translation="[36, 18]" width="420" height="32"
+             text="ATELIER STUDIO • v2.1.0" color="0x6E7278FF" font="font:SmallestBoldSystemFont" />
+      <Label id="hudModeTitle" translation="[36, 52]" width="760" height="44"
+             text="Backdrop" color="0x2E3033FF" font="font:MediumBoldSystemFont" />
+      <Label id="hudSubLabel" translation="[820, 52]" width="480" height="44"
+             text="Alabaster Sand" horizAlign="right" color="0x52565CFF" font="font:SmallSystemFont" />
+      <Label id="hudControls" translation="[1320, 52]" width="372" height="44"
+             text="◄ ► Mode  ▲ ▼ Preset  OK Dock" horizAlign="right"
+             color="0x6E7278FF" font="font:SmallestSystemFont" />
+    </Group>
+
+    <!-- PRO Billing overlay -->
+    <Group id="proOverlay" translation="[560, 290]" visible="false">
+      <Rectangle width="800" height="480" color="0xF5F2ECF8" />
+      <Rectangle width="800" height="4" color="0x2E303340" />
+      <Label translation="[60, 48]" width="680" height="56"
+             text="Atelier Studio PRO" horizAlign="center"
+             color="0x2E3033FF" font="font:LargeBoldSystemFont" />
+      <Label translation="[60, 120]" width="680" height="64" wrap="true"
+             text="Unlock Window &amp; Gobos shadows, custom studio packs, and lifetime calibration tools via Roku Pay."
+             horizAlign="center" color="0x52565CFF" font="font:SmallSystemFont" />
+      <Label id="proSkuList" translation="[60, 220]" width="680" height="140" wrap="true"
+             text="• Monthly — atelier_pro_monthly ($2.99/mo)\n• Annual — atelier_pro_annual ($19.99/yr)\n• Lifetime — atelier_pro_lifetime ($29.99)"
+             color="0x2E3033FF" font="font:SmallSystemFont" />
+      <Label id="proStatusLabel" translation="[60, 396]" width="680" height="40"
+             text="Press OK to preview store • Back to close"
+             horizAlign="center" color="0x6E7278FF" font="font:SmallestBoldSystemFont" />
+    </Group>
+
+    <!-- Timers -->
+    <Timer id="sweepTimer" duration="0.05" repeat="true" />
+    <Timer id="clockTimer" duration="1.0" repeat="true" />
+  </children>
+</component>

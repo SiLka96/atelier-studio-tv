@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EAE7E1">
+  <title>atelier — Политика конфиденциальности / Privacy Policy</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    :root {
+      --legal-bg: #EAE7E1;
+      --legal-surface: rgba(255, 253, 250, 0.86);
+      --legal-border: rgba(28, 27, 25, 0.08);
+      --legal-text: #1C1B19;
+      --legal-muted: #66625B;
+      --legal-accent: #3B3935;
+      --legal-chip: rgba(28, 27, 25, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --legal-bg: #1C1B19;
+        --legal-surface: rgba(38, 36, 33, 0.88);
+        --legal-border: rgba(234, 231, 225, 0.1);
+        --legal-text: #EAE7E1;
+        --legal-muted: #ABA69D;
+        --legal-accent: #EAE7E1;
+        --legal-chip: rgba(234, 231, 225, 0.08);
+      }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--legal-bg);
+      color: var(--legal-text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .legal-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .legal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .legal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--legal-text);
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legal-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--legal-surface);
+      border: 1px solid var(--legal-border);
+      color: var(--legal-text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .legal-card {
+      background: var(--legal-surface);
+      border: 1px solid var(--legal-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 48px rgba(28, 27, 25, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .legal-eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--legal-chip);
+      color: var(--legal-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .legal-card h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .legal-meta {
+      margin: 0 0 28px;
+      color: var(--legal-muted);
+      font-size: 0.9rem;
+    }
+
+    .legal-divider {
+      height: 1px;
+      background: var(--legal-border);
+      margin: 32px 0;
+      border: 0;
+    }
+
+    .legal-card h2 {
+      margin: 26px 0 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .legal-card p, .legal-card li {
+      color: var(--legal-muted);
+      font-size: 0.96rem;
+    }
+
+    .legal-card p {
+      margin: 0 0 12px;
+    }
+
+    .legal-card ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+
+    .legal-card strong {
+      color: var(--legal-text);
+      font-weight: 600;
+    }
+
+    .legal-card a {
+      color: var(--legal-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .legal-note {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--legal-chip);
+      border: 1px solid var(--legal-border);
+      margin: 18px 0;
+    }
+
+    .legal-footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--legal-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 600px) {
+      .legal-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-shell">
+    <header class="legal-topbar">
+      <a class="legal-brand" href="./index.html">
+        <span>atelier</span>
+        <span style="font-size:0.72rem;letter-spacing:0.12em;opacity:0.65;text-transform:uppercase;">Studio Pro</span>
+      </a>
+      <nav class="legal-nav" aria-label="Legal navigation">
+        <a class="legal-pill" href="./index.html">← К студии / Studio</a>
+        <a class="legal-pill" href="./terms.html">Условия / Terms</a>
+      </nav>
+    </header>
+
+    <main class="legal-card">
+      <span class="legal-eyebrow">RU · Русский</span>
+      <h1>Политика конфиденциальности Atelier Studio Pro</h1>
+      <p class="legal-meta">Дата вступления в силу: <strong>27 декабря 2026 г. (2026-12-27)</strong> · Версия приложения: 2.1.0</p>
+
+      <p>Atelier Studio Pro создан для спокойного студийного света, фонов и работы с экраном без сбора личных данных. Мы уважаем вашу приватность и придерживаемся принципа минимального хранения информации.</p>
+
+      <h2>1. Отсутствие трекинга и рекламных SDK</h2>
+      <ul>
+        <li>Приложение содержит <strong>ноль систем персонального трекинга</strong>, аналитических профилей и сторонней телеметрии.</li>
+        <li>В приложении <strong>нет рекламных SDK</strong>, трекеров поведения и передачи данных рекламным сетям.</li>
+        <li>Мы не собираем, не продаём и не передаём третьим лицам имена, электронные адреса, геолокацию или историю использования.</li>
+      </ul>
+
+      <h2>2. Локальная работа по Wi-Fi (Пульт и медиафайлы)</h2>
+      <p>Пульт со смартфона (Phone Remote), тексты телесуфлёра, пользовательские пресеты, а также загруженные фото и видео работают исключительно внутри вашей <strong>локальной сети Wi-Fi</strong>.</p>
+      <ul>
+        <li>Ваши медиафайлы и сценарии <strong>никогда не покидают локальную сеть</strong> и не загружаются на облачные серверы разработчика.</li>
+        <li>Настройки интерфейса (тема, язык, яркость, выбранная сцена) хранятся локально на вашем устройстве.</li>
+      </ul>
+
+      <h2>3. Покупки и подписки в официальных магазинах</h2>
+      <p>Необязательные подписки и разовые покупки (<strong>Atelier Pro</strong>) обрабатываются исключительно официальными магазинами приложений и платёжными платформами:</p>
+      <ul>
+        <li>Google Play</li>
+        <li>Amazon Appstore</li>
+        <li>Samsung Checkout</li>
+        <li>LG Billing</li>
+        <li>Roku Pay</li>
+        <li>Apple StoreKit</li>
+      </ul>
+      <p>Разработчик не получает и не хранит данные ваших банковских карт или платёжные реквизиты. Возвраты и управление подпиской осуществляются через аккаунт соответствующего магазина.</p>
+
+      <div class="legal-note">
+        <strong>Безопасность OLED:</strong> При длительном показе статичных сцен используйте встроенный режим <em>OLED Guard</em> (лёгкое смещение пикселей и мягкое зерно). Полную ответственность за правильную эксплуатацию дисплея и настройку яркости несёт пользователь.
+      </div>
+
+      <h2>4. Контакты разработчика</h2>
+      <p>Если у вас есть вопросы по конфиденциальности, напишите нам: <a href="mailto:rudenko.slk@gmail.com"><strong>rudenko.slk@gmail.com</strong></a></p>
+
+      <hr class="legal-divider">
+
+      <span class="legal-eyebrow">EN · English</span>
+      <h1>Privacy Policy — Atelier Studio Pro</h1>
+      <p class="legal-meta">Effective date: <strong>2026-12-27</strong> · App version: 2.1.0</p>
+
+      <p>Atelier Studio Pro is designed for calm studio lighting, backdrops, and ambient display use without collecting personal data. We respect your privacy and keep operation strictly local wherever possible.</p>
+
+      <h2>1. Zero Personal Tracking &amp; Zero Advertising SDKs</h2>
+      <ul>
+        <li>The app contains <strong>zero personal tracking</strong>, behavioral analytics, or profiling telemetry.</li>
+        <li>The app includes <strong>zero advertising SDKs</strong> and never shares data with ad networks or data brokers.</li>
+        <li>We do not collect, sell, or transmit your name, email address, location, or usage history.</li>
+      </ul>
+
+      <h2>2. Local Wi-Fi Operation (Phone Remote &amp; Uploaded Media)</h2>
+      <p>The Phone Remote, teleprompter scripts, saved presets, and any uploaded photos or looping videos operate exclusively on your <strong>local Wi-Fi network</strong>.</p>
+      <ul>
+        <li>Uploaded media and scripts <strong>never leave your local network</strong> and are never sent to developer cloud servers.</li>
+        <li>Preferences such as theme, language, brightness, and active scene are stored locally on your device.</li>
+      </ul>
+
+      <h2>3. Optional Subscriptions &amp; Purchases</h2>
+      <p>Optional subscriptions and one-time purchases for <strong>Atelier Pro</strong> are processed solely by the official app stores and billing platforms:</p>
+      <ul>
+        <li>Google Play</li>
+        <li>Amazon Appstore</li>
+        <li>Samsung Checkout</li>
+        <li>LG Billing</li>
+        <li>Roku Pay</li>
+        <li>Apple StoreKit</li>
+      </ul>
+      <p>The developer never receives or stores your payment card details. Subscription management, renewals, and refunds are handled directly through your store account.</p>
+
+      <div class="legal-note">
+        <strong>OLED Guard Safety Notice:</strong> For prolonged static display sessions, please keep <em>OLED Guard</em> enabled (gentle pixel micro-shift and subtle film grain). Users remain responsible for panel care and appropriate brightness levels for their display hardware.
+      </div>
+
+      <h2>4. Developer Contact</h2>
+      <p>For any privacy questions or requests, please contact: <a href="mailto:rudenko.slk@gmail.com"><strong>rudenko.slk@gmail.com</strong></a></p>
+    </main>
+
+    <footer class="legal-footer">
+      atelier Studio Pro · <a href="./terms.html" style="color:inherit;">Terms of Use</a> · <a href="mailto:rudenko.slk@gmail.com" style="color:inherit;">rudenko.slk@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

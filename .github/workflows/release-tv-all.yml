@@ -1,0 +1,107 @@
+name: Release TV All Platforms
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  build-and-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate store assets, package platforms, build releases, and verify
+        run: |
+          python scripts/generate-store-assets.py
+          node scripts/package-platforms.js
+          python scripts/build-all-releases.py
+          node tests/verify-all.js
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Decode upload keystore and build Android TV APK & AAB
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/atelier-upload-key.p12"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+            export KEYSTORE_PATH="$KEYSTORE_FILE"
+            echo "Release keystore decoded to runner temp."
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret provided; falling back to debug signing."
+          fi
+          gradle assembleRelease bundleRelease -p platforms/android-tv --no-daemon
+
+      - name: Collect APK/AAB into releases/ and update SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          APK_PATH="$(find platforms/android-tv/app/build/outputs -name "*.apk" | grep -E "release" | sort | head -n 1 || true)"
+          if [ -z "$APK_PATH" ]; then
+            APK_PATH="$(find platforms/android-tv/app/build/outputs -name "*.apk" | sort | head -n 1 || true)"
+          fi
+          AAB_PATH="$(find platforms/android-tv/app/build/outputs -name "*.aab" | grep -E "release" | sort | head -n 1 || true)"
+          if [ -z "$AAB_PATH" ]; then
+            AAB_PATH="$(find platforms/android-tv/app/build/outputs -name "*.aab" | sort | head -n 1 || true)"
+          fi
+
+          if [ -z "$APK_PATH" ] || [ -z "$AAB_PATH" ]; then
+            echo "Expected both APK and AAB outputs."
+            find platforms/android-tv/app/build/outputs -maxdepth 4 || true
+            exit 1
+          fi
+
+          cp "$APK_PATH" releases/AtelierStudio-tv-release-2.1.0.apk
+          cp "$AAB_PATH" releases/AtelierStudio-tv-playstore-2.1.0.aab
+
+          (
+            cd releases
+            sha256sum \
+              AtelierStudio-tv-playstore-2.1.0.aab \
+              AtelierStudio-tv-release-2.1.0.apk \
+              com.atelier.studio_2.1.0_all.ipk \
+              AtelierStudio-2.1.0.wgt \
+              atelier-roku-channel-v2.1.0.zip \
+              atelier-tvos-project-v2.1.0.zip \
+              atelier-web-pwa-v2.1.0.zip \
+              atelier-store-kit-v2.1.0.zip \
+              > SHA256SUMS.txt
+          )
+          ls -lh releases/
+
+      - name: Upload atelier-tv-binaries artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atelier-tv-binaries
+          path: |
+            releases/*
+            !releases/store-kit
+          retention-days: 30

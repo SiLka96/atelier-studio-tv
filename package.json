@@ -1,0 +1,15 @@
+{
+  "name": "atelier-tv-studio",
+  "version": "2.0.0",
+  "description": "Atelier Studio Pro — Minimalist matte pastel studio backdrop, fill light, gobos, teleprompter, and VFX chroma-key app for Smart TV with local Wi-Fi phone web remote.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify-all.js",
+    "package:all": "node scripts/package-platforms.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
