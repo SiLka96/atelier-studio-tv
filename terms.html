@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EAE7E1">
+  <title>atelier — Условия использования / Terms of Use</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    :root {
+      --legal-bg: #EAE7E1;
+      --legal-surface: rgba(255, 253, 250, 0.86);
+      --legal-border: rgba(28, 27, 25, 0.08);
+      --legal-text: #1C1B19;
+      --legal-muted: #66625B;
+      --legal-chip: rgba(28, 27, 25, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --legal-bg: #1C1B19;
+        --legal-surface: rgba(38, 36, 33, 0.88);
+        --legal-border: rgba(234, 231, 225, 0.1);
+        --legal-text: #EAE7E1;
+        --legal-muted: #ABA69D;
+        --legal-chip: rgba(234, 231, 225, 0.08);
+      }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--legal-bg);
+      color: var(--legal-text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .legal-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .legal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .legal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--legal-text);
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legal-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--legal-surface);
+      border: 1px solid var(--legal-border);
+      color: var(--legal-text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .legal-card {
+      background: var(--legal-surface);
+      border: 1px solid var(--legal-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 48px rgba(28, 27, 25, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .legal-eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--legal-chip);
+      color: var(--legal-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .legal-card h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .legal-meta {
+      margin: 0 0 28px;
+      color: var(--legal-muted);
+      font-size: 0.9rem;
+    }
+
+    .legal-divider {
+      height: 1px;
+      background: var(--legal-border);
+      margin: 32px 0;
+      border: 0;
+    }
+
+    .legal-card h2 {
+      margin: 26px 0 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .legal-card p, .legal-card li {
+      color: var(--legal-muted);
+      font-size: 0.96rem;
+    }
+
+    .legal-card p {
+      margin: 0 0 12px;
+    }
+
+    .legal-card ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+
+    .legal-card strong {
+      color: var(--legal-text);
+      font-weight: 600;
+    }
+
+    .legal-card a {
+      color: var(--legal-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .legal-note {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--legal-chip);
+      border: 1px solid var(--legal-border);
+      margin: 18px 0;
+    }
+
+    .legal-footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--legal-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 600px) {
+      .legal-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-shell">
+    <header class="legal-topbar">
+      <a class="legal-brand" href="./index.html">
+        <span>atelier</span>
+        <span style="font-size:0.72rem;letter-spacing:0.12em;opacity:0.65;text-transform:uppercase;">Studio Pro</span>
+      </a>
+      <nav class="legal-nav" aria-label="Legal navigation">
+        <a class="legal-pill" href="./index.html">← К студии / Studio</a>
+        <a class="legal-pill" href="./privacy.html">Приватность / Privacy</a>
+      </nav>
+    </header>
+
+    <main class="legal-card">
+      <span class="legal-eyebrow">RU · Русский</span>
+      <h1>Условия использования Atelier Studio Pro</h1>
+      <p class="legal-meta">Дата вступления в силу: <strong>27 декабря 2026 г. (2026-12-27)</strong> · Версия приложения: 2.1.0</p>
+
+      <p>Используя Atelier Studio Pro, вы соглашаетесь с настоящими условиями использования. Пожалуйста, внимательно ознакомьтесь с ними перед началом работы.</p>
+
+      <h2>1. Назначение приложения и локальная работа</h2>
+      <p>Atelier Studio Pro предоставляет инструменты декоративного и студийного освещения, интерьерных фонов, калибровочных паттернов, телесуфлёра и управления со смартфона по локальной сети Wi-Fi.</p>
+      <ul>
+        <li>Функции пульта и загрузки фото/видео работают исключительно в вашей локальной сети Wi-Fi; пользовательские файлы не покидают локальную сеть.</li>
+        <li>Приложение не использует персональный трекинг и не содержит рекламных SDK.</li>
+        <li>Вы самостоятельно отвечаете за законность и права на любые загружаемые медиафайлы и тексты сценариев.</li>
+      </ul>
+
+      <h2>2. Подписки и разовые покупки (Atelier Pro)</h2>
+      <p>Базовый функционал доступен бесплатно. Расширенные режимы <strong>Atelier Pro</strong> могут приобретаться через официальные магазины приложений:</p>
+      <ul>
+        <li>Google Play, Amazon Appstore, Samsung Checkout, LG Billing, Roku Pay и Apple StoreKit.</li>
+        <li>Цены, пробные периоды, продление подписки, отмена и возвраты регулируются правилами соответствующего магазина.</li>
+        <li>Оплата и управление подпиской осуществляются исключительно через ваш аккаунт в магазине.</li>
+      </ul>
+
+      <div class="legal-note">
+        <strong>Предупреждение о безопасности OLED:</strong> Длительное отображение статичных изображений высокой яркости может привести к остаточному изображению или выгоранию OLED/AMOLED-панелей. Рекомендуется включать функцию <em>OLED Guard</em> (лёгкое смещение и мягкое зерно) и делать регулярные перерывы или использовать таймер сна. Приложение предоставляется «как есть» (as is), без гарантий от аппаратного износа дисплея.
+      </div>
+
+      <h2>3. Ограничение ответственности</h2>
+      <p>В максимальной степени, допускаемой применимым законодательством, разработчик не несёт ответственности за косвенные убытки, потерю локальных данных или аппаратный износ экранов, возникшие вследствие использования приложения.</p>
+
+      <h2>4. Контакты разработчика</h2>
+      <p>По вопросам работы приложения и условий использования обращайтесь: <a href="mailto:rudenko.slk@gmail.com"><strong>rudenko.slk@gmail.com</strong></a></p>
+
+      <hr class="legal-divider">
+
+      <span class="legal-eyebrow">EN · English</span>
+      <h1>Terms of Use — Atelier Studio Pro</h1>
+      <p class="legal-meta">Effective date: <strong>2026-12-27</strong> · App version: 2.1.0</p>
+
+      <p>By using Atelier Studio Pro, you agree to these Terms of Use. Please read them carefully before using the application.</p>
+
+      <h2>1. Purpose &amp; Local Operation</h2>
+      <p>Atelier Studio Pro provides studio backdrop lighting, ambient visuals, display calibration patterns, a teleprompter, and a local Wi-Fi Phone Remote.</p>
+      <ul>
+        <li>Phone Remote control and uploaded photos/videos operate strictly within your local Wi-Fi network; your media never leaves your local network.</li>
+        <li>The app contains zero personal tracking and zero advertising SDKs.</li>
+        <li>You are responsible for ensuring you have the rights to any media or scripts you upload locally.</li>
+      </ul>
+
+      <h2>2. Optional Subscriptions &amp; One-Time Purchases</h2>
+      <p>Core studio features are free. Optional <strong>Atelier Pro</strong> subscriptions and one-time purchases are processed solely through official app stores:</p>
+      <ul>
+        <li>Google Play, Amazon Appstore, Samsung Checkout, LG Billing, Roku Pay, and Apple StoreKit.</li>
+        <li>Pricing, free trials, auto-renewal, cancellation, and refund policies are governed by the respective store.</li>
+        <li>All billing and subscription management take place directly in your store account.</li>
+      </ul>
+
+      <div class="legal-note">
+        <strong>OLED Guard Safety Notice:</strong> Displaying static, high-brightness content for extended periods may contribute to image retention or burn-in on OLED/AMOLED displays. Always keep <em>OLED Guard</em> enabled (gentle micro-shift and subtle film grain), lower brightness when unattended, or use the sleep timer. The app is provided “as is” without warranty against hardware panel wear.
+      </div>
+
+      <h2>3. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, the developer is not liable for indirect damages, loss of local files, or hardware display wear arising from the use of Atelier Studio Pro.</p>
+
+      <h2>4. Developer Contact</h2>
+      <p>For questions about these Terms of Use, please contact: <a href="mailto:rudenko.slk@gmail.com"><strong>rudenko.slk@gmail.com</strong></a></p>
+    </main>
+
+    <footer class="legal-footer">
+      atelier Studio Pro · <a href="./privacy.html" style="color:inherit;">Privacy Policy</a> · <a href="mailto:rudenko.slk@gmail.com" style="color:inherit;">rudenko.slk@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

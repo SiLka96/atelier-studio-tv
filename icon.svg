@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Atelier Studio">
+  <defs>
+    <!-- Matte warm alabaster base -->
+    <linearGradient id="bg-alabaster" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EFE9"/>
+      <stop offset="52%" stop-color="#EAE7E1"/>
+      <stop offset="100%" stop-color="#DFDBD3"/>
+    </linearGradient>
+
+    <!-- Soft diagonal peach -> pearl -> mist-blue luminous sweep -->
+    <linearGradient id="luminous-sweep" x1="0.14" y1="0.12" x2="0.88" y2="0.90">
+      <stop offset="0%" stop-color="#F1CFC0"/>
+      <stop offset="48%" stop-color="#F6F3EE"/>
+      <stop offset="100%" stop-color="#C7D7E6"/>
+    </linearGradient>
+
+    <!-- Subtle internal highlight for optical depth -->
+    <radialGradient id="aperture-sheen" cx="0.34" cy="0.28" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8A99AA" stop-opacity="0.10"/>
+    </radialGradient>
+
+    <!-- Soft shadow ring under the aperture disk -->
+    <radialGradient id="disk-shadow" cx="0.5" cy="0.54" r="0.5">
+      <stop offset="72%" stop-color="#5B544A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#5B544A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Inner aperture ring bevel -->
+    <linearGradient id="ring-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#7D766B" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <clipPath id="disk-clip">
+      <circle cx="256" cy="256" r="146"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded square canvas -->
+  <rect x="8" y="8" width="496" height="496" rx="112" ry="112" fill="url(#bg-alabaster)"/>
+
+  <!-- Subtle outer hairline border -->
+  <rect x="8.5" y="8.5" width="495" height="495" rx="111.5" ry="111.5"
+        fill="none" stroke="#1E1C1A" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- Soft ambient grounding beneath the disk -->
+  <circle cx="256" cy="264" r="172" fill="url(#disk-shadow)"/>
+
+  <!-- Main luminous aperture disk -->
+  <g clip-path="url(#disk-clip)">
+    <circle cx="256" cy="256" r="146" fill="url(#luminous-sweep)"/>
+    <circle cx="256" cy="256" r="146" fill="url(#aperture-sheen)"/>
+    <!-- Delicate inner horizon band -->
+    <ellipse cx="298" cy="304" rx="164" ry="102" fill="#B8CBDE" fill-opacity="0.22"/>
+    <ellipse cx="204" cy="194" rx="134" ry="86" fill="#F2C8B6" fill-opacity="0.24"/>
+  </g>
+
+  <!-- Crisp matte hairline aperture border -->
+  <circle cx="256" cy="256" r="146" fill="none" stroke="url(#ring-edge)" stroke-width="2"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#1E1C1A" stroke-opacity="0.06" stroke-width="1"/>
+</svg>
