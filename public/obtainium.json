@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "id": "com.atelier.studio",
+      "url": "https://github.com/SiLka96/atelier-studio-tv",
+      "author": "SiLka96",
+      "name": "Atelier Studio",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"dontSortReleasesList\":false,\"useLatestAssetDateAsReleaseDate\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"v?([0-9]+\\\\.[0-9]+\\\\.[0-9]+)\",\"matchGroupToUse\":\"1\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"AtelierStudio-tv-release-.*\\\\.apk\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":false,\"appName\":\"Atelier Studio\",\"shizukuPretendToBeGooglePlay\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"Studio Backdrop, Softbox Fill Light, Window Gobos, VFX Chroma Key, Teleprompter, Dead-Pixel Test & OLED Ambient Clock for Android TV, Google TV & Fire TV.\"}"
+    }
+  ]
+}

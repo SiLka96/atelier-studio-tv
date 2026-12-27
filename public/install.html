@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EAE7E1" id="meta-theme-color">
+  <title>Install Atelier Studio Pro on TV — Direct APK, webOS, Tizen, Roku &amp; Obtainium</title>
+  <meta name="description" content="Direct download and sideload guide for Atelier Studio Pro v2.1.0 on Android TV, Google TV, Amazon Fire TV (Downloader &amp; Obtainium), LG webOS, Samsung Tizen, and Roku.">
+  <link rel="canonical" href="https://silka96.github.io/atelier-studio-tv/install.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Atelier Studio Pro">
+  <meta property="og:title" content="Install Atelier Studio Pro on Smart TV">
+  <meta property="og:description" content="1-click Android TV / Fire TV APK download, Obtainium auto-updates, LG webOS IPK, Samsung Tizen WGT, Roku ZIP, and offline scannable QR code.">
+  <meta property="og:url" content="https://silka96.github.io/atelier-studio-tv/install.html">
+  <meta property="og:image" content="https://silka96.github.io/atelier-studio-tv/icon.svg">
+
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+
+  <style>
+    :root {
+      --about-bg: #EAE7E1;
+      --about-surface: rgba(255, 253, 250, 0.84);
+      --about-surface-solid: #F7F5F0;
+      --about-border: rgba(28, 27, 25, 0.09);
+      --about-border-strong: rgba(28, 27, 25, 0.16);
+      --about-text: #1C1B19;
+      --about-muted: #625E57;
+      --about-accent: #1C1B19;
+      --about-accent-text: #F7F5F0;
+      --about-chip: rgba(28, 27, 25, 0.055);
+      --about-chip-hover: rgba(28, 27, 25, 0.1);
+      --about-code-bg: rgba(28, 27, 25, 0.06);
+      --about-shadow: 0 18px 48px rgba(28, 27, 25, 0.06);
+      --about-shadow-soft: 0 8px 24px rgba(28, 27, 25, 0.045);
+    }
+
+    html[data-theme="dark"] {
+      --about-bg: #1C1B19;
+      --about-surface: rgba(38, 36, 33, 0.86);
+      --about-surface-solid: #262421;
+      --about-border: rgba(234, 231, 225, 0.1);
+      --about-border-strong: rgba(234, 231, 225, 0.2);
+      --about-text: #EAE7E1;
+      --about-muted: #ABA69D;
+      --about-accent: #EAE7E1;
+      --about-accent-text: #1C1B19;
+      --about-chip: rgba(234, 231, 225, 0.07);
+      --about-chip-hover: rgba(234, 231, 225, 0.13);
+      --about-code-bg: rgba(234, 231, 225, 0.08);
+      --about-shadow: 0 20px 52px rgba(0, 0, 0, 0.34);
+      --about-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --about-bg: #1C1B19;
+        --about-surface: rgba(38, 36, 33, 0.86);
+        --about-surface-solid: #262421;
+        --about-border: rgba(234, 231, 225, 0.1);
+        --about-border-strong: rgba(234, 231, 225, 0.2);
+        --about-text: #EAE7E1;
+        --about-muted: #ABA69D;
+        --about-accent: #EAE7E1;
+        --about-accent-text: #1C1B19;
+        --about-chip: rgba(234, 231, 225, 0.07);
+        --about-chip-hover: rgba(234, 231, 225, 0.13);
+        --about-code-bg: rgba(234, 231, 225, 0.08);
+        --about-shadow: 0 20px 52px rgba(0, 0, 0, 0.34);
+        --about-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    html[data-lang="en"] .lang-ru { display: none; }
+    html[data-lang="ru"] .lang-en { display: none; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--about-bg);
+      color: var(--about-text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(64rem 40rem at 14% 6%, rgba(233, 211, 189, 0.34), transparent 62%),
+        radial-gradient(54rem 38rem at 88% 10%, rgba(203, 213, 206, 0.28), transparent 64%);
+      z-index: 0;
+    }
+
+    html[data-theme="dark"] body::before {
+      background:
+        radial-gradient(64rem 40rem at 14% 6%, rgba(164, 128, 98, 0.14), transparent 62%),
+        radial-gradient(54rem 38rem at 88% 10%, rgba(110, 124, 118, 0.12), transparent 64%);
+    }
+
+    .install-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .about-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 20px;
+      border-radius: 999px;
+      background: var(--about-surface);
+      border: 1px solid var(--about-border);
+      box-shadow: var(--about-shadow-soft);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .about-brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--about-text);
+      font-weight: 600;
+      font-size: 1.12rem;
+      letter-spacing: -0.025em;
+    }
+
+    .about-brand-dot {
+      opacity: 0.45;
+      font-weight: 400;
+    }
+
+    .about-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--about-muted);
+    }
+
+    .about-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .about-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--about-border);
+      background: var(--about-chip);
+      color: var(--about-text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .about-pill-btn:hover {
+      background: var(--about-chip-hover);
+      border-color: var(--about-border-strong);
+    }
+
+    .about-pill-btn.is-primary {
+      background: var(--about-accent);
+      color: var(--about-accent-text);
+      border-color: var(--about-accent);
+      font-weight: 600;
+    }
+
+    .about-pill-btn.is-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Hero split with offline QR */
+    .install-hero {
+      background: var(--about-surface);
+      border: 1px solid var(--about-border);
+      border-radius: 28px;
+      padding: 40px 38px;
+      box-shadow: var(--about-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .about-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--about-chip);
+      border: 1px solid var(--about-border);
+      color: var(--about-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .install-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.9vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .install-hero-lead {
+      margin: 0 0 24px;
+      color: var(--about-muted);
+      font-size: 1rem;
+      max-width: 56ch;
+    }
+
+    .install-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .install-cta-row .about-pill-btn {
+      padding: 12px 22px;
+      font-size: 0.94rem;
+    }
+
+    .qr-card {
+      background: #FAF8F4;
+      color: #1C1B19;
+      border: 1px solid rgba(28, 27, 25, 0.1);
+      border-radius: 22px;
+      padding: 16px;
+      width: 210px;
+      text-align: center;
+      box-shadow: var(--about-shadow-soft);
+    }
+
+    .qr-box {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4A463F;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .qr-toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .qr-tab {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(28, 27, 25, 0.14);
+      background: transparent;
+      color: #4A463F;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qr-tab.is-active {
+      background: #1C1B19;
+      color: #FAF8F4;
+      border-color: #1C1B19;
+    }
+
+    /* Platform guides */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .guide-card {
+      background: var(--about-surface);
+      border: 1px solid var(--about-border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: var(--about-shadow-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guide-card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .guide-ext {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--about-surface-solid);
+      border: 1px solid var(--about-border);
+      color: var(--about-muted);
+      white-space: nowrap;
+    }
+
+    .guide-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--about-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+
+    .guide-code {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--about-code-bg);
+      border: 1px solid var(--about-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--about-text);
+      overflow-x: auto;
+      word-break: break-all;
+    }
+
+    .guide-actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guide-actions .about-pill-btn {
+      font-size: 0.82rem;
+      padding: 7px 14px;
+    }
+
+    .about-footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--about-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--about-muted);
+    }
+
+    .about-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .about-footer a {
+      color: var(--about-muted);
+      text-decoration: none;
+    }
+
+    .about-footer a:hover {
+      color: var(--about-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 740px) {
+      .install-hero {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+        justify-items: start;
+      }
+      .qr-card {
+        width: 100%;
+        max-width: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="install-shell">
+    <header class="about-header">
+      <a class="about-brand" href="./">
+        <span>atelier</span>
+        <span class="about-brand-dot">·</span>
+        <span class="about-brand-sub">INSTALL</span>
+      </a>
+      <div class="about-header-actions">
+        <a class="about-pill-btn" href="./about.html">
+          <span class="lang-en">Overview</span>
+          <span class="lang-ru">Обзор</span>
+        </a>
+        <button type="button" class="about-pill-btn" id="lang-toggle-btn" aria-label="Switch language / Переключить язык">
+          <span class="lang-en">RU / EN</span>
+          <span class="lang-ru">EN / RU</span>
+        </button>
+        <button type="button" class="about-pill-btn" id="theme-toggle-btn" aria-label="Toggle theme / Сменить тему">
+          <span class="lang-en">Theme</span>
+          <span class="lang-ru">Тема</span>
+        </button>
+        <a class="about-pill-btn is-primary" href="./">
+          <span class="lang-en">Launch App</span>
+          <span class="lang-ru">Открыть студию</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="install-hero">
+        <div>
+          <div class="about-eyebrow">
+            <span>v2.1.0</span>
+            <span>·</span>
+            <span class="lang-en">Direct TV Sideload Hub</span>
+            <span class="lang-ru">Прямая установка на ТВ</span>
+          </div>
+
+          <h1 class="lang-en">Install Atelier Studio Pro on any Smart TV.</h1>
+          <h1 class="lang-ru">Установите Atelier Studio Pro на любой Smart TV.</h1>
+
+          <p class="install-hero-lead lang-en">1-click APK download for Android TV, Google TV, and Amazon Fire TV, plus Obtainium auto-updates and step-by-step Developer Mode instructions for LG webOS, Samsung Tizen, and Roku.</p>
+          <p class="install-hero-lead lang-ru">Скачивание APK в один клик для Android TV, Google TV и Amazon Fire TV, автообновления через Obtainium и короткие инструкции для LG webOS, Samsung Tizen и Roku.</p>
+
+          <div class="install-cta-row">
+            <a class="about-pill-btn is-primary" href="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/AtelierStudio-tv-release-2.1.0.apk">
+              <span class="lang-en">Download Android TV APK</span>
+              <span class="lang-ru">Скачать APK для Android TV</span>
+            </a>
+            <a class="about-pill-btn" href="./obtainium.json" download="obtainium.json">
+              <span class="lang-en">Obtainium Config</span>
+              <span class="lang-ru">Конфиг Obtainium</span>
+            </a>
+            <a class="about-pill-btn" href="https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0" target="_blank" rel="noopener">
+              <span class="lang-en">All v2.1.0 Files</span>
+              <span class="lang-ru">Все файлы v2.1.0</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="qr-card" aria-label="Offline QR code">
+          <div class="qr-box" id="qr-container"></div>
+          <p class="qr-caption" id="qr-caption">
+            <span class="lang-en">Scan for direct APK download</span>
+            <span class="lang-ru">Сканируйте для скачивания APK</span>
+          </p>
+          <div class="qr-toggle-row">
+            <button type="button" class="qr-tab is-active" data-qr-mode="apk">APK</button>
+            <button type="button" class="qr-tab" data-qr-mode="page">
+              <span class="lang-en">Hub</span>
+              <span class="lang-ru">Хаб</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="guide-grid" aria-label="Platform installation guides">
+        <!-- Android TV / Fire TV Downloader -->
+        <article class="guide-card">
+          <div class="guide-head">
+            <h2>
+              <span class="lang-en">Android TV &amp; Fire TV (Downloader)</span>
+              <span class="lang-ru">Android TV и Fire TV (Downloader)</span>
+            </h2>
+            <span class="guide-ext">.apk</span>
+          </div>
+          <ol class="guide-steps lang-en">
+            <li>Open the <strong>Downloader</strong> app by AFTVnews on your TV.</li>
+            <li>Enter the direct APK link below and press <strong>Go</strong>.</li>
+            <li>Allow installing unknown apps for Downloader if prompted, then tap <strong>Install</strong>.</li>
+          </ol>
+          <ol class="guide-steps lang-ru">
+            <li>Откройте приложение <strong>Downloader</strong> (AFTVnews) на телевизоре.</li>
+            <li>Введите прямую ссылку на APK ниже и нажмите <strong>Go</strong>.</li>
+            <li>При запросе разрешите установку из неизвестных источников и нажмите <strong>Install</strong>.</li>
+          </ol>
+          <code class="guide-code">https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/AtelierStudio-tv-release-2.1.0.apk</code>
+          <div class="guide-actions">
+            <a class="about-pill-btn is-primary" href="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/AtelierStudio-tv-release-2.1.0.apk">
+              <span class="lang-en">Download APK</span>
+              <span class="lang-ru">Скачать APK</span>
+            </a>
+            <button type="button" class="about-pill-btn" data-copy="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/AtelierStudio-tv-release-2.1.0.apk">
+              <span class="lang-en">Copy URL</span>
+              <span class="lang-ru">Копировать URL</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Obtainium -->
+        <article class="guide-card">
+          <div class="guide-head">
+            <h2>
+              <span class="lang-en">Obtainium Auto-Updates</span>
+              <span class="lang-ru">Автообновления через Obtainium</span>
+            </h2>
+            <span class="guide-ext">.json</span>
+          </div>
+          <ol class="guide-steps lang-en">
+            <li>In Obtainium, tap <strong>Import/Export → Obtainium Import</strong>.</li>
+            <li>Select <code>obtainium.json</code> or add the GitHub repo URL manually.</li>
+            <li>Obtainium tracks <code>AtelierStudio-tv-release-*.apk</code> automatically.</li>
+          </ol>
+          <ol class="guide-steps lang-ru">
+            <li>В Obtainium откройте <strong>Import/Export → Obtainium Import</strong>.</li>
+            <li>Выберите <code>obtainium.json</code> или добавьте ссылку на GitHub вручную.</li>
+            <li>Obtainium будет сам отслеживать новые <code>AtelierStudio-tv-release-*.apk</code>.</li>
+          </ol>
+          <code class="guide-code">https://github.com/SiLka96/atelier-studio-tv</code>
+          <div class="guide-actions">
+            <a class="about-pill-btn" href="./obtainium.json" download="obtainium.json">
+              <span class="lang-en">Download obtainium.json</span>
+              <span class="lang-ru">Скачать obtainium.json</span>
+            </a>
+            <button type="button" class="about-pill-btn" data-copy="https://silka96.github.io/atelier-studio-tv/obtainium.json">
+              <span class="lang-en">Copy Config URL</span>
+              <span class="lang-ru">Копировать URL</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- LG webOS -->
+        <article class="guide-card">
+          <div class="guide-head">
+            <h2>
+              <span class="lang-en">LG webOS Developer Mode</span>
+              <span class="lang-ru">LG webOS (Developer Mode)</span>
+            </h2>
+            <span class="guide-ext">.ipk</span>
+          </div>
+          <ol class="guide-steps lang-en">
+            <li>Install <strong>Developer Mode</strong> from LG Content Store and enable Key Server.</li>
+            <li>Pair your TV with <code>ares-setup-device</code> on your PC.</li>
+            <li>Install and launch the package with the CLI command below.</li>
+          </ol>
+          <ol class="guide-steps lang-ru">
+            <li>Установите <strong>Developer Mode</strong> из LG Content Store и включите Key Server.</li>
+            <li>Привяжите ТВ командой <code>ares-setup-device</code> на ПК.</li>
+            <li>Установите и запустите пакет командой ниже.</li>
+          </ol>
+          <code class="guide-code">ares-install -d tv com.atelier.studio_2.1.0_all.ipk
+ares-launch -d tv com.atelier.studio</code>
+          <div class="guide-actions">
+            <a class="about-pill-btn" href="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/com.atelier.studio_2.1.0_all.ipk">
+              <span class="lang-en">Download .ipk</span>
+              <span class="lang-ru">Скачать .ipk</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Samsung Tizen -->
+        <article class="guide-card">
+          <div class="guide-head">
+            <h2>
+              <span class="lang-en">Samsung Tizen TV</span>
+              <span class="lang-ru">Samsung Tizen TV</span>
+            </h2>
+            <span class="guide-ext">.wgt</span>
+          </div>
+          <ol class="guide-steps lang-en">
+            <li>Enable Developer Mode in Apps (enter <code>12345</code>) and enter your PC IP.</li>
+            <li>Re-sign the widget using <code>packaging/tizen/sign-tizen.ps1</code> with your Samsung cert.</li>
+            <li>Connect and install via Tizen Studio Device Manager or CLI.</li>
+          </ol>
+          <ol class="guide-steps lang-ru">
+            <li>Включите Developer Mode в разделе Apps (код <code>12345</code>) и укажите IP ПК.</li>
+            <li>Подпишите виджет скриптом <code>packaging/tizen/sign-tizen.ps1</code> своим сертификатом Samsung.</li>
+            <li>Установите через Tizen Studio Device Manager или CLI.</li>
+          </ol>
+          <code class="guide-code">.\packaging\tizen\sign-tizen.ps1
+tizen install -n AtelierStudio-2.1.0.wgt</code>
+          <div class="guide-actions">
+            <a class="about-pill-btn" href="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/AtelierStudio-2.1.0.wgt">
+              <span class="lang-en">Download .wgt</span>
+              <span class="lang-ru">Скачать .wgt</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Roku -->
+        <article class="guide-card">
+          <div class="guide-head">
+            <h2>
+              <span class="lang-en">Roku Developer Mode</span>
+              <span class="lang-ru">Roku (Developer Mode)</span>
+            </h2>
+            <span class="guide-ext">.zip</span>
+          </div>
+          <ol class="guide-steps lang-en">
+            <li>Press <strong>Home ×3, Up ×2, Right, Left, Right, Left, Right</strong> to enable Developer Mode.</li>
+            <li>Open your Roku's IP address in a browser on the same Wi-Fi network.</li>
+            <li>Upload <code>atelier-roku-channel-v2.1.0.zip</code> and click <strong>Install</strong>.</li>
+          </ol>
+          <ol class="guide-steps lang-ru">
+            <li>Нажмите <strong>Home ×3, Up ×2, Right, Left, Right, Left, Right</strong> для режима разработчика.</li>
+            <li>Откройте IP-адрес Roku в браузере в той же сети Wi-Fi.</li>
+            <li>Загрузите <code>atelier-roku-channel-v2.1.0.zip</code> и нажмите <strong>Install</strong>.</li>
+          </ol>
+          <code class="guide-code">http://&lt;ROKU_IP&gt;/plugin_install</code>
+          <div class="guide-actions">
+            <a class="about-pill-btn" href="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/atelier-roku-channel-v2.1.0.zip">
+              <span class="lang-en">Download Roku .zip</span>
+              <span class="lang-ru">Скачать Roku .zip</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Web / Smart TV Browser -->
+        <article class="guide-card">
+          <div class="guide-head">
+            <h2>
+              <span class="lang-en">Any Smart TV Browser / PWA</span>
+              <span class="lang-ru">Браузер любого ТВ / PWA</span>
+            </h2>
+            <span class="guide-ext">HTTPS</span>
+          </div>
+          <ol class="guide-steps lang-en">
+            <li>No sideloading needed — open the hosted PWA directly in your TV browser.</li>
+            <li>Works offline after the first load via Service Worker caching.</li>
+            <li>Pair your phone as a remote or download the self-hosted ZIP archive.</li>
+          </ol>
+          <ol class="guide-steps lang-ru">
+            <li>Без установки — откройте веб-версию прямо в браузере вашего телевизора.</li>
+            <li>После первой загрузки работает офлайн благодаря кэшированию Service Worker.</li>
+            <li>Либо скачайте архив PWA для локального запуска.</li>
+          </ol>
+          <code class="guide-code">https://silka96.github.io/atelier-studio-tv/</code>
+          <div class="guide-actions">
+            <a class="about-pill-btn is-primary" href="./">
+              <span class="lang-en">Launch Web TV</span>
+              <span class="lang-ru">Открыть веб-ТВ</span>
+            </a>
+            <a class="about-pill-btn" href="https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/atelier-web-pwa-v2.1.0.zip">
+              <span class="lang-en">PWA .zip</span>
+              <span class="lang-ru">PWA .zip</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="about-footer">
+      <span>atelier Studio Pro · v2.1.0</span>
+      <nav class="about-footer-links" aria-label="Footer navigation">
+        <a href="./"><span class="lang-en">Studio</span><span class="lang-ru">Студия</span></a>
+        <a href="./about.html"><span class="lang-en">Overview</span><span class="lang-ru">Обзор</span></a>
+        <a href="./remote.html"><span class="lang-en">Remote</span><span class="lang-ru">Пульт</span></a>
+        <a href="./privacy.html"><span class="lang-en">Privacy</span><span class="lang-ru">Конфиденциальность</span></a>
+        <a href="./terms.html"><span class="lang-en">Terms</span><span class="lang-ru">Условия</span></a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="./qr.js"></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var langBtn = document.getElementById('lang-toggle-btn');
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var metaTheme = document.getElementById('meta-theme-color');
+      var qrBox = document.getElementById('qr-container');
+      var qrCaption = document.getElementById('qr-caption');
+
+      var QR_URLS = {
+        apk: 'https://github.com/SiLka96/atelier-studio-tv/releases/download/v2.1.0/AtelierStudio-tv-release-2.1.0.apk',
+        page: 'https://silka96.github.io/atelier-studio-tv/install.html'
+      };
+      var activeQr = 'apk';
+
+      function renderQR(mode) {
+        activeQr = mode === 'page' ? 'page' : 'apk';
+        if (qrBox && window.AtelierQR) {
+          try {
+            qrBox.innerHTML = window.AtelierQR.toSvgString(QR_URLS[activeQr], {
+              margin: 2,
+              fg: '#1C1B19',
+              bg: '#FFFFFF'
+            });
+          } catch (_) {
+            qrBox.textContent = QR_URLS[activeQr];
+          }
+        }
+        if (qrCaption) {
+          qrCaption.innerHTML = activeQr === 'page'
+            ? '<span class="lang-en">Scan to open this install hub</span><span class="lang-ru">Сканируйте, чтобы открыть страницу</span>'
+            : '<span class="lang-en">Scan for direct APK download</span><span class="lang-ru">Сканируйте для скачивания APK</span>';
+        }
+        document.querySelectorAll('.qr-tab').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-qr-mode') === activeQr);
+        });
+      }
+
+      function applyLang(lang) {
+        var next = lang === 'ru' ? 'ru' : 'en';
+        root.setAttribute('data-lang', next);
+        root.setAttribute('lang', next);
+        try { localStorage.setItem('atelier-about-lang', next); } catch (_) {}
+      }
+
+      function applyTheme(theme) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        if (metaTheme) {
+          metaTheme.setAttribute('content', next === 'dark' ? '#1C1B19' : '#EAE7E1');
+        }
+        try { localStorage.setItem('atelier-about-theme', next); } catch (_) {}
+      }
+
+      var savedLang = null;
+      var savedTheme = null;
+      try {
+        savedLang = localStorage.getItem('atelier-about-lang');
+        savedTheme = localStorage.getItem('atelier-about-theme');
+      } catch (_) {}
+
+      if (savedLang === 'ru' || savedLang === 'en') {
+        applyLang(savedLang);
+      } else if ((navigator.language || '').toLowerCase().indexOf('ru') === 0) {
+        applyLang('ru');
+      }
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          applyLang(root.getAttribute('data-lang') === 'ru' ? 'en' : 'ru');
+        });
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      document.querySelectorAll('.qr-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderQR(btn.getAttribute('data-qr-mode'));
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          var orig = btn.innerHTML;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = root.getAttribute('data-lang') === 'ru' ? 'Скопировано' : 'Copied';
+              setTimeout(function () { btn.innerHTML = orig; }, 1600);
+            }).catch(function () {});
+          }
+        });
+      });
+
+      renderQR('apk');
+    })();
+  </script>
+</body>
+</html>
