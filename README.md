@@ -2,7 +2,13 @@
 
 **Atelier Studio Pro** — минималистичное zero-dependency приложение для Smart TV (Samsung Tizen, LG webOS, Android TV / Google TV / Fire TV) и Web/PWA, превращающее телевизор в матовый пастельный студийный фон, мягкую световую панель `2700–6500K`, проектор оконных теней (gobos), телесуфлёр и VFX-хромакей с управлением со смартфона по локальной Wi-Fi сети — без облаков и без установки второго приложения.
 
-Стратегия продукта и дорожная карта: [docs/PRODUCT_STRATEGY.md](docs/PRODUCT_STRATEGY.md).
+Стратегия продукта и документация:
+- **Web/PWA (Live):** https://silka96.github.io/atelier-studio-tv/
+- **Privacy Policy:** https://silka96.github.io/atelier-studio-tv/privacy.html
+- **Terms of Service:** https://silka96.github.io/atelier-studio-tv/terms.html
+- **Релизы (APK / AAB / IPK / WGT / Roku / tvOS):** https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
+- **Гайд публикации в сторах:** [docs/STORE_SUBMISSION_PLAYBOOK.md](docs/STORE_SUBMISSION_PLAYBOOK.md)
+- **Стратегия продукта:** [docs/PRODUCT_STRATEGY.md](docs/PRODUCT_STRATEGY.md)
 
 ## Быстрый старт
 
