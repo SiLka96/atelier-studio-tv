@@ -4,10 +4,14 @@
 
 Стратегия продукта и документация:
 - **Web/PWA (Live):** https://silka96.github.io/atelier-studio-tv/
+- **SEO Landing & Downloads (Live):** https://silka96.github.io/atelier-studio-tv/about.html
 - **Privacy Policy:** https://silka96.github.io/atelier-studio-tv/privacy.html
 - **Terms of Service:** https://silka96.github.io/atelier-studio-tv/terms.html
 - **Релизы (APK / AAB / IPK / WGT / Roku / tvOS):** https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
 - **Гайд публикации в сторах:** [docs/STORE_SUBMISSION_PLAYBOOK.md](docs/STORE_SUBMISSION_PLAYBOOK.md)
+- **Complete Store Form-Fill Sheet:** [docs/STORE_FIELDS_COMPLETE.md](docs/STORE_FIELDS_COMPLETE.md)
+- **Wide-Net ASO Pack (6 locales):** [docs/STORE_LISTINGS_RU_EN.md](docs/STORE_LISTINGS_RU_EN.md)
+- **SMM & Community Launch Playbook:** [docs/SMM_GROWTH_PLAYBOOK.md](docs/SMM_GROWTH_PLAYBOOK.md)
 - **Стратегия продукта:** [docs/PRODUCT_STRATEGY.md](docs/PRODUCT_STRATEGY.md)
 
 ## Быстрый старт

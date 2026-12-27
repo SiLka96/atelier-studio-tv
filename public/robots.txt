@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silka96.github.io/atelier-studio-tv/sitemap.xml

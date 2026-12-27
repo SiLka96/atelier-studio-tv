@@ -14,7 +14,9 @@ python scripts/build-all-releases.py
 - **Privacy Policy:** `https://silka96.github.io/atelier-studio-tv/privacy.html`
 - **Terms of Service:** `https://silka96.github.io/atelier-studio-tv/terms.html`
 - **Email поддержки:** `rudenko.slk@gmail.com`
-- **Тексты описаний:** [STORE_LISTINGS_RU_EN.md](file:///c:/Project/wallpaper/docs/STORE_LISTINGS_RU_EN.md)
+- **Тексты описаний и ASO (6 языков):** [STORE_LISTINGS_RU_EN.md](STORE_LISTINGS_RU_EN.md)
+- **Шпаргалка всех полей и ответов ревьюерам (6 сторов):** [STORE_FIELDS_COMPLETE.md](STORE_FIELDS_COMPLETE.md)
+- **План продвижения и SMM:** [SMM_GROWTH_PLAYBOOK.md](SMM_GROWTH_PLAYBOOK.md)
 
 ---
 

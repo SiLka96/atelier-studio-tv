@@ -379,6 +379,37 @@ async function run() {
     }
   });
 
+  await test('public/index.html and public/about.html contain valid SoftwareApplication JSON-LD', () => {
+    const ldRe = /<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    for (const file of ['index.html', 'about.html']) {
+      const html = fs.readFileSync(path.join(PUBLIC_DIR, file), 'utf8');
+      const blocks = [];
+      let m;
+      while ((m = ldRe.exec(html)) !== null) {
+        blocks.push(m[1].trim());
+      }
+      assert.ok(blocks.length > 0, `public/${file} missing application/ld+json block`);
+      let foundSoftwareApp = false;
+      for (let i = 0; i < blocks.length; i++) {
+        let parsed;
+        try {
+          parsed = JSON.parse(blocks[i]);
+        } catch (err) {
+          assert.fail(`public/${file} JSON-LD block #${i + 1} failed to parse: ${err.message}`);
+        }
+        const items = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed && parsed['@graph'])
+            ? parsed['@graph']
+            : [parsed];
+        if (items.some((item) => item && item['@type'] === 'SoftwareApplication')) {
+          foundSoftwareApp = true;
+        }
+      }
+      assert.ok(foundSoftwareApp, `public/${file} JSON-LD missing @type SoftwareApplication`);
+    }
+  });
+
   // ---------------------------------------------------------------------------
   // 3. QR generator tests
   // ---------------------------------------------------------------------------
@@ -448,7 +479,7 @@ async function run() {
     await waitForServer();
 
     await test('Static & core routes return 200', async () => {
-      for (const route of ['/', '/remote', '/remote.html', '/privacy.html', '/terms.html', '/manifest.json', '/sw.js', '/icon.svg', '/billing.js', '/api/info']) {
+      for (const route of ['/', '/remote', '/remote.html', '/about.html', '/robots.txt', '/sitemap.xml', '/privacy.html', '/terms.html', '/manifest.json', '/sw.js', '/icon.svg', '/billing.js', '/api/info']) {
         const res = await httpRequest('GET', route);
         assert.strictEqual(res.status, 200, `${route} returned ${res.status}`);
         assert.ok(res.buffer.length > 0, `${route} returned empty body`);

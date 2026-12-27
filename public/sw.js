@@ -1,11 +1,12 @@
 /* Atelier Studio Pro — Offline-first Service Worker */
 'use strict';
 
-const CACHE_NAME = 'atelier-v2.1.1';
+const CACHE_NAME = 'atelier-v2.1.2';
 
 const STATIC_SHELL = [
   './',
   './index.html',
+  './about.html',
   './remote.html',
   './styles.css',
   './shared.js',
