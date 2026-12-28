@@ -1098,7 +1098,7 @@ const server = http.createServer(async (req, res) => {
             writeStream.destroy();
             fs.unlink(dest, () => {});
             sendJson(res, 400, { error: 'Invalid media file signature.', code: 'INVALID_MEDIA_SIGNATURE' });
-            req.destroy();
+            req.resume();
           }
         }
       }
