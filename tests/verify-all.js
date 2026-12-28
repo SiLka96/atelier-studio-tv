@@ -1,19 +1,16 @@
 'use strict';
 
 const assert = require('assert');
+const crypto = require('crypto');
 const fs = require('fs');
 const http = require('http');
 const net = require('net');
+const os = require('os');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const UPLOADS_DIR = path.join(ROOT, 'uploads');
-const DATA_DIR = path.join(ROOT, 'data');
-const PRESETS_FILE = path.join(DATA_DIR, 'presets.json');
-const SUBSCRIPTION_FILE = path.join(DATA_DIR, 'subscription.json');
-const TELEPROMPTER_FILE = path.join(DATA_DIR, 'teleprompter.json');
 
 const TEST_PORT = 3848;
 const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
@@ -155,17 +152,22 @@ function checkFinderAt(matrix, row, col) {
   return true;
 }
 
-function snapshotFile(filePath) {
-  return fs.existsSync(filePath) ? fs.readFileSync(filePath) : null;
+function sha256File(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 }
 
-function restoreFile(filePath, content) {
-  if (content === null) {
-    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-  } else {
-    fs.mkdirSync(path.dirname(filePath), { recursive: true });
-    fs.writeFileSync(filePath, content);
+function listFilesRecursive(dir, baseDir = dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...listFilesRecursive(full, baseDir));
+    } else if (entry.isFile()) {
+      out.push(path.relative(baseDir, full).replace(/\\/g, '/'));
+    }
   }
+  return out.sort();
 }
 
 async function run() {
@@ -301,6 +303,36 @@ async function run() {
     assert.ok(Math.abs(cool[0] - cool[2]) <= 20, `Expected 6500K near-balanced RGB, got ${cool}`);
   });
 
+  await test('kelvinToRgb applies panelProfile, tempOffsetK, and greenMagentaShift', () => {
+    const base = shared.kelvinToRgb(3200);
+    const calibrated = shared.kelvinToRgb(3200, {
+      panelProfile: 'warm_oled',
+      tempOffsetK: 200,
+      greenMagentaShift: 15,
+    });
+    assert.strictEqual(calibrated.length, 3);
+    for (const ch of calibrated) {
+      assert.ok(Number.isInteger(ch) && ch >= 0 && ch <= 255, `Invalid RGB channel: ${ch}`);
+    }
+    assert.notDeepStrictEqual(calibrated, base, 'Calibrated RGB must differ from base kelvinToRgb(3200)');
+  });
+
+  await test('parseTeleprompterCues finds 3 cue markers and computes wordCount > 0', () => {
+    const parsed = shared.parseTeleprompterCues('# Intro\nHello [PAUSE] world\n[CUE: CTA] Buy now');
+    assert.ok(Array.isArray(parsed.cues), 'cues must be an array');
+    assert.strictEqual(parsed.cues.length, 3, `Expected 3 cues, got ${parsed.cues.length}`);
+    assert.ok(parsed.wordCount > 0, `Expected wordCount > 0, got ${parsed.wordCount}`);
+  });
+
+  await test('billing.js exposes isStoreChannel(), restorePurchases(), and skuId in PLANS', () => {
+    const billing = require(path.join(PUBLIC_DIR, 'billing.js'));
+    assert.strictEqual(typeof billing.isStoreChannel, 'function', 'billing.isStoreChannel must be a function');
+    assert.strictEqual(typeof billing.restorePurchases, 'function', 'billing.restorePurchases must be a function');
+    for (const [planKey, plan] of Object.entries(billing.PLANS || {})) {
+      assert.ok(plan && typeof plan.skuId === 'string' && plan.skuId.length > 0, `PLANS.${planKey} missing skuId`);
+    }
+  });
+
   await test('canAccessFeature gates pro features on free and allows all on pro', () => {
     for (const mode of ['backdrop', 'sweep', 'fill', 'vfx', 'calibrate', 'ambient']) {
       assert.strictEqual(shared.canAccessFeature(mode, 'free'), true, `free should access ${mode}`);
@@ -310,6 +342,31 @@ async function run() {
       assert.strictEqual(shared.canAccessFeature(proFeature, 'free'), false, `free must NOT access ${proFeature}`);
       assert.strictEqual(shared.canAccessFeature(proFeature, 'pro'), true, `pro should access ${proFeature}`);
     }
+  });
+
+  await test('resolveSequencerPool supports all, favorites, user and excludes teleprompter/calibrate', () => {
+    const builtins = [
+      { id: 'b-fill', tier: 'free', config: { screen: 'fill' } },
+      { id: 'b-pro', tier: 'pro', config: { screen: 'gobos' } },
+      { id: 'b-prompter', tier: 'free', config: { screen: 'teleprompter' } },
+      { id: 'b-cal', tier: 'free', config: { screen: 'calibrate' } },
+    ];
+    const users = [
+      { id: 'u-sweep', tier: 'free', config: { screen: 'sweep' } },
+      { id: 'u-prompter', tier: 'free', config: { screen: 'teleprompter' } },
+    ];
+
+    const poolAllFree = shared.resolveSequencerPool(builtins, users, [], 'all', false);
+    assert.deepStrictEqual(poolAllFree.map((p) => p.id), ['b-fill']);
+
+    const poolAllPro = shared.resolveSequencerPool(builtins, users, [], 'all', true);
+    assert.deepStrictEqual(poolAllPro.map((p) => p.id), ['b-fill', 'b-pro']);
+
+    const poolFav = shared.resolveSequencerPool(builtins, users, ['b-pro', 'b-cal', 'u-sweep'], 'favorites', true);
+    assert.deepStrictEqual(poolFav.map((p) => p.id), ['b-pro', 'u-sweep']);
+
+    const poolUser = shared.resolveSequencerPool(builtins, users, [], 'user', false);
+    assert.deepStrictEqual(poolUser.map((p) => p.id), ['u-sweep']);
   });
 
   // ---------------------------------------------------------------------------
@@ -410,6 +467,15 @@ async function run() {
     }
   });
 
+  await test('Tizen config.xml package attribute matches /^[A-Za-z0-9]{10}$/', () => {
+    const configPath = path.join(ROOT, 'platforms', 'tizen', 'config.xml');
+    assert.ok(fs.existsSync(configPath), 'Missing platforms/tizen/config.xml');
+    const xml = fs.readFileSync(configPath, 'utf8');
+    const match = /<tizen:application[^>]+package="([^"]+)"/.exec(xml);
+    assert.ok(match, 'Missing package attribute in <tizen:application>');
+    assert.match(match[1], /^[A-Za-z0-9]{10}$/, `Invalid Tizen package ID: ${match[1]}`);
+  });
+
   // ---------------------------------------------------------------------------
   // 3. QR generator tests
   // ---------------------------------------------------------------------------
@@ -456,22 +522,24 @@ async function run() {
   });
 
   // ---------------------------------------------------------------------------
-  // 4. Live HTTP / API / Security Tests
+  // 4. Live HTTP / API / Security Tests (isolated temp DATA_DIR & UPLOADS_DIR)
   // ---------------------------------------------------------------------------
   section(`4. Live HTTP/API & Security Tests (PORT=${TEST_PORT})`);
 
-  const prevPresets = snapshotFile(PRESETS_FILE);
-  const prevSubscription = snapshotFile(SUBSCRIPTION_FILE);
-  const prevTeleprompter = snapshotFile(TELEPROMPTER_FILE);
-  const prevUploads = new Set(fs.existsSync(UPLOADS_DIR) ? fs.readdirSync(UPLOADS_DIR) : []);
-
-  // Ensure clean starting state for tests
-  restoreFile(SUBSCRIPTION_FILE, null);
-  restoreFile(TELEPROMPTER_FILE, null);
-  restoreFile(PRESETS_FILE, '[]\n');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-wallpaper-qa-'));
+  const tmpDataDir = path.join(tmpRoot, 'data');
+  const tmpUploadsDir = path.join(tmpRoot, 'uploads');
+  fs.mkdirSync(tmpDataDir, { recursive: true });
+  fs.mkdirSync(tmpUploadsDir, { recursive: true });
+  fs.writeFileSync(path.join(tmpDataDir, 'presets.json'), '[]\n');
 
   const child = spawn(process.execPath, [path.join(ROOT, 'server.js')], {
-    env: { ...process.env, PORT: String(TEST_PORT) },
+    env: {
+      ...process.env,
+      PORT: String(TEST_PORT),
+      DATA_DIR: tmpDataDir,
+      UPLOADS_DIR: tmpUploadsDir,
+    },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 
@@ -527,6 +595,13 @@ async function run() {
         typeof patchRes.json.sleepEndsAt === 'number' && patchRes.json.sleepEndsAt > before,
         `Expected sleepEndsAt > ${before}, got ${patchRes.json.sleepEndsAt}`
       );
+
+      const wave3Res = await httpRequest('POST', '/api/state', {
+        body: { vfxMarkerOpacity: 55, mediaSlideshowSec: 30 },
+      });
+      assert.strictEqual(wave3Res.status, 200);
+      assert.strictEqual(wave3Res.json.vfxMarkerOpacity, 55);
+      assert.strictEqual(wave3Res.json.mediaSlideshowSec, 30);
     });
 
     await test('POST /api/state accepts lang ru/en and rejects invalid lang zz', async () => {
@@ -664,7 +739,20 @@ async function run() {
       await httpRequest('POST', '/api/subscription/reset');
     });
 
-    await test('Security: path traversal blocked (403/404) & .exe upload rejected (400)', async () => {
+    await test('POST /api/subscription purchase without receiptToken returns 402', async () => {
+      const res = await httpRequest('POST', '/api/subscription', {
+        body: { action: 'purchase', planType: 'lifetime' },
+      });
+      assert.strictEqual(res.status, 402, `Expected 402 without receiptToken, got ${res.status}`);
+    });
+
+    await test('POST /api/subscription/restore returns 200 with restored: false on Free', async () => {
+      const res = await httpRequest('POST', '/api/subscription/restore');
+      assert.strictEqual(res.status, 200, `Expected 200 from restore, got ${res.status}`);
+      assert.strictEqual(res.json.restored, false, `Expected restored: false on Free, got ${JSON.stringify(res.json)}`);
+    });
+
+    await test('Security: path traversal blocked (403/404), .exe & spoofed evil.png upload rejected (400)', async () => {
       const trav = await rawHttpGet('/../package.json');
       assert.ok(trav.status === 403 || trav.status === 404, `Expected 403/404 for traversal, got ${trav.status}`);
 
@@ -673,6 +761,18 @@ async function run() {
         body: Buffer.from('MZ00'),
       });
       assert.strictEqual(badExt.status, 400, `Expected 400 for .exe upload, got ${badExt.status}`);
+
+      const fakePngBody = Buffer.from('<html>bad</html>');
+      await httpRequest('POST', '/api/subscription', { body: { action: 'start_trial' } });
+      try {
+        const fakePng = await httpRequest('POST', '/api/upload?name=evil.png', {
+          headers: { 'Content-Type': 'image/png', 'Content-Length': fakePngBody.length },
+          body: fakePngBody,
+        });
+        assert.strictEqual(fakePng.status, 400, `Expected 400 for spoofed evil.png upload, got ${fakePng.status}`);
+      } finally {
+        await httpRequest('POST', '/api/subscription/reset');
+      }
     });
   } finally {
     child.kill('SIGTERM');
@@ -681,20 +781,133 @@ async function run() {
       setTimeout(resolve, 1500);
     });
 
-    // Clean up any files uploaded during test
-    if (fs.existsSync(UPLOADS_DIR)) {
-      for (const entry of fs.readdirSync(UPLOADS_DIR)) {
-        if (!prevUploads.has(entry)) {
-          fs.unlinkSync(path.join(UPLOADS_DIR, entry));
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4a. STUDIO_PIN HMAC Cookie / Bearer Token Auth (isolated server)
+  // ---------------------------------------------------------------------------
+  const PIN_TEST_PORT = 3858;
+  section(`4a. STUDIO_PIN HMAC Cookie & Bearer Token Auth (PORT=${PIN_TEST_PORT})`);
+
+  const pinTmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-wallpaper-pin-qa-'));
+  const pinTmpDataDir = path.join(pinTmpRoot, 'data');
+  const pinTmpUploadsDir = path.join(pinTmpRoot, 'uploads');
+  fs.mkdirSync(pinTmpDataDir, { recursive: true });
+  fs.mkdirSync(pinTmpUploadsDir, { recursive: true });
+  fs.writeFileSync(path.join(pinTmpDataDir, 'presets.json'), '[]\n');
+
+  function pinHttpRequest(method, urlPath, { headers = {}, body = null } = {}) {
+    return new Promise((resolve, reject) => {
+      const req = http.request(
+        {
+          hostname: '127.0.0.1',
+          port: PIN_TEST_PORT,
+          path: urlPath,
+          method,
+          headers,
+        },
+        (res) => {
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => {
+            const text = Buffer.concat(chunks).toString('utf8');
+            let json = null;
+            try {
+              json = JSON.parse(text);
+            } catch {
+              json = null;
+            }
+            resolve({ status: res.statusCode, headers: res.headers, text, json });
+          });
         }
+      );
+      req.on('error', reject);
+      if (body !== null) {
+        const payload = typeof body === 'string' ? body : JSON.stringify(body);
+        req.setHeader('Content-Type', 'application/json');
+        req.setHeader('Content-Length', Buffer.byteLength(payload));
+        req.write(payload);
       }
+      req.end();
+    });
+  }
+
+  const pinChild = spawn(process.execPath, [path.join(ROOT, 'server.js')], {
+    env: {
+      ...process.env,
+      PORT: String(PIN_TEST_PORT),
+      STUDIO_PIN: '4821',
+      DATA_DIR: pinTmpDataDir,
+      UPLOADS_DIR: pinTmpUploadsDir,
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+  try {
+    const startWait = Date.now();
+    while (Date.now() - startWait < 5000) {
+      try {
+        const h = await pinHttpRequest('GET', '/api/health');
+        if (h.status === 200) break;
+      } catch {
+        // retry
+      }
+      await new Promise((r) => setTimeout(r, 80));
     }
 
-    // Restore data files to exact pre-test state
-    restoreFile(PRESETS_FILE, prevPresets);
-    restoreFile(SUBSCRIPTION_FILE, prevSubscription);
-    restoreFile(TELEPROMPTER_FILE, prevTeleprompter);
+    await test('STUDIO_PIN auth: unauth POST /api/state -> 401, POST /api/pin -> 200 + token + cookie, Bearer -> 200', async () => {
+      const unauth = await pinHttpRequest('POST', '/api/state', { body: { brightness: 60 } });
+      assert.strictEqual(unauth.status, 401, `Expected 401 without PIN, got ${unauth.status}`);
+
+      const pinRes = await pinHttpRequest('POST', '/api/pin', { body: { pin: '4821' } });
+      assert.strictEqual(pinRes.status, 200, `Expected 200 from /api/pin, got ${pinRes.status}`);
+      assert.ok(pinRes.json && typeof pinRes.json.token === 'string' && pinRes.json.token.length > 0, 'Expected token in /api/pin response');
+
+      const setCookie = [].concat(pinRes.headers['set-cookie'] || []).join('; ');
+      assert.ok(
+        setCookie.includes('atelier_studio_session='),
+        `Expected Set-Cookie atelier_studio_session=, got ${setCookie}`
+      );
+
+      const authRes = await pinHttpRequest('POST', '/api/state', {
+        headers: { Authorization: `Bearer ${pinRes.json.token}` },
+        body: { brightness: 60 },
+      });
+      assert.strictEqual(authRes.status, 200, `Expected 200 with Bearer token, got ${authRes.status}`);
+      assert.strictEqual(authRes.json.brightness, 60);
+    });
+  } finally {
+    pinChild.kill('SIGTERM');
+    await new Promise((resolve) => {
+      pinChild.once('exit', resolve);
+      setTimeout(resolve, 1500);
+    });
+    fs.rmSync(pinTmpRoot, { recursive: true, force: true });
   }
+
+  // ---------------------------------------------------------------------------
+  // 4b. Pre-build SHA-256 Asset-Drift Check (public/ vs android-tv assets/web/)
+  // ---------------------------------------------------------------------------
+  section('4b. Pre-Build SHA-256 Asset-Drift Check');
+  await test('public/ matches platforms/android-tv/app/src/main/assets/web/ (SHA-256)', () => {
+    const androidWebDir = path.join(ROOT, 'platforms', 'android-tv', 'app', 'src', 'main', 'assets', 'web');
+    assert.ok(fs.existsSync(androidWebDir), 'Missing platforms/android-tv/app/src/main/assets/web');
+    const srcFiles = listFilesRecursive(PUBLIC_DIR);
+    const drifts = [];
+    for (const rel of srcFiles) {
+      const srcPath = path.join(PUBLIC_DIR, rel);
+      const dstPath = path.join(androidWebDir, rel);
+      if (!fs.existsSync(dstPath)) {
+        drifts.push(`missing in android-tv: ${rel}`);
+        continue;
+      }
+      if (sha256File(srcPath) !== sha256File(dstPath)) {
+        drifts.push(`hash mismatch: ${rel}`);
+      }
+    }
+    assert.strictEqual(drifts.length, 0, `Asset drift detected:\n  ${drifts.join('\n  ')}`);
+  });
 
   // ---------------------------------------------------------------------------
   // 5. Multi-platform packaging verification
@@ -766,6 +979,74 @@ async function run() {
     for (const rel of ['store-kit/icon-512x512.png', 'store-kit/tv-banner-320x180.png']) {
       const magic = readMagic(rel, PNG_MAGIC.length);
       assert.ok(magic.equals(PNG_MAGIC), `Invalid PNG magic for ${rel}: ${magic.toString('hex')}`);
+    }
+  });
+
+  function readPngDims(filePath) {
+    assert.ok(fs.existsSync(filePath), `Missing PNG file: ${filePath}`);
+    const buf = fs.readFileSync(filePath);
+    assert.ok(buf.length >= 24, `PNG too small: ${filePath}`);
+    assert.ok(buf.subarray(0, 8).equals(PNG_MAGIC), `Invalid PNG magic: ${filePath}`);
+    assert.strictEqual(buf.subarray(12, 16).toString('ascii'), 'IHDR', `Missing IHDR chunk: ${filePath}`);
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+
+  await test('Local WOFF2 fonts (inter-latin.woff2, inter-cyrillic.woff2) exist with wOF2 magic', () => {
+    const WOFF2_MAGIC = Buffer.from([0x77, 0x4f, 0x46, 0x32]);
+    for (const fontName of ['inter-latin.woff2', 'inter-cyrillic.woff2']) {
+      const fontPath = path.join(PUBLIC_DIR, 'fonts', fontName);
+      assert.ok(fs.existsSync(fontPath), `Missing font: public/fonts/${fontName}`);
+      const buf = fs.readFileSync(fontPath);
+      assert.ok(buf.length > 4, `Font file too small: public/fonts/${fontName}`);
+      assert.ok(
+        buf.subarray(0, 4).equals(WOFF2_MAGIC),
+        `Invalid wOF2 magic for public/fonts/${fontName}: ${buf.subarray(0, 4).toString('hex')}`
+      );
+    }
+  });
+
+  await test('Tizen icon (117x117) and Roku posters (540x405, 290x218) match exact IHDR dimensions', () => {
+    const checks = [
+      { file: path.join(ROOT, 'platforms', 'tizen', 'icon.png'), w: 117, h: 117 },
+      { file: path.join(ROOT, 'platforms', 'roku', 'images', 'roku-poster-fhd-540x405.png'), w: 540, h: 405 },
+      { file: path.join(ROOT, 'platforms', 'roku', 'images', 'roku-poster-hd-290x218.png'), w: 290, h: 218 },
+    ];
+    for (const c of checks) {
+      const dims = readPngDims(c.file);
+      assert.strictEqual(dims.width, c.w, `${path.relative(ROOT, c.file)} width expected ${c.w}, got ${dims.width}`);
+      assert.strictEqual(dims.height, c.h, `${path.relative(ROOT, c.file)} height expected ${c.h}, got ${dims.height}`);
+    }
+  });
+
+  await test('releases/SHA256SUMS.txt matches actual hashes and contains zero tvOS entries', () => {
+    const sumsPath = path.join(RELEASES_DIR, 'SHA256SUMS.txt');
+    assert.ok(fs.existsSync(sumsPath), 'Missing releases/SHA256SUMS.txt');
+    const lines = fs.readFileSync(sumsPath, 'utf8')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    assert.ok(lines.length > 0, 'SHA256SUMS.txt is empty');
+
+    const releaseFiles = fs.readdirSync(RELEASES_DIR)
+      .filter((name) => name !== 'SHA256SUMS.txt' && fs.statSync(path.join(RELEASES_DIR, name)).isFile());
+    const tvosInDir = releaseFiles.filter((name) => /tvos/i.test(name));
+    assert.strictEqual(tvosInDir.length, 0, `Unexpected tvOS file(s) in releases/: ${tvosInDir.join(', ')}`);
+
+    const listedFiles = new Set();
+    for (const line of lines) {
+      assert.strictEqual(/tvos/i.test(line), false, `Unexpected tvOS entry in SHA256SUMS.txt: ${line}`);
+      const m = /^([a-f0-9]{64})\s+\*?(.+)$/i.exec(line);
+      assert.ok(m, `Malformed SHA256SUMS.txt line: ${line}`);
+      const expectedHash = m[1].toLowerCase();
+      const fileName = m[2].trim();
+      const fullPath = path.join(RELEASES_DIR, fileName);
+      assert.ok(fs.existsSync(fullPath), `Missing file referenced in SHA256SUMS.txt: ${fileName}`);
+      const actualHash = sha256File(fullPath).toLowerCase();
+      assert.strictEqual(actualHash, expectedHash, `SHA-256 mismatch for ${fileName}`);
+      listedFiles.add(fileName);
+    }
+    for (const fileName of releaseFiles) {
+      assert.ok(listedFiles.has(fileName), `Release file missing from SHA256SUMS.txt: ${fileName}`);
     }
   });
 

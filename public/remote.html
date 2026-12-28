@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EAE7E1">
   <title>atelier — Phone Remote</title>
   <link rel="manifest" href="./manifest.json">
@@ -24,11 +24,20 @@
             <button type="button" data-lang="en">EN</button>
           </div>
           <span class="remote-status">
-            <span class="status-dot is-connected" id="conn-dot"></span>
-            <span id="conn-label">Studio TV · Live</span>
+            <span class="status-dot" id="conn-dot"></span>
+            <span id="conn-label">Connecting…</span>
           </span>
         </div>
       </header>
+
+      <div id="pin-gate-banner" class="info-strip is-hidden" style="flex-direction:column;align-items:stretch;gap:8px;margin-bottom:12px;">
+        <strong id="pin-gate-title" style="font-size:0.8rem;">Studio PIN Required</strong>
+        <form id="pin-gate-form" style="display:flex;gap:8px;">
+          <input id="pin-gate-input" class="atelier-input" type="password" autocomplete="off" inputmode="numeric" placeholder="Enter STUDIO_PIN" style="flex:1;">
+          <button type="submit" id="pin-gate-submit" class="btn-primary-pill" style="padding:8px 14px;font-size:0.8rem;">Unlock</button>
+        </form>
+        <small id="pin-gate-error" class="is-hidden" style="color:#c2410c;font-size:0.75rem;"></small>
+      </div>
 
       <button type="button" class="remote-pro-banner" id="remote-pro-banner" style="margin-bottom:12px;">
         <span>
@@ -244,15 +253,37 @@
           </div>
           <input id="sl-vfxGain" class="atelier-slider" type="range" min="20" max="100" value="80">
         </div>
+
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span id="lbl-vfxMarkerOpacity">Marker Opacity</span>
+            <span class="slider-value" id="val-vfxMarkerOpacity">55%</span>
+          </div>
+          <input id="sl-vfxMarkerOpacity" class="atelier-slider" type="range" min="15" max="100" step="1" value="55">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span id="lbl-vfxSpillBorder">VFX Spill Border</span>
+            <span class="slider-value" id="val-vfxSpillBorder">0%</span>
+          </div>
+          <input id="sl-vfxSpillBorder" class="atelier-slider" type="range" min="0" max="30" step="1" value="0">
+        </div>
       </div>
 
       <!-- Teleprompter Controls -->
       <div class="control-group is-hidden" id="teleprompter-controls">
         <textarea id="prompter-script-input" class="atelier-textarea" placeholder="Paste or type your studio script here…"></textarea>
+        <div class="prompter-stats-bar" id="prompter-stats-bar">0 words · 00:00</div>
+        <div class="prompter-cue-list" id="prompter-cue-list"></div>
         <button type="button" class="btn-primary-pill" id="prompter-send-btn">Send Script to TV</button>
         <div class="remote-row-actions" style="margin-top:0;">
           <button type="button" class="remote-secondary-btn" id="prompter-play-btn">Play</button>
           <button type="button" class="remote-secondary-btn" id="prompter-reset-btn">Reset Top</button>
+        </div>
+        <div class="remote-row-actions" style="margin-top:0;">
+          <button type="button" class="remote-secondary-btn" id="prompter-prev-cue-btn">← Prev Cue</button>
+          <button type="button" class="remote-secondary-btn" id="prompter-next-cue-btn">Next Cue →</button>
         </div>
         <div class="slider-row">
           <div class="slider-label-row">
@@ -331,6 +362,16 @@
           </div>
           <input id="sl-sequencerIntervalSec" class="atelier-slider" type="range" min="5" max="120" step="5" value="15">
         </div>
+        <div style="margin-top:8px;">
+          <div class="slider-label-row" style="margin-bottom:6px;">
+            <span id="lbl-sequencerSource">Sequencer Pool</span>
+          </div>
+          <div class="chip-grid" id="sequencer-source-chips">
+            <button type="button" class="mini-pill-btn" data-seq-source="all">All</button>
+            <button type="button" class="mini-pill-btn" data-seq-source="favorites">Favorites</button>
+            <button type="button" class="mini-pill-btn" data-seq-source="user">Saved</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -353,6 +394,18 @@
         <button type="button" class="mini-pill-btn" id="show-media-btn">Show on TV</button>
       </div>
 
+      <div style="margin-top:10px;">
+        <div class="slider-label-row" style="margin-bottom:6px;">
+          <span id="lbl-mediaSlideshowSec">Slideshow</span>
+        </div>
+        <div class="chip-grid" id="media-slideshow-chips">
+          <button type="button" class="mini-pill-btn" data-slideshow-sec="0">Off</button>
+          <button type="button" class="mini-pill-btn" data-slideshow-sec="15">15s</button>
+          <button type="button" class="mini-pill-btn" data-slideshow-sec="30">30s</button>
+          <button type="button" class="mini-pill-btn" data-slideshow-sec="60">60s</button>
+        </div>
+      </div>
+
       <div class="media-list" id="media-list"></div>
     </section>
 
@@ -370,6 +423,31 @@
       <div class="toggle-row">
         <span>Subtle TV navigation click</span>
         <button type="button" class="toggle-switch" id="sound-toggle" aria-label="Toggle sound click"></button>
+      </div>
+
+      <div class="divider-line" style="margin-top:12px;padding-top:12px;">
+        <div class="slider-label-row" style="margin-bottom:7px;">
+          <span id="lbl-panel-cal-title">TV Panel Calibration</span>
+        </div>
+        <div class="chip-grid" id="panel-profile-chips" style="margin-bottom:10px;">
+          <button type="button" class="mini-pill-btn" data-panel-profile="neutral">Neutral</button>
+          <button type="button" class="mini-pill-btn" data-panel-profile="warm_oled">Warm OLED</button>
+          <button type="button" class="mini-pill-btn" data-panel-profile="cool_led">Cool LED</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span id="lbl-tempOffsetK">Temp Offset</span>
+            <span class="slider-value" id="val-tempOffsetK">0K</span>
+          </div>
+          <input id="sl-tempOffsetK" class="atelier-slider" type="range" min="-500" max="500" step="25" value="0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label-row">
+            <span id="lbl-greenMagentaShift">Green / Magenta</span>
+            <span class="slider-value" id="val-greenMagentaShift">0</span>
+          </div>
+          <input id="sl-greenMagentaShift" class="atelier-slider" type="range" min="-50" max="50" step="1" value="0">
+        </div>
       </div>
     </section>
   </div>

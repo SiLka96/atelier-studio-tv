@@ -569,7 +569,10 @@ def main():
     icon_512 = os.path.join(STORE_KIT, "icon-512x512.png")
     make_icon(512, icon_512)
     copy_asset(icon_512, os.path.join(ROOT, "platforms", "android-tv", "app", "src", "main", "res", "mipmap-xxxhdpi", "ic_launcher.png"))
-    copy_asset(icon_512, os.path.join(ROOT, "platforms", "tizen", "icon.png"))
+
+    tizen_117 = os.path.join(STORE_KIT, "tizen-icon-117x117.png")
+    make_icon(117, tizen_117)
+    copy_asset(tizen_117, os.path.join(ROOT, "platforms", "tizen", "icon.png"))
 
     webos_80 = os.path.join(STORE_KIT, "webos-icon-80x80.png")
     webos_130 = os.path.join(STORE_KIT, "webos-large-icon-130x130.png")
@@ -586,17 +589,21 @@ def main():
     make_banner(1280, 720, os.path.join(STORE_KIT, "tv-banner-1280x720.png"), show_subtitle=True)
     make_banner(1024, 500, os.path.join(STORE_KIT, "feature-graphic-1024x500.png"), show_subtitle=True)
 
-    # Roku posters & splash
-    roku_hd = os.path.join(STORE_KIT, "roku-poster-hd-540x405.png")
-    roku_fhd = os.path.join(STORE_KIT, "roku-poster-fhd-1080x720.png")
+    # Roku posters & splash (store-standard 290x218 HD + 540x405 FHD)
+    roku_hd_290 = os.path.join(STORE_KIT, "roku-poster-hd-290x218.png")
+    roku_fhd_540 = os.path.join(STORE_KIT, "roku-poster-hd-540x405.png")
+    roku_fhd_1080 = os.path.join(STORE_KIT, "roku-poster-fhd-1080x720.png")
     roku_splash = os.path.join(STORE_KIT, "roku-splash-fhd-1920x1080.png")
-    make_banner(540, 405, roku_hd, show_subtitle=True)
-    make_banner(1080, 720, roku_fhd, show_subtitle=True)
+    make_banner(290, 218, roku_hd_290, show_subtitle=False)
+    make_banner(540, 405, roku_fhd_540, show_subtitle=True)
+    make_banner(1080, 720, roku_fhd_1080, show_subtitle=True)
     make_roku_splash(roku_splash)
 
     roku_images = os.path.join(ROOT, "platforms", "roku", "images")
-    copy_asset(roku_hd, os.path.join(roku_images, "roku-poster-hd-540x405.png"))
-    copy_asset(roku_fhd, os.path.join(roku_images, "roku-poster-fhd-1080x720.png"))
+    copy_asset(roku_hd_290, os.path.join(roku_images, "roku-poster-hd-290x218.png"))
+    copy_asset(roku_fhd_540, os.path.join(roku_images, "roku-poster-fhd-540x405.png"))
+    copy_asset(roku_fhd_540, os.path.join(roku_images, "roku-poster-hd-540x405.png"))
+    copy_asset(roku_fhd_1080, os.path.join(roku_images, "roku-poster-fhd-1080x720.png"))
     copy_asset(roku_splash, os.path.join(roku_images, "roku-splash-fhd-1920x1080.png"))
 
     # 4 crisp 1920x1080 store screenshots

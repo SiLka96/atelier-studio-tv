@@ -74,6 +74,126 @@
     return Math.max(min, Math.min(max, v));
   }
 
+  function getCalibOpts(state) {
+    return {
+      panelProfile: state && state.panelProfile,
+      tempOffsetK: state && state.tempOffsetK,
+      greenMagentaShift: state && state.greenMagentaShift,
+    };
+  }
+
+  // LRU cache for pre-blurred gobo masks (blinds, window, arch)
+  const GOBO_CACHE_MAX = 6;
+  const goboMaskCache = new Map();
+
+  function getCachedGoboMask(pattern, w, h, softness, blurPx, shadowColor, isMini) {
+    const softBucket = Math.round(softness * 20);
+    const colKey = `${shadowColor[0]},${shadowColor[1]},${shadowColor[2]}`;
+    const key = `${pattern}|${Math.round(w)}x${Math.round(h)}|${softBucket}|${Math.round(blurPx)}|${colKey}|${isMini ? 1 : 0}`;
+
+    if (goboMaskCache.has(key)) {
+      const existing = goboMaskCache.get(key);
+      // Refresh LRU order
+      goboMaskCache.delete(key);
+      goboMaskCache.set(key, existing);
+      return existing;
+    }
+
+    if (typeof document === 'undefined' || !document.createElement) {
+      return null;
+    }
+
+    const diag = Math.ceil(Math.hypot(w, h) * 1.45);
+    const pad = Math.ceil(blurPx * 2.5) + 4;
+    const cw = Math.max(16, Math.min(2048, diag + pad * 2));
+    const ch = Math.max(16, Math.min(2048, diag + pad * 2));
+    const scale = cw / (diag + pad * 2);
+
+    const off = document.createElement('canvas');
+    off.width = cw;
+    off.height = ch;
+    const octx = off.getContext('2d');
+    if (!octx) return null;
+
+    octx.save();
+    octx.translate(cw / 2, ch / 2);
+    octx.scale(scale, scale);
+
+    const layers = [
+      { scale: 1.0, alpha: 0.26 - softness * 0.06 },
+      { scale: 1.06 + softness * 0.08, alpha: 0.11 },
+    ];
+
+    safeSetFilter(octx, `blur(${blurPx.toFixed(1)}px)`);
+
+    for (let li = 0; li < layers.length; li++) {
+      const layer = layers[li];
+      octx.save();
+      octx.fillStyle = rgbCss(shadowColor, layer.alpha);
+
+      if (pattern === 'blinds') {
+        const spanW = Math.hypot(w, h) * 1.4;
+        const spanH = Math.hypot(w, h) * 1.4;
+        const slatCount = isMini ? 7 : 11;
+        const step = spanH / slatCount;
+        const slatH = step * (0.42 + softness * 0.08) * layer.scale;
+        for (let i = 0; i < slatCount; i++) {
+          const sy = -spanH / 2 + i * step;
+          octx.fillRect(-spanW / 2, sy, spanW, slatH);
+        }
+      } else if (pattern === 'window') {
+        const span = Math.hypot(w, h) * 1.6;
+        const frameW = w * 0.62 * layer.scale;
+        const frameH = h * 0.72 * layer.scale;
+        const mullion = Math.min(w, h) * (isMini ? 0.045 : 0.036) * layer.scale;
+
+        octx.beginPath();
+        octx.rect(-span / 2, -span / 2, span, span);
+        octx.rect(-frameW / 2, -frameH / 2, frameW, frameH);
+        octx.fill('evenodd');
+
+        octx.fillRect(-mullion / 2, -frameH / 2, mullion, frameH);
+        octx.fillRect(-frameW / 2, -mullion * 0.8, frameW, mullion * 0.9);
+      } else if (pattern === 'arch') {
+        const span = Math.hypot(w, h) * 1.6;
+        const archW = w * 0.44 * layer.scale;
+        const archR = archW / 2;
+        const archBodyH = h * 0.46 * layer.scale;
+        const topY = -archBodyH * 0.55;
+        const botY = archBodyH * 0.72;
+
+        octx.beginPath();
+        octx.rect(-span / 2, -span / 2, span, span);
+        octx.moveTo(-archR, botY);
+        octx.lineTo(-archR, topY + archR);
+        octx.arc(0, topY + archR, archR, Math.PI, 0, false);
+        octx.lineTo(archR, botY);
+        octx.closePath();
+        octx.fill('evenodd');
+      }
+
+      octx.restore();
+    }
+
+    safeSetFilter(octx, 'none');
+    octx.restore();
+
+    const entry = { canvas: off, drawW: diag + pad * 2, drawH: diag + pad * 2 };
+    goboMaskCache.set(key, entry);
+
+    while (goboMaskCache.size > GOBO_CACHE_MAX) {
+      const oldestKey = goboMaskCache.keys().next().value;
+      const old = goboMaskCache.get(oldestKey);
+      goboMaskCache.delete(oldestKey);
+      if (old && old.canvas) {
+        old.canvas.width = 0;
+        old.canvas.height = 0;
+      }
+    }
+
+    return entry;
+  }
+
   function safeSetFilter(ctx, filterStr) {
     try {
       if ('filter' in ctx) ctx.filter = filterStr;
@@ -294,7 +414,7 @@
     if (state.fillSplit === true) {
       const rightTemp = state.fillRightTemp || 5600;
       const rightSwatch = getSwatch(state.fillRightTint || 'mist');
-      const rightKelvin = kelvinToRgb(rightTemp);
+      const rightKelvin = kelvinToRgb(rightTemp, getCalibOpts(state));
       const rightCore = mixRgb(rightKelvin, rightSwatch.c, Math.max(0.16, mixAmt));
 
       const hg = ctx.createLinearGradient(0, 0, w, 0);
@@ -340,7 +460,10 @@
 
     const shiftX = state.oledGuard && !options.isMini ? Math.sin(tSec * 0.18) * 3 : 0;
     const shiftY = state.oledGuard && !options.isMini ? Math.cos(tSec * 0.13) * 2 : 0;
+    const markerOpacity = clamp(state.vfxMarkerOpacity ?? 75, 15, 100) / 100;
 
+    ctx.save();
+    ctx.globalAlpha *= markerOpacity;
     drawTrackingMarkers(
       ctx,
       w,
@@ -351,6 +474,26 @@
       shiftY,
       Boolean(options.isMini)
     );
+    ctx.restore();
+
+    const spillPct = clamp(Number(state.vfxSpillBorder) || 0, 0, 30);
+    if (spillPct > 0.1) {
+      const bx = (w * spillPct) / 100;
+      const by = (h * spillPct) / 100;
+      ctx.save();
+      ctx.fillStyle = '#181818';
+      ctx.fillRect(0, 0, w, by);
+      ctx.fillRect(0, h - by, w, by);
+      ctx.fillRect(0, by, bx, Math.max(0, h - by * 2));
+      ctx.fillRect(w - bx, by, bx, Math.max(0, h - by * 2));
+      // Subtle feathered neutral inner edge against spill reflection
+      const edgeGradH = ctx.createLinearGradient(0, by, 0, by + Math.min(28, h * 0.04));
+      edgeGradH.addColorStop(0, 'rgba(24, 24, 24, 0.42)');
+      edgeGradH.addColorStop(1, 'rgba(24, 24, 24, 0)');
+      ctx.fillStyle = edgeGradH;
+      ctx.fillRect(bx, by, Math.max(0, w - bx * 2), Math.min(28, h * 0.04));
+      ctx.restore();
+    }
   }
 
   function drawTrackingMarkers(ctx, w, h, layout, color, shiftX, shiftY, isMini) {
@@ -493,6 +636,21 @@
       return;
     }
 
+    const shadowColor = mixRgb(wallShadow, [48, 44, 40], 0.58);
+
+    if (pattern === 'blinds' || pattern === 'window' || pattern === 'arch') {
+      const cached = getCachedGoboMask(pattern, w, h, softness, blurPx, shadowColor, isMini);
+      if (cached && cached.canvas) {
+        ctx.save();
+        ctx.translate(w * 0.5 + driftX, h * 0.5 + driftY);
+        ctx.rotate(angleRad);
+        ctx.drawImage(cached.canvas, -cached.drawW / 2, -cached.drawH / 2, cached.drawW, cached.drawH);
+        ctx.restore();
+        applyBrightnessDim(ctx, w, h, bright);
+        return;
+      }
+    }
+
     ctx.save();
     // Apply blur via CanvasFilter when supported, plus layered alpha feathering fallback
     safeSetFilter(ctx, `blur(${blurPx.toFixed(1)}px)`);
@@ -501,8 +659,6 @@
       { scale: 1.0, alpha: 0.26 - softness * 0.06 },
       { scale: 1.06 + softness * 0.08, alpha: 0.11 },
     ];
-
-    const shadowColor = mixRgb(wallShadow, [48, 44, 40], 0.58);
 
     for (let li = 0; li < layers.length; li++) {
       const layer = layers[li];
@@ -1127,7 +1283,7 @@
     const time = Number.isFinite(tSec) ? tSec : 0;
     const mode = options.forceMode || safeState.screen || 'sweep';
     const swatch = getSwatch(safeState.tintPreset);
-    const kelvinRgb = kelvinToRgb(safeState.colorTemp || 4200);
+    const kelvinRgb = kelvinToRgb(safeState.colorTemp || 4200, getCalibOpts(safeState));
     const bright = clamp((safeState.brightness ?? 82) / 100, 0.1, 1);
 
     ctx.save();

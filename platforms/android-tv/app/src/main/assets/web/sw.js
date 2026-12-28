@@ -1,7 +1,8 @@
 /* Atelier Studio Pro — Offline-first Service Worker */
 'use strict';
 
-const CACHE_NAME = 'atelier-v2.1.3';
+const CACHE_NAME = 'atelier-v2.3.0';
+const MEDIA_CACHE_NAME = 'atelier-media-v1';
 
 const STATIC_SHELL = [
   './',
@@ -11,6 +12,8 @@ const STATIC_SHELL = [
   './obtainium.json',
   './remote.html',
   './styles.css',
+  './fonts/inter-cyrillic.woff2',
+  './fonts/inter-latin.woff2',
   './shared.js',
   './billing.js',
   './renderer.js',
@@ -50,7 +53,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== MEDIA_CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -61,35 +64,66 @@ function isSSEPath(pathname) {
   return pathname === '/api/events' || pathname.startsWith('/api/events/');
 }
 
-function isNetworkFirstPath(pathname) {
-  return pathname.startsWith('/api/') || pathname.startsWith('/media/');
+function isApiPath(pathname) {
+  return pathname === '/api' || pathname.startsWith('/api/');
 }
 
-async function networkFirst(request) {
+function isMediaPath(pathname) {
+  return pathname.startsWith('/media/');
+}
+
+async function networkFirstMedia(request) {
   try {
     const response = await fetch(request);
     if (response && response.ok && request.method === 'GET') {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await caches.open(MEDIA_CACHE_NAME);
       cache.put(request, response.clone()).catch(() => {});
     }
     return response;
   } catch (err) {
-    const cached = await caches.match(request);
+    const cache = await caches.open(MEDIA_CACHE_NAME);
+    const cached = await cache.match(request);
     if (cached) return cached;
-    throw err;
+    return new Response('Offline', {
+      status: 503,
+      statusText: 'Service Unavailable',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
   }
 }
 
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
 
-  const response = await fetch(request);
-  if (response && response.ok && response.type === 'basic') {
-    const cache = await caches.open(CACHE_NAME);
-    cache.put(request, response.clone()).catch(() => {});
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response && response.ok && response.type === 'basic') {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    return cached;
   }
-  return response;
+
+  const networkResponse = await networkPromise;
+  if (networkResponse) {
+    return networkResponse;
+  }
+
+  if (request.mode === 'navigate') {
+    const fallback = await cache.match('./index.html');
+    if (fallback) return fallback;
+  }
+
+  return new Response('Offline', {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
 }
 
 self.addEventListener('fetch', (event) => {
@@ -106,18 +140,19 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests.
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept or cache Server-Sent Events streams.
+  // Never intercept or cache Server-Sent Events streams or /api/* endpoints.
   if (
     isSSEPath(url.pathname) ||
+    isApiPath(url.pathname) ||
     (request.headers.get('accept') || '').includes('text/event-stream')
   ) {
     return;
   }
 
-  if (isNetworkFirstPath(url.pathname)) {
-    event.respondWith(networkFirst(request));
+  if (isMediaPath(url.pathname)) {
+    event.respondWith(networkFirstMedia(request));
     return;
   }
 
-  event.respondWith(cacheFirst(request));
+  event.respondWith(staleWhileRevalidate(request));
 });

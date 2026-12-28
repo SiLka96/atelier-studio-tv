@@ -303,6 +303,44 @@
         }
       }
     }
+    // Rule 3: finder-like patterns 10111010000 or 00001011101 (x40)
+    const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    const p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c <= size - 11; c++) {
+        let m1 = true, m2 = true;
+        for (let k = 0; k < 11; k++) {
+          const val = m[r][c + k];
+          if (val !== p1[k]) m1 = false;
+          if (val !== p2[k]) m2 = false;
+          if (!m1 && !m2) break;
+        }
+        if (m1) score += 40;
+        if (m2) score += 40;
+      }
+    }
+    for (let c = 0; c < size; c++) {
+      for (let r = 0; r <= size - 11; r++) {
+        let m1 = true, m2 = true;
+        for (let k = 0; k < 11; k++) {
+          const val = m[r + k][c];
+          if (val !== p1[k]) m1 = false;
+          if (val !== p2[k]) m2 = false;
+          if (!m1 && !m2) break;
+        }
+        if (m1) score += 40;
+        if (m2) score += 40;
+      }
+    }
+    // Rule 4: proportion of dark modules vs 50%
+    let dark = 0;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (m[r][c] === 1) dark++;
+      }
+    }
+    const total = size * size;
+    score += Math.floor(Math.abs((dark * 100) / total - 50) / 5) * 10;
     return score;
   }
 

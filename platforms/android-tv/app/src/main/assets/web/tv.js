@@ -8,6 +8,8 @@
     lerp,
     canAccessFeature,
     isProPreset,
+    resolveSequencerPool,
+    parseTeleprompterCues,
   } = window.AtelierShared;
   const { renderStudioFrame } = window.AtelierRenderer;
   const Billing = window.AtelierBilling;
@@ -91,6 +93,7 @@
   const drawerPanelSettings = document.getElementById('drawer-panel-settings');
   const drawerModesGrid = document.getElementById('drawer-modes-grid');
   const drawerFilterRow = document.getElementById('drawer-filter-row');
+  const drawerSeqSourceRow = document.getElementById('drawer-seq-source-row');
   const drawerSequencerBtn = document.getElementById('drawer-sequencer-btn');
   const presetGalleryGrid = document.getElementById('preset-gallery-grid');
   const settingsGrid = document.getElementById('settings-grid');
@@ -150,6 +153,7 @@
     vfxColor: 'green',
     vfxMarkers: '3x3',
     vfxGain: 80,
+    vfxMarkerOpacity: 55,
     goboPattern: 'blinds',
     goboSoftness: 48,
     goboAngle: -14,
@@ -164,8 +168,12 @@
     prompterFontSize: 46,
     prompterMirror: false,
     prompterResetSeq: 0,
+    prompterCueIndex: 0,
+    prompterJumpSeq: 0,
     sequencerActive: false,
     sequencerIntervalSec: 15,
+    sequencerSource: 'all',
+    favoritePresets: [],
     filmGrain: true,
     hzMode: 50,
     oledGuard: true,
@@ -174,6 +182,7 @@
     activePresetId: 'morning-mist',
     activeMedia: null,
     mediaFit: 'cover',
+    mediaSlideshowSec: 0,
     connectedClients: 0,
   };
 
@@ -217,7 +226,10 @@
   let lockTimer = null;
   let sequencerTimer = null;
   let sequencerIndex = 0;
+  let mediaSlideshowTimer = null;
+  let mediaSlideshowKey = '';
   let lastResetSeq = 0;
+  let lastJumpSeq = 0;
   let prompterOffsetY = 0;
   let lastFrameMs = performance.now();
   let audioCtx = null;
@@ -248,6 +260,9 @@
   }
 
   function normalizePresetConfig(cfg) {
+    if (window.AtelierShared && typeof window.AtelierShared.normalizePresetConfig === 'function') {
+      return window.AtelierShared.normalizePresetConfig(cfg);
+    }
     const out = { ...(cfg || {}) };
     if (out.goboPattern === 'foliage') out.goboPattern = 'botanical';
     if (out.calibratePattern === 'smpte') out.calibratePattern = 'bars';
@@ -752,11 +767,36 @@
     ];
   }
 
+  function getFavoriteSet() {
+    return new Set(Array.isArray(targetState.favoritePresets) ? targetState.favoritePresets : []);
+  }
+
+  function toggleFavoritePreset(presetId) {
+    if (!presetId) return;
+    const favs = new Set(Array.isArray(targetState.favoritePresets) ? targetState.favoritePresets : []);
+    if (favs.has(presetId)) {
+      favs.delete(presetId);
+    } else {
+      favs.add(presetId);
+    }
+    const nextFavs = Array.from(favs).slice(0, 64);
+    targetState.favoritePresets = nextFavs;
+    patchServerState({ favoritePresets: nextFavs });
+    if (moreDrawerBackdrop.classList.contains('is-open') && activeDrawerTab === 'presets') {
+      buildPresetGalleryGrid();
+      updateFocusVisuals();
+    }
+  }
+
   function getDrawerFilteredPresets() {
     const all = getAllPresetsCombined();
     if (activePresetFilter === 'free') return all.filter((p) => !isProPreset(p) && !p.isUser);
     if (activePresetFilter === 'pro') return all.filter((p) => isProPreset(p));
     if (activePresetFilter === 'user') return all.filter((p) => p.isUser);
+    if (activePresetFilter === 'favorites') {
+      const favs = getFavoriteSet();
+      return all.filter((p) => favs.has(p.id));
+    }
     return all;
   }
 
@@ -766,6 +806,7 @@
       ['all', t('filter_all')],
       ['free', t('filter_free')],
       ['pro', t('filter_pro')],
+      ['favorites', t('filter_favorites')],
       ['user', t('filter_user')],
     ];
 
@@ -789,6 +830,31 @@
       });
       drawerFilterRow.appendChild(btn);
     });
+
+    if (drawerSeqSourceRow) {
+      drawerSeqSourceRow.textContent = '';
+      const curSrc = targetState.sequencerSource || 'all';
+      const srcDefs = [
+        ['all', t('seq_source_all')],
+        ['favorites', t('seq_source_favorites')],
+        ['user', t('seq_source_user')],
+      ];
+      srcDefs.forEach(([id, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-pill-btn' + (curSrc === id ? ' is-active' : '');
+        btn.textContent = label;
+        btn.title = t('seq_source_label');
+        btn.addEventListener('click', () => {
+          playSubtleClick();
+          targetState.sequencerSource = id;
+          patchServerState({ sequencerSource: id });
+          buildDrawerFilters();
+          syncSequencer();
+        });
+        drawerSeqSourceRow.appendChild(btn);
+      });
+    }
 
     drawerSequencerBtn.classList.toggle('is-active', Boolean(targetState.sequencerActive && isPro()));
   }
@@ -829,6 +895,29 @@
         badge.textContent = lockedPro ? '✦ PRO' : 'PRO';
         top.appendChild(badge);
       }
+
+      const isFav = getFavoriteSet().has(preset.id);
+      const favBtn = document.createElement('span');
+      favBtn.className = 'preset-fav-btn' + (isFav ? ' is-fav' : '');
+      favBtn.setAttribute('role', 'button');
+      favBtn.setAttribute('tabindex', '0');
+      favBtn.setAttribute('aria-label', isFav ? t('fav_remove') : t('fav_add'));
+      favBtn.setAttribute('title', isFav ? t('fav_remove') : t('fav_add'));
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        playSubtleClick();
+        toggleFavoritePreset(preset.id);
+      });
+      favBtn.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          playSubtleClick();
+          toggleFavoritePreset(preset.id);
+        }
+      });
+      top.appendChild(favBtn);
 
       const name = document.createElement('div');
       name.className = 'preset-gallery-name';
@@ -1299,6 +1388,22 @@
       lastResetSeq = targetState.prompterResetSeq || 0;
       prompterOffsetY = 0;
     }
+    if ((targetState.prompterJumpSeq || 0) !== lastJumpSeq) {
+      lastJumpSeq = targetState.prompterJumpSeq || 0;
+      const script = prompterTextEl.textContent || '';
+      const parsed = typeof parseTeleprompterCues === 'function'
+        ? parseTeleprompterCues(script)
+        : { cues: [] };
+      const cueIdx = Math.max(0, Number(targetState.prompterCueIndex) || 0);
+      const cue = parsed.cues && parsed.cues[cueIdx];
+      if (cue && script.length > 0) {
+        const ratio = Math.max(0, Math.min(1, cue.charOffset / script.length));
+        const maxScroll = Math.max(0, prompterScroller.scrollHeight - window.innerHeight * 0.45);
+        prompterOffsetY = ratio * maxScroll;
+      } else {
+        prompterOffsetY = 0;
+      }
+    }
     const mirror = targetState.prompterMirror ? 'scaleX(-1) ' : '';
     prompterScroller.style.transform = `${mirror}translateY(${-prompterOffsetY.toFixed(1)}px)`;
   }
@@ -1314,14 +1419,46 @@
         sequencerTimer = null;
         return;
       }
-      const pool = BUILTIN_PRESETS.filter(
-        (p) => p.config && p.config.screen !== 'teleprompter' && p.config.screen !== 'calibrate'
-      );
+      const pool = typeof resolveSequencerPool === 'function'
+        ? resolveSequencerPool(
+            BUILTIN_PRESETS,
+            userPresets,
+            targetState.favoritePresets,
+            targetState.sequencerSource || 'all',
+            isPro()
+          )
+        : BUILTIN_PRESETS.filter(
+            (p) => p.config && p.config.screen !== 'teleprompter' && p.config.screen !== 'calibrate'
+          );
       if (pool.length === 0) return;
       sequencerIndex = (sequencerIndex + 1) % pool.length;
       const next = pool[sequencerIndex];
       const cfg = normalizePresetConfig(next.config);
       patchServerState({ ...cfg, activePresetId: next.id });
+    }, sec * 1000);
+  }
+
+  function syncMediaSlideshow() {
+    const sec = Math.max(0, Math.min(300, Number(targetState.mediaSlideshowSec) || 0));
+    const shouldRun = targetState.screen === 'media' && sec > 0 && mediaItems.length > 1;
+    const key = shouldRun ? `${sec}:${mediaItems.length}` : '';
+    if (key === mediaSlideshowKey) return;
+    mediaSlideshowKey = key;
+    if (mediaSlideshowTimer) {
+      clearInterval(mediaSlideshowTimer);
+      mediaSlideshowTimer = null;
+    }
+    if (!shouldRun) return;
+    mediaSlideshowTimer = setInterval(() => {
+      if (targetState.screen !== 'media' || mediaItems.length <= 1) return;
+      const curIdx = mediaItems.findIndex((m) => m.name === targetState.activeMedia);
+      const nextIdx = (curIdx + 1) % mediaItems.length;
+      const nextItem = mediaItems[nextIdx];
+      if (nextItem && nextItem.name) {
+        targetState.activeMedia = nextItem.name;
+        applyMediaStage();
+        patchServerState({ activeMedia: nextItem.name });
+      }
     }, sec * 1000);
   }
 
@@ -1391,31 +1528,42 @@
     applyMediaStage();
     applyTeleprompterUi();
     syncSequencer();
+    syncMediaSlideshow();
     updateFocusVisuals();
   }
 
+  function isStaticRemoteHost() {
+    return typeof location !== 'undefined' &&
+      (location.protocol === 'file:' || (location.hostname && location.hostname.endsWith('.github.io')));
+  }
+
   async function renderQrInto(container, suffix) {
+    if (isStaticRemoteHost()) {
+      if (container === qrFrame) {
+        qrUrlBox.textContent = `${t('qr_standalone_title')} — ${t('qr_standalone_desc')}`;
+      }
+      container.innerHTML = `<div style="padding:18px;font-size:13px;line-height:1.45;text-align:center;color:#4a4640;"><strong>${t('qr_standalone_title')}</strong><br>${t('qr_standalone_desc')}</div>`;
+      return;
+    }
     try {
       const res = await fetch('/api/info');
+      if (!res.ok) throw new Error('offline');
       const info = await res.json();
       const base = info.remoteUrl || info.localhostRemoteUrl || new URL('./remote.html', window.location.href).href;
       const targetUrl = suffix ? `${base}${suffix}` : base;
-      if (container === qrFrame) qrUrlBox.textContent = targetUrl;
+      if (container === qrFrame) {
+        qrUrlBox.innerHTML = `${targetUrl}<div style="margin-top:6px;font-size:11px;opacity:0.78;">${t('qr_wifi_tips')}</div>`;
+      }
       container.innerHTML = window.AtelierQR.toSvgString(targetUrl, {
         margin: 2,
         fg: '#262523',
         bg: '#FFFFFF',
       });
     } catch {
-      const fallback = `${new URL('./remote.html', window.location.href).href}${suffix || ''}`;
-      if (container === qrFrame) qrUrlBox.textContent = fallback;
-      if (window.AtelierQR && typeof window.AtelierQR.toSvgString === 'function') {
-        container.innerHTML = window.AtelierQR.toSvgString(fallback, {
-          margin: 2,
-          fg: '#262523',
-          bg: '#FFFFFF',
-        });
+      if (container === qrFrame) {
+        qrUrlBox.textContent = `${t('qr_standalone_title')} — ${t('qr_standalone_desc')}`;
       }
+      container.innerHTML = `<div style="padding:18px;font-size:13px;line-height:1.45;text-align:center;color:#4a4640;"><strong>${t('qr_standalone_title')}</strong><br>${t('qr_standalone_desc')}</div>`;
     }
   }
 
@@ -1431,13 +1579,66 @@
     updateFocusVisuals();
   }
 
+  function isStoreChannelMode() {
+    return Boolean(
+      window.AtelierBilling &&
+      typeof window.AtelierBilling.isStoreChannel === 'function' &&
+      window.AtelierBilling.isStoreChannel()
+    );
+  }
+
+  function ensureProRestoreButton() {
+    if (!proBuyBtn || !proBuyBtn.parentElement) return null;
+    let btn = document.getElementById('pro-restore-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'pro-restore-btn';
+      btn.className = 'btn-ghost-pill';
+      btn.textContent = targetState.lang === 'en' ? 'Restore Purchases' : 'Восстановить покупки';
+      btn.addEventListener('click', async () => {
+        if (!Billing || typeof Billing.restorePurchases !== 'function') return;
+        playSubtleClick();
+        proStatusNote.textContent = targetState.lang === 'en' ? 'Restoring…' : 'Восстановление…';
+        try {
+          const res = await Billing.restorePurchases();
+          const nextTier = (res && (res.planTier || (res.subscription && res.subscription.planTier))) || '';
+          if (nextTier) {
+            targetState.planTier = nextTier;
+            applyUiState();
+          }
+          proStatusNote.textContent = nextTier === 'pro'
+            ? t('pro_active_note')
+            : (targetState.lang === 'en' ? 'No active purchases found.' : 'Активные покупки не найдены.');
+        } catch {
+          proStatusNote.textContent = targetState.lang === 'en' ? 'Could not restore purchases.' : 'Не удалось восстановить покупки.';
+        }
+      });
+      proBuyBtn.parentElement.appendChild(btn);
+    } else {
+      btn.textContent = targetState.lang === 'en' ? 'Restore Purchases' : 'Восстановить покупки';
+    }
+    return btn;
+  }
+
   function openProModal(message) {
     closeMoreDrawer();
+    const storeMode = isStoreChannelMode();
+    const qrSide = proBackdrop ? proBackdrop.querySelector('.pro-qr-side') : null;
+    if (qrSide) {
+      qrSide.style.display = storeMode ? 'none' : '';
+    }
+    const restoreBtn = ensureProRestoreButton();
+    if (restoreBtn) {
+      restoreBtn.style.display = storeMode ? '' : 'none';
+    }
     proStatusNote.textContent = message || (isPro() ? t('pro_active_note') : '');
     proModalZone = 'actions';
     proActionFocusIdx = 0;
     proBackdrop.classList.add('is-open');
-    renderQrInto(proQrFrame, '#upgrade');
+    if (!storeMode) {
+      renderQrInto(proQrFrame, '#upgrade');
+    }
     updateFocusVisuals();
   }
 
@@ -1815,9 +2016,11 @@
           showHudTemporarily();
           flashLockMessage(t('hud_unlocked'));
         } else {
-          flashLockMessage(t('hud_locked'));
+          flashLockMessage(t('hud_locked_hint'));
           escTapTimer = setTimeout(() => { escTapCount = 0; }, 1800);
         }
+      } else {
+        flashLockMessage(t('hud_locked_hint'));
       }
       return;
     }
@@ -1956,7 +2159,9 @@
     es.addEventListener('state', (ev) => {
       try {
         const incoming = JSON.parse(ev.data);
-        if (proPreviewActive) return;
+        if (proPreviewActive) {
+          stopProPreview(false);
+        }
         const wasLocked = targetState.locked;
         targetState = { ...targetState, ...incoming };
         applyUiState();
@@ -1982,8 +2187,15 @@
     });
     es.addEventListener('media', (ev) => {
       try {
-        mediaItems = JSON.parse(ev.data) || [];
+        const nextItems = JSON.parse(ev.data) || [];
+        const prevActive = targetState.activeMedia;
+        if (prevActive && !nextItems.some((m) => m.name === prevActive)) {
+          flashLockMessage(t('media_deleted_toast'));
+          targetState.activeMedia = nextItems[0] ? nextItems[0].name : null;
+        }
+        mediaItems = nextItems;
         applyMediaStage();
+        syncMediaSlideshow();
       } catch {
         // ignore
       }
@@ -2090,6 +2302,7 @@
     smoothState.sweepDual = targetState.sweepDual;
     smoothState.vfxColor = targetState.vfxColor;
     smoothState.vfxMarkers = targetState.vfxMarkers;
+    smoothState.vfxMarkerOpacity = targetState.vfxMarkerOpacity ?? 55;
     smoothState.goboPattern = targetState.goboPattern;
     smoothState.calibratePattern = targetState.calibratePattern;
     smoothState.ambientStyle = targetState.ambientStyle;
@@ -2105,12 +2318,16 @@
 
     if (targetState.screen !== 'home' && targetState.screen !== 'media') {
       renderStudioFrame(ctx, window.innerWidth, window.innerHeight, smoothState, tSec);
-    } else {
+    } else if (nowMs - (frame._lastMiniMs || 0) >= 83) {
+      frame._lastMiniMs = nowMs;
       homeMiniCanvases.forEach((entry) => renderMiniPreview(entry, tSec));
     }
 
     if (moreDrawerBackdrop.classList.contains('is-open') && activeDrawerTab === 'modes') {
-      drawerMiniCanvases.forEach((entry) => renderMiniPreview(entry, tSec));
+      if (nowMs - (frame._lastDrawerMiniMs || 0) >= 83) {
+        frame._lastDrawerMiniMs = nowMs;
+        drawerMiniCanvases.forEach((entry) => renderMiniPreview(entry, tSec));
+      }
     }
 
     requestAnimationFrame(frame);

@@ -10,6 +10,7 @@
     speedLabel,
     isProPreset,
     canAccessFeature,
+    parseTeleprompterCues,
   } = window.AtelierShared;
   const { renderStudioFrame } = window.AtelierRenderer;
   const Billing = window.AtelierBilling;
@@ -54,6 +55,10 @@
   const vfxColorChips = document.getElementById('vfx-color-chips');
   const vfxMarkerChips = document.getElementById('vfx-marker-chips');
   const prompterScriptInput = document.getElementById('prompter-script-input');
+  const prompterStatsBar = document.getElementById('prompter-stats-bar');
+  const prompterCueList = document.getElementById('prompter-cue-list');
+  const prompterPrevCueBtn = document.getElementById('prompter-prev-cue-btn');
+  const prompterNextCueBtn = document.getElementById('prompter-next-cue-btn');
   const prompterSendBtn = document.getElementById('prompter-send-btn');
   const prompterPlayBtn = document.getElementById('prompter-play-btn');
   const prompterResetBtn = document.getElementById('prompter-reset-btn');
@@ -93,6 +98,15 @@
   const sandboxSwitchBtn = document.getElementById('sandbox-switch-btn');
   const sandboxResetBtn = document.getElementById('sandbox-reset-btn');
 
+  const pinGateBanner = document.getElementById('pin-gate-banner');
+  const pinGateTitle = document.getElementById('pin-gate-title');
+  const pinGateForm = document.getElementById('pin-gate-form');
+  const pinGateInput = document.getElementById('pin-gate-input');
+  const pinGateSubmit = document.getElementById('pin-gate-submit');
+  const pinGateError = document.getElementById('pin-gate-error');
+  const sequencerSourceChips = document.getElementById('sequencer-source-chips');
+  const mediaSlideshowChips = document.getElementById('media-slideshow-chips');
+
   let state = {
     screen: 'home',
     theme: 'light',
@@ -116,6 +130,7 @@
     vfxColor: 'green',
     vfxMarkers: '3x3',
     vfxGain: 80,
+    vfxMarkerOpacity: 55,
     goboPattern: 'blinds',
     goboSoftness: 48,
     goboAngle: -14,
@@ -129,14 +144,19 @@
     prompterFontSize: 46,
     prompterMirror: false,
     prompterResetSeq: 0,
+    prompterCueIndex: 0,
+    prompterJumpSeq: 0,
     sequencerActive: false,
     sequencerIntervalSec: 15,
+    sequencerSource: 'all',
+    favoritePresets: [],
     filmGrain: false,
     hzMode: 50,
     oledGuard: true,
     soundClick: false,
     planTier: 'free',
     mediaFit: 'cover',
+    mediaSlideshowSec: 0,
     activeMedia: null,
     activePresetId: 'morning-mist',
   };
@@ -158,6 +178,9 @@
   }
 
   function normalizePresetConfig(cfg) {
+    if (window.AtelierShared && typeof window.AtelierShared.normalizePresetConfig === 'function') {
+      return window.AtelierShared.normalizePresetConfig(cfg);
+    }
     const out = { ...(cfg || {}) };
     if (out.goboPattern === 'foliage') out.goboPattern = 'botanical';
     if (out.calPattern && !out.calibratePattern) {
@@ -176,7 +199,58 @@
     return out;
   }
 
+  function isStoreChannelMode() {
+    return Boolean(
+      window.AtelierBilling &&
+      typeof window.AtelierBilling.isStoreChannel === 'function' &&
+      window.AtelierBilling.isStoreChannel()
+    );
+  }
+
+  function ensureRemoteRestoreButton() {
+    if (!upgradeStatusNote || !upgradeStatusNote.parentElement) return null;
+    let btn = document.getElementById('remote-restore-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'remote-restore-btn';
+      btn.className = 'btn-ghost-pill';
+      btn.style.width = '100%';
+      btn.style.marginBottom = '10px';
+      btn.textContent = state.lang === 'en' ? 'Restore Purchases' : 'Восстановить покупки';
+      btn.addEventListener('click', () => {
+        if (!Billing || typeof Billing.restorePurchases !== 'function') return;
+        applySubscriptionAction(
+          () => Billing.restorePurchases(),
+          state.lang === 'en' ? 'Purchases restored.' : 'Покупки восстановлены.'
+        );
+      });
+      upgradeStatusNote.parentElement.insertBefore(btn, upgradeStatusNote);
+    } else {
+      btn.textContent = state.lang === 'en' ? 'Restore Purchases' : 'Восстановить покупки';
+    }
+    return btn;
+  }
+
+  function applyStorePaywallCompliance() {
+    const storeMode = isStoreChannelMode();
+    const promoRow = promoCodeInput ? promoCodeInput.closest('.preset-save-row') : null;
+    if (promoRow) promoRow.style.display = storeMode ? 'none' : '';
+    const sandboxFooter = upgradeBackdrop ? upgradeBackdrop.querySelector('.sandbox-footer') : null;
+    if (sandboxFooter) sandboxFooter.style.display = storeMode ? 'none' : '';
+    if (remoteBuySelectedBtn) {
+      remoteBuySelectedBtn.textContent = storeMode
+        ? (state.lang === 'en' ? 'Subscribe / Buy Selected Plan' : 'Оформить выбранный тариф')
+        : 'Activate Selected Plan (Sandbox)';
+    }
+    const restoreBtn = ensureRemoteRestoreButton();
+    if (restoreBtn) {
+      restoreBtn.style.display = storeMode ? '' : 'none';
+    }
+  }
+
   function openUpgradeSheet(message) {
+    applyStorePaywallCompliance();
     upgradeStatusNote.textContent = message || '';
     upgradeBackdrop.classList.add('is-open');
   }
@@ -209,6 +283,10 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     }).then(async (res) => {
+      if (res.status === 401) {
+        showPinGate();
+        return;
+      }
       if (res.status === 402) {
         const data = await res.json().catch(() => ({}));
         openUpgradeSheet(data.error || 'Upgrade to Atelier Pro to unlock this feature.');
@@ -455,6 +533,7 @@
     mapSlider('goboAngle', state.goboAngle ?? -14, `${state.goboAngle ?? -14}°`);
     mapSlider('goboDrift', state.goboDrift ?? 28, `${state.goboDrift ?? 28}%`);
     mapSlider('vfxGain', state.vfxGain, `${state.vfxGain}%`);
+    mapSlider('vfxMarkerOpacity', state.vfxMarkerOpacity ?? 55, `${state.vfxMarkerOpacity ?? 55}%`);
     mapSlider('prompterSpeed', state.prompterSpeed ?? 36, `${state.prompterSpeed ?? 36}%`);
     mapSlider('prompterFontSize', state.prompterFontSize ?? 46, `${state.prompterFontSize ?? 46}px`);
     mapSlider('sequencerIntervalSec', state.sequencerIntervalSec ?? 15, `${state.sequencerIntervalSec ?? 15}s`);
@@ -507,6 +586,105 @@
     fitContainBtn.classList.toggle('is-active', state.mediaFit === 'contain');
     fitMatteBtn.classList.toggle('is-active', state.mediaFit === 'matte');
     fitMatteBtn.classList.toggle('is-pro-pill', !pro);
+
+    if (sequencerSourceChips) {
+      const curSrc = state.sequencerSource || 'all';
+      sequencerSourceChips.querySelectorAll('[data-seq-source]').forEach((btn) => {
+        const src = btn.getAttribute('data-seq-source');
+        btn.classList.toggle('is-active', src === curSrc);
+        if (src === 'all') btn.textContent = tr('seq_source_all');
+        if (src === 'favorites') btn.textContent = tr('seq_source_favorites');
+        if (src === 'user') btn.textContent = tr('seq_source_user');
+      });
+    }
+    if (mediaSlideshowChips) {
+      const curSec = String(Number(state.mediaSlideshowSec) || 0);
+      mediaSlideshowChips.querySelectorAll('[data-slideshow-sec]').forEach((btn) => {
+        const sec = btn.getAttribute('data-slideshow-sec');
+        btn.classList.toggle('is-active', sec === curSec);
+        if (sec === '0') btn.textContent = tr('media_slideshow_off');
+      });
+    }
+    const lblOpacity = document.getElementById('lbl-vfxMarkerOpacity');
+    if (lblOpacity) lblOpacity.textContent = tr('vfx_marker_opacity_label');
+    const lblSeqSrc = document.getElementById('lbl-sequencerSource');
+    if (lblSeqSrc) lblSeqSrc.textContent = tr('seq_source_label');
+    const lblSlide = document.getElementById('lbl-mediaSlideshowSec');
+    if (lblSlide) lblSlide.textContent = tr('media_slideshow_label');
+    if (prompterPrevCueBtn) prompterPrevCueBtn.textContent = tr('prompter_prev_cue');
+    if (prompterNextCueBtn) prompterNextCueBtn.textContent = tr('prompter_next_cue');
+    if (pinGateTitle) pinGateTitle.textContent = tr('pin_title');
+    if (pinGateInput) pinGateInput.placeholder = tr('pin_placeholder');
+    if (pinGateSubmit) pinGateSubmit.textContent = tr('pin_submit');
+    renderPrompterCues();
+  }
+
+  function formatMmSs(totalSec) {
+    const s = Math.max(0, Math.round(Number(totalSec) || 0));
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  function renderPrompterCues() {
+    if (!prompterStatsBar && !prompterCueList) return;
+    const script = prompterScriptInput ? (prompterScriptInput.value || '') : '';
+    const parsed = typeof parseTeleprompterCues === 'function'
+      ? parseTeleprompterCues(script)
+      : { cues: [], wordCount: 0, estimatedSeconds: 0 };
+    if (prompterStatsBar) {
+      prompterStatsBar.textContent = `${tr('prompter_words', { count: parsed.wordCount })} · ${formatMmSs(parsed.estimatedSeconds)}`;
+    }
+    if (prompterCueList) {
+      prompterCueList.textContent = '';
+      const activeIdx = Number(state.prompterCueIndex) || 0;
+      (parsed.cues || []).forEach((cue, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'prompter-cue-btn' + (idx === activeIdx ? ' is-active' : '');
+        btn.textContent = cue.title;
+        btn.addEventListener('click', () => {
+          haptic();
+          queuePatch({
+            prompterCueIndex: idx,
+            prompterJumpSeq: (state.prompterJumpSeq || 0) + 1,
+          }, true);
+        });
+        prompterCueList.appendChild(btn);
+      });
+    }
+  }
+
+  function showPinGate(message) {
+    if (!pinGateBanner) return;
+    pinGateBanner.classList.remove('is-hidden');
+    if (pinGateError) {
+      if (message) {
+        pinGateError.textContent = message;
+        pinGateError.classList.remove('is-hidden');
+      } else {
+        pinGateError.classList.add('is-hidden');
+      }
+    }
+  }
+
+  function hidePinGate() {
+    if (!pinGateBanner) return;
+    pinGateBanner.classList.add('is-hidden');
+    if (pinGateError) pinGateError.classList.add('is-hidden');
+  }
+
+  function toggleFavoritePreset(presetId) {
+    if (!presetId) return;
+    const favs = new Set(Array.isArray(state.favoritePresets) ? state.favoritePresets : []);
+    if (favs.has(presetId)) {
+      favs.delete(presetId);
+    } else {
+      favs.add(presetId);
+    }
+    const nextFavs = Array.from(favs).slice(0, 64);
+    queuePatch({ favoritePresets: nextFavs }, true);
+    renderSavedPresets();
   }
 
   function renderMediaList() {
@@ -575,6 +753,19 @@
         badge.textContent = '✦ PRO';
         btn.appendChild(badge);
       }
+
+      const isFav = Array.isArray(state.favoritePresets) && state.favoritePresets.includes(preset.id);
+      const favBtn = document.createElement('span');
+      favBtn.className = 'preset-fav-btn' + (isFav ? ' is-fav' : '');
+      favBtn.setAttribute('role', 'button');
+      favBtn.setAttribute('aria-label', isFav ? tr('fav_remove') : tr('fav_add'));
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        haptic();
+        toggleFavoritePreset(preset.id);
+      });
+      btn.appendChild(favBtn);
 
       btn.addEventListener('click', () => {
         haptic();
@@ -688,6 +879,109 @@
     haptic();
     queuePatch({ prompterMirror: !state.prompterMirror }, true);
   });
+
+  if (prompterScriptInput) {
+    prompterScriptInput.addEventListener('input', () => renderPrompterCues());
+  }
+
+  function jumpRelativeCue(delta) {
+    const script = prompterScriptInput ? (prompterScriptInput.value || '') : '';
+    const parsed = typeof parseTeleprompterCues === 'function'
+      ? parseTeleprompterCues(script)
+      : { cues: [] };
+    const total = (parsed.cues || []).length;
+    if (total === 0) {
+      queuePatch({ prompterResetSeq: (state.prompterResetSeq || 0) + 1 }, true);
+      return;
+    }
+    const cur = Number(state.prompterCueIndex) || 0;
+    const nextIdx = Math.max(0, Math.min(total - 1, cur + delta));
+    queuePatch({
+      prompterCueIndex: nextIdx,
+      prompterJumpSeq: (state.prompterJumpSeq || 0) + 1,
+    }, true);
+  }
+
+  if (prompterPrevCueBtn) {
+    prompterPrevCueBtn.addEventListener('click', () => {
+      haptic();
+      jumpRelativeCue(-1);
+    });
+  }
+
+  if (prompterNextCueBtn) {
+    prompterNextCueBtn.addEventListener('click', () => {
+      haptic();
+      jumpRelativeCue(1);
+    });
+  }
+
+  const slVfxOpacity = document.getElementById('sl-vfxMarkerOpacity');
+  if (slVfxOpacity) {
+    slVfxOpacity.addEventListener('input', () => {
+      const v = Math.max(15, Math.min(100, Number(slVfxOpacity.value) || 55));
+      state.vfxMarkerOpacity = v;
+      const valEl = document.getElementById('val-vfxMarkerOpacity');
+      if (valEl) valEl.textContent = `${v}%`;
+      queuePatch({ vfxMarkerOpacity: v }, false);
+    });
+  }
+
+  if (sequencerSourceChips) {
+    sequencerSourceChips.querySelectorAll('[data-seq-source]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic();
+        const src = btn.getAttribute('data-seq-source') || 'all';
+        queuePatch({ sequencerSource: src }, true);
+      });
+    });
+  }
+
+  if (mediaSlideshowChips) {
+    mediaSlideshowChips.querySelectorAll('[data-slideshow-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic();
+        const sec = Number(btn.getAttribute('data-slideshow-sec')) || 0;
+        queuePatch({ mediaSlideshowSec: sec }, true);
+      });
+    });
+  }
+
+  if (pinGateForm) {
+    pinGateForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const pin = pinGateInput ? pinGateInput.value.trim() : '';
+      if (!pin) return;
+      try {
+        const res = await fetch('/api/pin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          if (pinGateInput) pinGateInput.value = '';
+          hidePinGate();
+          refreshRemoteState();
+        } else if (res.status === 429) {
+          showPinGate(tr('pin_rate_limited', { sec: data.retryAfter || 60 }));
+        } else {
+          showPinGate(tr('pin_error'));
+        }
+      } catch {
+        showPinGate(tr('pin_error'));
+      }
+    });
+  }
+
+  fetch('/api/info', { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((info) => {
+      if (info && info.pinRequired) {
+        showPinGate();
+      }
+    })
+    .catch(() => {});
 
   sequencerToggle.addEventListener('click', () => {
     haptic();
@@ -881,7 +1175,7 @@
   });
 
   promoRedeemBtn.addEventListener('click', () => {
-    if (!Billing) return;
+    if (!Billing || isStoreChannelMode()) return;
     const code = promoCodeInput.value.trim();
     if (!code) {
       upgradeStatusNote.textContent = 'Enter a license or promo code.';
@@ -901,8 +1195,15 @@
     applySubscriptionAction(() => Billing.resetToFree(), 'Reset to Free tier.');
   });
 
+  let activeEventSource = null;
+
   function connectEvents() {
+    if (activeEventSource) {
+      try { activeEventSource.close(); } catch {}
+      activeEventSource = null;
+    }
     const es = new EventSource('/api/events?role=remote');
+    activeEventSource = es;
     es.onopen = () => {
       connDot.classList.add('is-connected');
       connLabel.textContent = 'Studio TV · Live';
@@ -945,6 +1246,7 @@
         const data = JSON.parse(ev.data) || {};
         if (typeof data.script === 'string' && document.activeElement !== prompterScriptInput) {
           prompterScriptInput.value = data.script;
+          renderPrompterCues();
         }
       } catch {
         // ignore
@@ -973,8 +1275,120 @@
     requestAnimationFrame(loop);
   }
 
+  function syncCalibrationControls() {
+    const profileBtns = document.querySelectorAll('[data-panel-profile]');
+    const curProfile = state.panelProfile || 'neutral';
+    profileBtns.forEach((btn) => {
+      const p = btn.getAttribute('data-panel-profile');
+      btn.classList.toggle('is-active', p === curProfile);
+      const labelKey = p === 'warm_oled' ? 'panel_profile_warm_oled' : (p === 'cool_led' ? 'panel_profile_cool_led' : 'panel_profile_neutral');
+      if (I18N) btn.textContent = I18N.t(state.lang || 'ru', labelKey);
+    });
+    const slTempOff = document.getElementById('sl-tempOffsetK');
+    const valTempOff = document.getElementById('val-tempOffsetK');
+    if (slTempOff && valTempOff) {
+      const v = Number(state.tempOffsetK) || 0;
+      slTempOff.value = String(v);
+      valTempOff.textContent = (v > 0 ? `+${v}K` : `${v}K`);
+    }
+    const slGm = document.getElementById('sl-greenMagentaShift');
+    const valGm = document.getElementById('val-greenMagentaShift');
+    if (slGm && valGm) {
+      const v = Number(state.greenMagentaShift) || 0;
+      slGm.value = String(v);
+      valGm.textContent = (v > 0 ? `+${v}` : `${v}`);
+    }
+    const slSpill = document.getElementById('sl-vfxSpillBorder');
+    const valSpill = document.getElementById('val-vfxSpillBorder');
+    if (slSpill && valSpill) {
+      const v = Number(state.vfxSpillBorder) || 0;
+      slSpill.value = String(v);
+      valSpill.textContent = `${v}%`;
+    }
+    if (I18N) {
+      const lg = state.lang || 'ru';
+      const lblCal = document.getElementById('lbl-panel-cal-title');
+      if (lblCal) lblCal.textContent = I18N.t(lg, 'panel_cal_title');
+      const lblTemp = document.getElementById('lbl-tempOffsetK');
+      if (lblTemp) lblTemp.textContent = I18N.t(lg, 'temp_offset_label');
+      const lblGm = document.getElementById('lbl-greenMagentaShift');
+      if (lblGm) lblGm.textContent = I18N.t(lg, 'gm_shift_label');
+      const lblSpill = document.getElementById('lbl-vfxSpillBorder');
+      if (lblSpill) lblSpill.textContent = I18N.t(lg, 'vfx_spill_label');
+    }
+  }
+
+  function bindCalibrationControls() {
+    document.querySelectorAll('[data-panel-profile]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextProfile = btn.getAttribute('data-panel-profile') || 'neutral';
+        state.panelProfile = nextProfile;
+        syncCalibrationControls();
+        patchState({ panelProfile: nextProfile }, true);
+      });
+    });
+    const slTempOff = document.getElementById('sl-tempOffsetK');
+    if (slTempOff) {
+      slTempOff.addEventListener('input', () => {
+        const v = Number(slTempOff.value) || 0;
+        state.tempOffsetK = v;
+        const valEl = document.getElementById('val-tempOffsetK');
+        if (valEl) valEl.textContent = v > 0 ? `+${v}K` : `${v}K`;
+        patchState({ tempOffsetK: v }, false);
+      });
+    }
+    const slGm = document.getElementById('sl-greenMagentaShift');
+    if (slGm) {
+      slGm.addEventListener('input', () => {
+        const v = Number(slGm.value) || 0;
+        state.greenMagentaShift = v;
+        const valEl = document.getElementById('val-greenMagentaShift');
+        if (valEl) valEl.textContent = v > 0 ? `+${v}` : `${v}`;
+        patchState({ greenMagentaShift: v }, false);
+      });
+    }
+    const slSpill = document.getElementById('sl-vfxSpillBorder');
+    if (slSpill) {
+      slSpill.addEventListener('input', () => {
+        const v = Number(slSpill.value) || 0;
+        state.vfxSpillBorder = v;
+        const valEl = document.getElementById('val-vfxSpillBorder');
+        if (valEl) valEl.textContent = `${v}%`;
+        patchState({ vfxSpillBorder: v }, false);
+      });
+    }
+  }
+
+  function refreshRemoteState() {
+    fetch('/api/state', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((incoming) => {
+        if (incoming && typeof incoming === 'object') {
+          state = { ...state, ...normalizePresetConfig(incoming) };
+          renderControls();
+          syncCalibrationControls();
+          renderMediaList();
+          renderSavedPresets();
+        }
+      })
+      .catch(() => {});
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      connectEvents();
+      refreshRemoteState();
+    }
+  });
+  window.addEventListener('online', () => {
+    connectEvents();
+    refreshRemoteState();
+  });
+
   buildStaticChips();
+  bindCalibrationControls();
   renderControls();
+  syncCalibrationControls();
   renderSavedPresets();
   connectEvents();
 

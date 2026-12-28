@@ -53,6 +53,7 @@
   <!-- Teleprompter Stage Overlay -->
   <div id="teleprompter-stage" class="teleprompter-stage" aria-hidden="true">
     <div class="teleprompter-eyeline"></div>
+    <div class="prompter-eyeline" aria-hidden="true"></div>
     <div class="teleprompter-scroller" id="teleprompter-scroller">
       <p class="teleprompter-text" id="teleprompter-text">Добро пожаловать в телесуфлёр Atelier.
 
@@ -188,7 +189,10 @@
         <section id="drawer-panel-presets" class="drawer-panel is-hidden" role="tabpanel">
           <div class="drawer-preset-toolbar">
             <div class="drawer-filter-row" id="drawer-filter-row"></div>
-            <button type="button" class="sequencer-toggle-pill" id="drawer-sequencer-btn">Авто-смена сцен ✦ PRO</button>
+            <div class="drawer-seq-controls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="drawer-filter-row" id="drawer-seq-source-row" aria-label="Sequencer source"></div>
+              <button type="button" class="sequencer-toggle-pill" id="drawer-sequencer-btn">Авто-смена сцен ✦ PRO</button>
+            </div>
           </div>
           <div class="preset-gallery-grid" id="preset-gallery-grid"></div>
         </section>

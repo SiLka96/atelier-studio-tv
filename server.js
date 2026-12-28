@@ -7,14 +7,30 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3737;
 const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
-const DATA_DIR = path.join(__dirname, 'data');
+const UPLOADS_DIR = path.resolve(process.env.UPLOADS_DIR || path.join(__dirname, 'uploads'));
+const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const PRESETS_FILE = path.join(DATA_DIR, 'presets.json');
 const SUBSCRIPTION_FILE = path.join(DATA_DIR, 'subscription.json');
 const TELEPROMPTER_FILE = path.join(DATA_DIR, 'teleprompter.json');
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+const MAX_UPLOADS_QUOTA_BYTES = 250 * 1024 * 1024;
+const MAX_SSE_CLIENTS = 32;
 const MAX_SCRIPT_CHARS = 20000;
 const LICENSE_KEY_RE = /^ATELIER-[A-Z0-9]{3,8}-[A-Z0-9]{3,8}$/;
+const STUDIO_PIN = process.env.STUDIO_PIN || null;
+const SESSION_COOKIE_NAME = 'atelier_studio_session';
+const SESSION_TTL_SEC = 43200; // 12 hours
+const SESSION_TTL_MS = SESSION_TTL_SEC * 1000;
+const SESSION_SECRET = crypto.randomBytes(32);
+const PIN_RATE_LIMIT_MAX = 5;
+const PIN_RATE_LIMIT_LOCKOUT_MS = 60 * 1000;
+const SECURITY_HEADERS = Object.freeze({
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy':
+    "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'",
+});
 
 let billingConfig = null;
 try {
@@ -84,6 +100,7 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
 };
 
@@ -138,6 +155,11 @@ const DEFAULT_STATE = {
   vfxColor: 'green', // 'green' | 'blue' | 'black' | 'white' | 'grey18'
   vfxMarkers: '3x3', // 'none' | '3x3' | '5x5' | 'corners' | 'reels916'
   vfxGain: 80, // 20..100
+  vfxSpillBorder: 0, // 0..30
+  vfxMarkerOpacity: 75, // 15..100
+  panelProfile: 'neutral', // 'neutral' | 'warm_oled' | 'cool_led'
+  tempOffsetK: 0, // -500..500
+  greenMagentaShift: 0, // -50..50
   goboPattern: 'blinds', // 'blinds' | 'window' | 'arch' | 'botanical' | 'prism'
   goboSoftness: 50, // 0..100
   goboAngle: 24, // -60..60
@@ -147,6 +169,8 @@ const DEFAULT_STATE = {
   prompterMirror: false,
   prompterPlaying: false,
   prompterProgress: 0, // 0..100
+  prompterCueIndex: 0, // 0..500
+  prompterJumpSeq: 0, // 0..1000000
   calibratePattern: 'bars', // 'bars' | 'grayscale' | 'grid' | 'solidcycle' | 'safezones'
   ambientStyle: 'clock', // 'clock' | 'passepartout' | 'minimal'
   ambientShowClock: true,
@@ -154,8 +178,11 @@ const DEFAULT_STATE = {
   sleepEndsAt: null, // number timestamp or null
   activeMedia: null, // filename inside /uploads
   mediaFit: 'cover', // 'cover' | 'contain' | 'matte'
+  mediaSlideshowSec: 0, // 0..300
   sequencerActive: false,
   sequencerIntervalSec: 20, // 5..120
+  sequencerSource: 'all', // 'all' | 'user' | 'favorites'
+  favoritePresets: [], // max 64 safe string IDs
   hzMode: 50, // 50 | 60
   oledGuard: true,
   soundClick: false,
@@ -234,11 +261,151 @@ let subscription = loadSubscription();
 let teleprompter = loadTeleprompter();
 let state = {
   ...DEFAULT_STATE,
+  favoritePresets: [],
   planTier: subscription.planTier,
   planType: subscription.planType,
   updatedAt: Date.now(),
 };
 const sseClients = new Map(); // id -> { res, role }
+const pinFailures = new Map(); // ip -> { count, lockedUntil }
+
+function constantTimeEqualStr(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function base64UrlEncode(input) {
+  return Buffer.from(input)
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/g, '');
+}
+
+function base64UrlDecode(str) {
+  const pad = '='.repeat((4 - (str.length % 4)) % 4);
+  const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+  return Buffer.from(b64, 'base64').toString('utf8');
+}
+
+function signSessionToken() {
+  const now = Date.now();
+  const payload = {
+    iat: now,
+    exp: now + SESSION_TTL_MS,
+    jti: crypto.randomBytes(12).toString('hex'),
+  };
+  const payloadB64 = base64UrlEncode(JSON.stringify(payload));
+  const sig = crypto
+    .createHmac('sha256', SESSION_SECRET)
+    .update(payloadB64)
+    .digest();
+  return `${payloadB64}.${base64UrlEncode(sig)}`;
+}
+
+function verifySessionToken(token) {
+  if (typeof token !== 'string' || !token.includes('.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payloadB64, sigB64] = parts;
+  if (!payloadB64 || !sigB64) return null;
+  const expectedSig = base64UrlEncode(
+    crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest()
+  );
+  if (!constantTimeEqualStr(sigB64, expectedSig)) return null;
+  try {
+    const payload = JSON.parse(base64UrlDecode(payloadB64));
+    if (!payload || typeof payload.exp !== 'number' || Date.now() > payload.exp) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+function parseCookies(cookieHeader) {
+  const out = {};
+  if (typeof cookieHeader !== 'string' || !cookieHeader) return out;
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) {
+      try {
+        out[key] = decodeURIComponent(val);
+      } catch {
+        out[key] = val;
+      }
+    }
+  }
+  return out;
+}
+
+function isRequestAuthorized(req) {
+  if (!STUDIO_PIN) return true;
+  const headerPin = req.headers['x-studio-pin'];
+  if (typeof headerPin === 'string' && constantTimeEqualStr(headerPin.trim(), STUDIO_PIN)) {
+    return true;
+  }
+  const authHeader = req.headers.authorization;
+  if (typeof authHeader === 'string' && authHeader.toLowerCase().startsWith('bearer ')) {
+    const bearerToken = authHeader.slice(7).trim();
+    if (verifySessionToken(bearerToken)) return true;
+  }
+  const cookies = parseCookies(req.headers.cookie || '');
+  const cookieToken = cookies[SESSION_COOKIE_NAME];
+  if (cookieToken && verifySessionToken(cookieToken)) {
+    return true;
+  }
+  return false;
+}
+
+function getUploadsTotalSize() {
+  try {
+    let total = 0;
+    const entries = fs.readdirSync(UPLOADS_DIR, { withFileTypes: true });
+    for (const e of entries) {
+      if (!e.isFile()) continue;
+      try {
+        total += fs.statSync(path.join(UPLOADS_DIR, e.name)).size;
+      } catch {
+        // ignore
+      }
+    }
+    return total;
+  } catch {
+    return 0;
+  }
+}
+
+function hasValidMediaSignature(buf, ext) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return false;
+  if (ext === '.png') {
+    return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  }
+  if (ext === '.jpg' || ext === '.jpeg') {
+    return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (ext === '.webp') {
+    return buf.slice(0, 4).toString('ascii') === 'RIFF' && buf.slice(8, 12).toString('ascii') === 'WEBP';
+  }
+  if (ext === '.gif') {
+    const hdr = buf.slice(0, 6).toString('ascii');
+    return hdr === 'GIF87a' || hdr === 'GIF89a';
+  }
+  if (ext === '.mp4' || ext === '.mov') {
+    return buf.slice(4, 8).toString('ascii') === 'ftyp';
+  }
+  if (ext === '.webm') {
+    return buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
+  }
+  return false;
+}
 
 function loadUserPresets() {
   try {
@@ -342,10 +509,12 @@ function sanitizePatch(patch) {
     fillRightTint: TINT_PRESETS,
     vfxColor: ['green', 'blue', 'black', 'white', 'grey18'],
     vfxMarkers: ['none', '3x3', '5x5', 'corners', 'reels916'],
+    panelProfile: ['neutral', 'warm_oled', 'cool_led'],
     goboPattern: ['blinds', 'window', 'arch', 'botanical', 'prism'],
     calibratePattern: ['bars', 'grayscale', 'grid', 'solidcycle', 'safezones'],
     ambientStyle: ['clock', 'passepartout', 'minimal'],
     mediaFit: ['cover', 'contain', 'matte'],
+    sequencerSource: ['all', 'user', 'favorites'],
   };
 
   for (const [key, allowed] of Object.entries(enums)) {
@@ -367,12 +536,19 @@ function sanitizePatch(patch) {
     fillTintMix: [0, 100],
     fillRightTemp: [2700, 6500],
     vfxGain: [20, 100],
+    vfxSpillBorder: [0, 30],
+    vfxMarkerOpacity: [15, 100],
+    tempOffsetK: [-500, 500],
+    greenMagentaShift: [-50, 50],
     goboSoftness: [0, 100],
     goboAngle: [-60, 60],
     goboDrift: [0, 100],
     prompterSpeed: [0, 100],
     prompterFontSize: [28, 96],
     prompterProgress: [0, 100],
+    prompterCueIndex: [0, 500],
+    prompterJumpSeq: [0, 1000000],
+    mediaSlideshowSec: [0, 300],
     sequencerIntervalSec: [5, 120],
   };
 
@@ -420,6 +596,21 @@ function sanitizePatch(patch) {
     next.activePresetId = patch.activePresetId;
   }
 
+  if (Array.isArray(patch.favoritePresets)) {
+    const seen = new Set();
+    const cleaned = [];
+    for (const item of patch.favoritePresets) {
+      if (typeof item !== 'string') continue;
+      const trimmed = item.trim();
+      if (!trimmed || trimmed.length > 64 || !/^[a-zA-Z0-9_-]+$/.test(trimmed)) continue;
+      if (seen.has(trimmed)) continue;
+      seen.add(trimmed);
+      cleaned.push(trimmed);
+      if (cleaned.length >= 64) break;
+    }
+    next.favoritePresets = cleaned;
+  }
+
   if (patch.activeMedia === null) {
     next.activeMedia = null;
   } else if (typeof patch.activeMedia === 'string') {
@@ -436,6 +627,7 @@ function sanitizePatch(patch) {
 function sendJson(res, status, obj, extraHeaders) {
   const body = JSON.stringify(obj);
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     ...(extraHeaders || {}),
@@ -469,7 +661,12 @@ function readJsonBody(req, limit = 1024 * 1024) {
 }
 
 function safeFilePath(baseDir, requestedRel) {
-  const decoded = decodeURIComponent(requestedRel.split('?')[0]);
+  let decoded;
+  try {
+    decoded = decodeURIComponent(requestedRel.split('?')[0]);
+  } catch {
+    return null;
+  }
   const normalized = path.normalize(decoded).replace(/^(\.\.[/\\])+/, '');
   const resolved = path.join(baseDir, normalized);
   if (!resolved.startsWith(baseDir + path.sep) && resolved !== baseDir) {
@@ -481,7 +678,7 @@ function safeFilePath(baseDir, requestedRel) {
 function serveStaticFile(req, res, filePath) {
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not found');
       return;
     }
@@ -495,11 +692,12 @@ function serveStaticFile(req, res, filePath) {
       const start = match && match[1] ? Number(match[1]) : 0;
       const end = match && match[2] ? Math.min(Number(match[2]), stat.size - 1) : stat.size - 1;
       if (start >= stat.size || start > end) {
-        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+        res.writeHead(416, { ...SECURITY_HEADERS, 'Content-Range': `bytes */${stat.size}` });
         res.end();
         return;
       }
       res.writeHead(206, {
+        ...SECURITY_HEADERS,
         'Content-Type': contentType,
         'Content-Range': `bytes ${start}-${end}/${stat.size}`,
         'Accept-Ranges': 'bytes',
@@ -511,6 +709,7 @@ function serveStaticFile(req, res, filePath) {
     }
 
     res.writeHead(200, {
+      ...SECURITY_HEADERS,
       'Content-Type': contentType,
       'Content-Length': stat.size,
       'Cache-Control': 'no-cache',
@@ -549,12 +748,73 @@ function applySubscriptionChange(nextSub) {
 }
 
 const server = http.createServer(async (req, res) => {
+  for (const [hdr, val] of Object.entries(SECURITY_HEADERS)) {
+    res.setHeader(hdr, val);
+  }
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
 
   if (pathname === '/api/health' && req.method === 'GET') {
     sendJson(res, 200, { ok: true, name: 'Atelier Studio Pro', version: '2.0.0' });
     return;
+  }
+
+  if (pathname === '/api/pin' && req.method === 'POST') {
+    if (!STUDIO_PIN) {
+      sendJson(res, 200, { ok: true, required: false });
+      return;
+    }
+    const ip = req.socket?.remoteAddress || 'unknown';
+    const now = Date.now();
+    const record = pinFailures.get(ip) || { count: 0, lockedUntil: 0 };
+    if (record.lockedUntil > now) {
+      const retryAfter = Math.max(1, Math.ceil((record.lockedUntil - now) / 1000));
+      sendJson(res, 429, { error: 'Too many failed PIN attempts', code: 'RATE_LIMITED', retryAfter }, { 'Retry-After': String(retryAfter) });
+      return;
+    }
+    try {
+      const body = await readJsonBody(req);
+      const pin = typeof body.pin === 'string' ? body.pin.trim() : '';
+      if (!constantTimeEqualStr(pin, STUDIO_PIN)) {
+        record.count += 1;
+        if (record.count >= PIN_RATE_LIMIT_MAX) {
+          record.lockedUntil = now + PIN_RATE_LIMIT_LOCKOUT_MS;
+          record.count = 0;
+          pinFailures.set(ip, record);
+          const retryAfter = Math.ceil(PIN_RATE_LIMIT_LOCKOUT_MS / 1000);
+          sendJson(res, 429, { error: 'Too many failed PIN attempts', code: 'RATE_LIMITED', retryAfter }, { 'Retry-After': String(retryAfter) });
+          return;
+        }
+        pinFailures.set(ip, record);
+        sendJson(res, 401, { error: 'Invalid PIN', code: 'INVALID_PIN', attemptsRemaining: PIN_RATE_LIMIT_MAX - record.count });
+        return;
+      }
+      pinFailures.delete(ip);
+      const token = signSessionToken();
+      sendJson(
+        res,
+        200,
+        { ok: true, required: true, token },
+        {
+          'Set-Cookie': `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${SESSION_TTL_SEC}`,
+        }
+      );
+    } catch {
+      sendJson(res, 400, { error: 'Invalid JSON payload' });
+    }
+    return;
+  }
+
+  if (
+    STUDIO_PIN &&
+    (req.method === 'POST' || req.method === 'DELETE') &&
+    pathname.startsWith('/api/') &&
+    pathname !== '/api/pin'
+  ) {
+    if (!isRequestAuthorized(req)) {
+      sendJson(res, 401, { error: 'Authentication required', code: 'AUTH_REQUIRED' });
+      return;
+    }
   }
 
   if (pathname === '/api/info' && req.method === 'GET') {
@@ -567,6 +827,7 @@ const server = http.createServer(async (req, res) => {
       localhostRemoteUrl: `http://localhost:${PORT}/remote`,
       tvUrl: `http://localhost:${PORT}/`,
       connectedRemotes: countRemotes(),
+      pinRequired: Boolean(STUDIO_PIN),
     });
     return;
   }
@@ -609,6 +870,7 @@ const server = http.createServer(async (req, res) => {
   if (pathname === '/api/reset' && req.method === 'POST') {
     state = {
       ...DEFAULT_STATE,
+      favoritePresets: [],
       planTier: subscription.planTier,
       planType: subscription.planType,
       connectedClients: countRemotes(),
@@ -646,6 +908,11 @@ const server = http.createServer(async (req, res) => {
         const requestedPlan = body.planType === undefined ? 'lifetime' : body.planType;
         if (!['monthly', 'annual', 'lifetime'].includes(requestedPlan)) {
           sendJson(res, 400, { error: 'Invalid planType. Use monthly, annual, or lifetime.' });
+          return;
+        }
+        const hasReceipt = typeof body.receiptToken === 'string' && body.receiptToken.trim().length > 0;
+        if (!hasReceipt && process.env.ALLOW_DEV_PURCHASE !== '1') {
+          sendJson(res, 402, { error: 'Valid receiptToken required for purchase.', code: 'PAYMENT_REQUIRED' });
           return;
         }
         const payload = applySubscriptionChange({
@@ -689,6 +956,15 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === '/api/subscription/restore' && req.method === 'POST') {
+    const payload = subscriptionPayload(subscription);
+    sendJson(res, 200, {
+      ...payload,
+      restored: payload.planTier === 'pro',
+    });
+    return;
+  }
+
   if (pathname === '/api/teleprompter' && req.method === 'GET') {
     sendJson(res, 200, teleprompter);
     return;
@@ -715,9 +991,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/events' && req.method === 'GET') {
+    if (sseClients.size >= MAX_SSE_CLIENTS) {
+      sendJson(res, 503, { error: 'Too many SSE clients connected', code: 'SSE_LIMIT_REACHED' });
+      return;
+    }
     const role = urlObj.searchParams.get('role') === 'remote' ? 'remote' : 'tv';
     const clientId = crypto.randomUUID();
     res.writeHead(200, {
+      ...SECURITY_HEADERS,
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache, no-transform',
       Connection: 'keep-alive',
@@ -775,19 +1056,61 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    const currentQuotaUsed = getUploadsTotalSize();
+    if (currentQuotaUsed >= MAX_UPLOADS_QUOTA_BYTES) {
+      sendJson(res, 507, { error: 'Uploads storage quota (250 MB) exceeded.', code: 'QUOTA_EXCEEDED' });
+      return;
+    }
+
+    const ext = path.extname(safeName).toLowerCase();
     const dest = path.join(UPLOADS_DIR, safeName);
     let total = 0;
     let aborted = false;
+    let headerChecked = false;
+    let headerBuf = Buffer.alloc(0);
     const writeStream = fs.createWriteStream(dest);
 
     req.on('data', (chunk) => {
+      if (aborted) return;
       total += chunk.length;
-      if (total > MAX_UPLOAD_BYTES && !aborted) {
+      if (total > MAX_UPLOAD_BYTES) {
         aborted = true;
         writeStream.destroy();
         fs.unlink(dest, () => {});
         sendJson(res, 413, { error: 'File exceeds 25 MB limit.' });
         req.destroy();
+        return;
+      }
+      if (currentQuotaUsed + total > MAX_UPLOADS_QUOTA_BYTES) {
+        aborted = true;
+        writeStream.destroy();
+        fs.unlink(dest, () => {});
+        sendJson(res, 507, { error: 'Uploads storage quota (250 MB) exceeded.', code: 'QUOTA_EXCEEDED' });
+        req.destroy();
+        return;
+      }
+      if (!headerChecked) {
+        headerBuf = Buffer.concat([headerBuf, chunk]);
+        if (headerBuf.length >= 16) {
+          headerChecked = true;
+          if (!hasValidMediaSignature(headerBuf, ext)) {
+            aborted = true;
+            writeStream.destroy();
+            fs.unlink(dest, () => {});
+            sendJson(res, 400, { error: 'Invalid media file signature.', code: 'INVALID_MEDIA_SIGNATURE' });
+            req.destroy();
+          }
+        }
+      }
+    });
+
+    req.on('end', () => {
+      if (aborted) return;
+      if (!headerChecked && !hasValidMediaSignature(headerBuf, ext)) {
+        aborted = true;
+        writeStream.destroy();
+        fs.unlink(dest, () => {});
+        sendJson(res, 400, { error: 'Invalid media file signature.', code: 'INVALID_MEDIA_SIGNATURE' });
       }
     });
 

@@ -4,7 +4,7 @@
         id="http://atelier.studio/app"
         version="2.1.0"
         viewmodes="maximized">
-  <tizen:application id="com.atelier.studio" package="com.atelier" required_version="5.0"/>
+  <tizen:application id="atlrStudio.AtelierStudioPro" package="atlrStudio" required_version="5.0"/>
   <content src="index.html"/>
   <name>Atelier Studio</name>
   <description>Atelier Studio — Calm, luminous ambient wallpaper, studio fill light, gobos and VFX calibration display for Samsung Smart TV.</description>

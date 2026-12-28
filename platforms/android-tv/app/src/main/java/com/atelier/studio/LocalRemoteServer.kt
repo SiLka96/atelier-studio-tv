@@ -19,6 +19,9 @@ import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -92,13 +95,28 @@ class LocalRemoteServer(private val context: Context) {
         running.set(true)
 
         acceptExecutor = Executors.newSingleThreadExecutor()
-        clientExecutor = Executors.newCachedThreadPool()
+        clientExecutor = ThreadPoolExecutor(
+            2,
+            16,
+            30L,
+            TimeUnit.SECONDS,
+            LinkedBlockingQueue(32),
+            ThreadPoolExecutor.AbortPolicy()
+        )
 
         acceptExecutor?.execute {
             while (running.get()) {
                 try {
                     val socket = boundSocket.accept()
-                    clientExecutor?.execute { handleConnection(socket) }
+                    try {
+                        clientExecutor?.execute { handleConnection(socket) }
+                    } catch (_: Exception) {
+                        try {
+                            socket.close()
+                        } catch (_: IOException) {
+                            // Ignore
+                        }
+                    }
                 } catch (_: IOException) {
                     if (!running.get()) break
                 }
@@ -202,24 +220,17 @@ class LocalRemoteServer(private val context: Context) {
                 }
 
                 request.method == "POST" && request.path == "/api/subscription" -> {
-                    val incoming = parseJsonBody(request.body)
-                    val current = loadSubscription()
-                    val keys = incoming.keys()
-                    while (keys.hasNext()) {
-                        val key = keys.next()
-                        current.put(key, incoming.get(key))
-                    }
-                    current.put("updatedAt", System.currentTimeMillis())
-                    saveSubscription(current)
-                    broadcastSse("subscription", current.toString())
-                    sendJson(output, 200, "OK", current)
+                    val err = JSONObject()
+                        .put("error", "Subscription changes must be performed through native Google Play Billing.")
+                        .put("code", "BILLING_REQUIRED")
+                    sendJson(output, 403, "Forbidden", err)
                 }
 
                 request.method == "POST" && request.path == "/api/subscription/reset" -> {
-                    val reset = defaultSubscription()
-                    saveSubscription(reset)
-                    broadcastSse("subscription", reset.toString())
-                    sendJson(output, 200, "OK", reset)
+                    val err = JSONObject()
+                        .put("error", "Subscription changes must be performed through native Google Play Billing.")
+                        .put("code", "BILLING_REQUIRED")
+                    sendJson(output, 403, "Forbidden", err)
                 }
 
                 request.method == "GET" && request.path == "/api/teleprompter" -> {
@@ -330,7 +341,7 @@ class LocalRemoteServer(private val context: Context) {
             append("Content-Type: text/event-stream; charset=utf-8\r\n")
             append("Cache-Control: no-cache\r\n")
             append("Connection: keep-alive\r\n")
-            append("Access-Control-Allow-Origin: *\r\n")
+            append("X-Content-Type-Options: nosniff\r\n")
             append("\r\n")
         }
         output.write(headers.toByteArray(StandardCharsets.UTF_8))
@@ -439,6 +450,7 @@ class LocalRemoteServer(private val context: Context) {
             lower.endsWith(".jpg") || lower.endsWith(".jpeg") -> "image/jpeg"
             lower.endsWith(".webp") -> "image/webp"
             lower.endsWith(".gif") -> "image/gif"
+            lower.endsWith(".woff2") -> "font/woff2"
             lower.endsWith(".ico") -> "image/x-icon"
             else -> "application/octet-stream"
         }
@@ -542,9 +554,7 @@ class LocalRemoteServer(private val context: Context) {
             append("Content-Type: $contentType\r\n")
             append("Content-Length: $contentLength\r\n")
             append("Connection: close\r\n")
-            append("Access-Control-Allow-Origin: *\r\n")
-            append("Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS\r\n")
-            append("Access-Control-Allow-Headers: Content-Type\r\n")
+            append("X-Content-Type-Options: nosniff\r\n")
             append("Cache-Control: no-store\r\n")
             append("\r\n")
         }
@@ -558,16 +568,29 @@ class LocalRemoteServer(private val context: Context) {
     private fun detectLanIpv4(): String {
         try {
             val interfaces = NetworkInterface.getNetworkInterfaces() ?: return "127.0.0.1"
+            val candidates = mutableListOf<Pair<String, Boolean>>()
             for (nif in interfaces) {
-                if (!nif.isUp || nif.isLoopback) continue
+                if (!nif.isUp || nif.isLoopback || nif.isVirtual) continue
+                val name = (nif.name ?: "").lowercase()
+                if (name.contains("tun") || name.contains("tap") || name.contains("docker") ||
+                    name.contains("vbox") || name.contains("vmnet") || name.contains("veth") ||
+                    name.contains("tailscale") || name.contains("p2p")
+                ) continue
                 val addrs = nif.inetAddresses
                 for (addr in addrs) {
-                    if (addr is Inet4Address && !addr.isLoopbackAddress) {
+                    if (addr is Inet4Address && !addr.isLoopbackAddress && !addr.isLinkLocalAddress) {
                         val ip = addr.hostAddress
-                        if (!ip.isNullOrBlank()) return ip
+                        if (!ip.isNullOrBlank() && !ip.startsWith("169.254.")) {
+                            val isPrivateLan = ip.startsWith("192.168.") || ip.startsWith("10.") ||
+                                Regex("^172\\.(1[6-9]|2\\d|3[01])\\.").containsMatchIn(ip)
+                            candidates.add(ip to isPrivateLan)
+                        }
                     }
                 }
             }
+            return candidates.firstOrNull { it.second }?.first
+                ?: candidates.firstOrNull()?.first
+                ?: "127.0.0.1"
         } catch (_: Exception) {
             // Fall through to loopback
         }

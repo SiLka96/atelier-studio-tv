@@ -45,13 +45,19 @@ def make_tar_gz(entries):
     return buf.getvalue()
 
 
-def collect_dir_files(base_dir):
+def collect_dir_files(base_dir, exclude_dirs=None, exclude_exts=None):
     """Return list of (rel_posix_path, abs_path) sorted."""
     result = []
     if not os.path.isdir(base_dir):
         return result
-    for dirpath, _, filenames in os.walk(base_dir):
+    skip_dirs = set(exclude_dirs) if exclude_dirs else set()
+    skip_exts = {e.lower() for e in exclude_exts} if exclude_exts else set()
+    for dirpath, dirnames, filenames in os.walk(base_dir):
+        if skip_dirs:
+            dirnames[:] = [d for d in dirnames if d not in skip_dirs]
         for fn in filenames:
+            if skip_exts and os.path.splitext(fn)[1].lower() in skip_exts:
+                continue
             abs_p = os.path.join(dirpath, fn)
             rel_p = os.path.relpath(abs_p, base_dir).replace("\\", "/")
             result.append((rel_p, abs_p))
@@ -134,12 +140,12 @@ def build_tizen_wgt():
     return out_path
 
 
-def build_zip_from_dir(out_name, src_dir, required_root_file=None, fallback_dir=None):
+def build_zip_from_dir(out_name, src_dir, required_root_file=None, fallback_dir=None, exclude_dirs=None, exclude_exts=None):
     out_path = os.path.join(RELEASES, out_name)
     chosen = src_dir
     if (not os.path.isdir(chosen) or not os.listdir(chosen)) and fallback_dir:
         chosen = fallback_dir
-    items = collect_dir_files(chosen)
+    items = collect_dir_files(chosen, exclude_dirs=exclude_dirs, exclude_exts=exclude_exts)
     if not items:
         print(f"  SKIP  {out_name} (source dir empty or missing: {os.path.relpath(src_dir, ROOT)})")
         return None
@@ -178,8 +184,10 @@ def main():
     )
     artifacts.append(
         build_zip_from_dir(
-            f"atelier-tvos-project-v{VERSION}.zip",
-            os.path.join(ROOT, "platforms", "tvos"),
+            f"atelier-android-tv-project-v{VERSION}.zip",
+            os.path.join(ROOT, "platforms", "android-tv"),
+            exclude_dirs={"build", ".gradle"},
+            exclude_exts={".apk", ".aab"},
         )
     )
     artifacts.append(
@@ -196,11 +204,24 @@ def main():
         )
     )
 
+    # Preserve and checksum any pre-built APK / AAB installers already in releases/
+    for extra_name in (
+        f"AtelierStudio-tv-release-{VERSION}.apk",
+        f"AtelierStudio-tv-playstore-{VERSION}.aab",
+    ):
+        extra_path = os.path.join(RELEASES, extra_name)
+        if os.path.isfile(extra_path):
+            artifacts.append(extra_path)
+            print(f"  Keep  {extra_name} ({os.path.getsize(extra_path):,} bytes)")
+
     sums_path = os.path.join(RELEASES, "SHA256SUMS.txt")
     lines = []
-    for p in artifacts:
-        if p and os.path.isfile(p):
-            lines.append(f"{sha256_file(p)}  {os.path.basename(p)}")
+    valid_artifacts = sorted(
+        (p for p in artifacts if p and os.path.isfile(p)),
+        key=lambda p: os.path.basename(p).lower(),
+    )
+    for p in valid_artifacts:
+        lines.append(f"{sha256_file(p)}  {os.path.basename(p)}")
     with open(sums_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print(f"  Wrote SHA256SUMS.txt ({len(lines)} entries)")

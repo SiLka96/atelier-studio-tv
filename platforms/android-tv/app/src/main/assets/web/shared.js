@@ -76,6 +76,12 @@
     grey18: { id: 'grey18', label: '18% Grey', rgb: [119, 119, 119], marker: 'rgba(235, 232, 226, 0.42)' },
   };
 
+  const PANEL_PROFILES = {
+    neutral: { tempOffsetK: 0, gm: 0 },
+    warm_oled: { tempOffsetK: 250, gm: -6 },
+    cool_led: { tempOffsetK: -300, gm: 5 },
+  };
+
   const MODES = [
     { id: 'backdrop', title: 'Backdrop', subtitle: 'Soft scenes & bokeh', badge: null, freeAllowed: true },
     { id: 'sweep', title: 'Light Sweep', subtitle: 'Product reflections', badge: null, freeAllowed: true },
@@ -313,6 +319,8 @@
     },
   ];
 
+  const SEQUENCER_SOURCES = ['all', 'user', 'favorites'];
+
   const FREE_ALLOWED_FEATURES = new Set([
     'backdrop',
     'sweep',
@@ -338,9 +346,28 @@
     'presets_export',
   ]);
 
-  /** Accurate Tanner Helland Kelvin (2700–6500K) to RGB conversion. */
-  function kelvinToRgb(kelvin) {
-    const temp = Math.max(1000, Math.min(12000, kelvin)) / 100;
+  function clampNum(val, min, max, fallback) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  /** Accurate Tanner Helland Kelvin (2700–6500K) to RGB conversion with optional panel calibration. */
+  function kelvinToRgb(kelvin, opts) {
+    let effKelvin = Number(kelvin);
+    if (!Number.isFinite(effKelvin)) effKelvin = 4800;
+    let gmShift = 0;
+
+    if (opts && typeof opts === 'object') {
+      const profileKey = opts.panelProfile;
+      const profile = profileKey && PANEL_PROFILES[profileKey] ? PANEL_PROFILES[profileKey] : PANEL_PROFILES.neutral;
+      const manualTempOffset = clampNum(opts.tempOffsetK, -500, 500, 0);
+      const manualGm = clampNum(opts.greenMagentaShift, -50, 50, 0);
+      effKelvin += profile.tempOffsetK + manualTempOffset;
+      gmShift = profile.gm + manualGm;
+    }
+
+    const temp = Math.max(1000, Math.min(12000, effKelvin)) / 100;
     let r, g, b;
     if (temp <= 66) {
       r = 255;
@@ -351,11 +378,168 @@
       g = 288.1221695283 * Math.pow(temp - 60, -0.0755148492);
       b = 255;
     }
+
+    if (gmShift !== 0) {
+      // Negative = greener, positive = magenta (reduce green, lift R/B gently)
+      g -= gmShift * 1.1;
+      r += gmShift * 0.45;
+      b += gmShift * 0.45;
+    }
+
     return [
       Math.max(0, Math.min(255, Math.round(r))),
       Math.max(0, Math.min(255, Math.round(g))),
       Math.max(0, Math.min(255, Math.round(b))),
     ];
+  }
+
+  function normalizePresetConfig(cfg) {
+    const src = cfg && typeof cfg === 'object' ? Object.assign({}, cfg) : {};
+    // Legacy aliases -> canonical names
+    if (src.calibratePattern === undefined && src.calPattern !== undefined) {
+      src.calibratePattern = src.calPattern;
+    }
+    if (src.filmGrain === undefined && src.grainEnabled !== undefined) {
+      src.filmGrain = Boolean(src.grainEnabled);
+    }
+    delete src.calPattern;
+    delete src.grainEnabled;
+
+    if (src.brightness !== undefined) src.brightness = clampNum(src.brightness, 5, 100, 85);
+    if (src.colorTemp !== undefined) src.colorTemp = clampNum(src.colorTemp, 2700, 6500, 4800);
+    if (src.fillRightTemp !== undefined) src.fillRightTemp = clampNum(src.fillRightTemp, 2700, 6500, 5600);
+    if (src.fillTintMix !== undefined) src.fillTintMix = clampNum(src.fillTintMix, 0, 100, 12);
+    if (src.blur !== undefined) src.blur = clampNum(src.blur, 0, 100, 68);
+    if (src.bokehDensity !== undefined) src.bokehDensity = clampNum(src.bokehDensity, 0, 100, 40);
+    if (src.vignette !== undefined) src.vignette = clampNum(src.vignette, 0, 100, 0);
+    if (src.sweepSpeed !== undefined) src.sweepSpeed = clampNum(src.sweepSpeed, 0, 100, 28);
+    if (src.sweepWidth !== undefined) src.sweepWidth = clampNum(src.sweepWidth, 5, 100, 36);
+    if (src.sweepAngle !== undefined) src.sweepAngle = clampNum(src.sweepAngle, -90, 90, 30);
+    if (src.goboAngle !== undefined) src.goboAngle = clampNum(src.goboAngle, -90, 90, 15);
+    if (src.goboSoftness !== undefined) src.goboSoftness = clampNum(src.goboSoftness, 0, 100, 48);
+
+    // Calibration & VFX fields
+    src.panelProfile = (src.panelProfile && PANEL_PROFILES[src.panelProfile]) ? src.panelProfile : 'neutral';
+    src.tempOffsetK = clampNum(src.tempOffsetK, -500, 500, 0);
+    src.greenMagentaShift = clampNum(src.greenMagentaShift, -50, 50, 0);
+    src.filmGrain = Boolean(src.filmGrain);
+    if (src.vfxMarkerSize !== undefined) src.vfxMarkerSize = clampNum(src.vfxMarkerSize, 8, 96, 28);
+    if (src.vfxMarkerOpacity !== undefined) src.vfxMarkerOpacity = clampNum(src.vfxMarkerOpacity, 15, 100, 55);
+    if (src.vfxColor && !VFX_COLORS[src.vfxColor]) src.vfxColor = 'green';
+    if (src.tintPreset && !SWATCHES[src.tintPreset]) src.tintPreset = 'cream';
+
+    // Sequencer, Favorites & Media Slideshow
+    if (src.sequencerSource !== undefined) {
+      src.sequencerSource = SEQUENCER_SOURCES.indexOf(src.sequencerSource) >= 0 ? src.sequencerSource : 'all';
+    }
+    if (src.favoritePresets !== undefined) {
+      const rawFavs = Array.isArray(src.favoritePresets) ? src.favoritePresets : [];
+      const seenFavs = new Set();
+      const cleanFavs = [];
+      for (let i = 0; i < rawFavs.length && cleanFavs.length < 64; i += 1) {
+        const id = typeof rawFavs[i] === 'string' ? rawFavs[i].trim() : '';
+        if (id && !seenFavs.has(id)) {
+          seenFavs.add(id);
+          cleanFavs.push(id);
+        }
+      }
+      src.favoritePresets = cleanFavs;
+    }
+    if (src.mediaSlideshowSec !== undefined) {
+      src.mediaSlideshowSec = clampNum(src.mediaSlideshowSec, 0, 300, 0);
+    }
+
+    return src;
+  }
+
+  function resolveSequencerPool(builtinPresets, userPresets, favoriteIds, source, isPro) {
+    const builtins = Array.isArray(builtinPresets) ? builtinPresets : [];
+    const users = Array.isArray(userPresets) ? userPresets : [];
+    const srcKey = SEQUENCER_SOURCES.indexOf(source) >= 0 ? source : 'all';
+    const allowPro = Boolean(isPro);
+
+    function filterEligible(list) {
+      const out = [];
+      for (let i = 0; i < list.length; i += 1) {
+        const p = list[i];
+        if (!p || typeof p !== 'object') continue;
+        const screen = p.config && p.config.screen;
+        if (screen === 'teleprompter' || screen === 'calibrate') continue;
+        if (!allowPro && p.tier === 'pro') continue;
+        out.push(p);
+      }
+      return out;
+    }
+
+    let candidate;
+    if (srcKey === 'user') {
+      candidate = users;
+    } else if (srcKey === 'favorites') {
+      const favSet = new Set(Array.isArray(favoriteIds) ? favoriteIds : []);
+      const seenIds = new Set();
+      const combined = [];
+      const allLists = [builtins, users];
+      for (let l = 0; l < allLists.length; l += 1) {
+        const arr = allLists[l];
+        for (let i = 0; i < arr.length; i += 1) {
+          const item = arr[i];
+          if (!item || typeof item !== 'object' || !item.id || seenIds.has(item.id)) continue;
+          seenIds.add(item.id);
+          if (favSet.has(item.id)) combined.push(item);
+        }
+      }
+      candidate = combined;
+    } else {
+      candidate = builtins;
+    }
+
+    const resolved = filterEligible(candidate);
+    if (resolved.length > 0) return resolved;
+    return filterEligible(builtins);
+  }
+
+  function parseTeleprompterCues(script, wpm) {
+    const text = typeof script === 'string' ? script : '';
+    const rate = Number.isFinite(Number(wpm)) && Number(wpm) > 0 ? Number(wpm) : 130;
+    const cues = [];
+    const lines = text.split(/\r?\n/);
+    let charOffset = 0;
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (trimmed.startsWith('#')) {
+        const title = trimmed.replace(/^#+\s*/, '').trim() || 'Section';
+        cues.push({ index: cues.length, title, charOffset, lineIndex: i });
+      } else {
+        const pauseMatch = /\[PAUSE\]/i.exec(line);
+        if (pauseMatch) {
+          cues.push({
+            index: cues.length,
+            title: 'Pause',
+            charOffset: charOffset + pauseMatch.index,
+            lineIndex: i,
+          });
+        }
+        const cueRe = /\[CUE:\s*([^\]]+)\]/gi;
+        let m;
+        while ((m = cueRe.exec(line)) !== null) {
+          cues.push({
+            index: cues.length,
+            title: m[1].trim() || 'Cue',
+            charOffset: charOffset + m.index,
+            lineIndex: i,
+          });
+        }
+      }
+      charOffset += line.length + 1;
+    }
+
+    const stripped = text.replace(/\[PAUSE\]|\[CUE:[^\]]*\]/gi, ' ').trim();
+    const wordCount = stripped ? stripped.split(/\s+/).filter(Boolean).length : 0;
+    const estimatedSeconds = wordCount > 0 ? Math.round((wordCount / rate) * 60) : 0;
+
+    return { cues, wordCount, estimatedSeconds };
   }
 
   function lerp(a, b, t) {
@@ -402,10 +586,15 @@
   const api = {
     SWATCHES,
     VFX_COLORS,
+    PANEL_PROFILES,
     MODES,
     CATEGORIES,
     BUILTIN_PRESETS,
+    SEQUENCER_SOURCES,
     kelvinToRgb,
+    normalizePresetConfig,
+    resolveSequencerPool,
+    parseTeleprompterCues,
     lerp,
     mixRgb,
     rgbCss,
