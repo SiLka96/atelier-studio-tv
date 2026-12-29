@@ -1,255 +1,235 @@
 # Atelier Studio Pro v2.1.0 — SMM & Growth Playbook
 
-Практическое руководство по органическому продвижению **Atelier Studio Pro v2.1.0** с нулевым рекламным бюджетом: перехват смежного спроса, готовые сценарии коротких видео, посты для комьюнити (copy-paste), вечнозелёный YouTube SEO и план запуска на 30 дней.
+A practical, zero-budget organic growth playbook for **Atelier Studio Pro v2.1.0**: adjacent-demand capture, ready-to-shoot short-form video scripts, copy-paste community posts, evergreen YouTube SEO guides, and a 30-day launch calendar.
 
-**Официальные ссылки продукта:**
+**Official Product Links:**
 - **Live Web / Smart TV App:** https://silka96.github.io/atelier-studio-tv/
-- **SEO-лендинг / загрузки:** https://silka96.github.io/atelier-studio-tv/about.html
+- **Product Overview & Downloads:** https://silka96.github.io/atelier-studio-tv/about.html
 - **GitHub Release v2.1.0 (APK / AAB / IPK / WGT / Roku):** https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
-- **Политика конфиденциальности:** https://silka96.github.io/atelier-studio-tv/privacy.html
+- **Privacy Policy:** https://silka96.github.io/atelier-studio-tv/privacy.html
 
-**Краткая шпаргалка по тарифной модели (для ответов в комментариях):**
-- **Free:** 6 режимов (`Backdrop`, `Light Sweep`, `Fill Light`, `VFX Key`, `Calibrate`, `Ambient`), 10 встроенных пресетов, до 1 загруженного файла по Wi-Fi, до 2 пользовательских пресетов, 15-секундное живое демо любых Pro-функций прямо на экране ТВ.
-- **Atelier Pro:** все 26 пресетов (10 + 16 PRO), полный доступ к `Window & Gobos` и `Teleprompter`, режимы `Fill Split` и `Dual Sweep`, безлимитная загрузка фото по Wi-Fi, до 48 пользовательских пресетов и экспорт/импорт JSON. Тарифы: `$2.99/мес`, `$19.99/год`, `$29.99` навсегда (Lifetime).
-- **Приватность:** ноль рекламы, ноль аккаунтов, управление по локальному Wi-Fi без облаков.
+**Quick Pricing Cheat Sheet (for comment replies):**
+- **Free:** 6 modes (`Backdrop`, `Light Sweep`, `Fill Light`, `VFX Key`, `Calibrate`, `Ambient`), 10 built-in presets, up to 1 Wi-Fi photo upload, up to 2 custom presets, and a 15-second live demo of any Pro feature directly on the TV screen.
+- **Atelier Pro:** all 26 presets (10 + 16 PRO), full access to `Window & Gobos` and `Teleprompter`, `Fill Split` and `Dual Sweep`, unlimited Wi-Fi photo uploads, up to 48 custom presets, and JSON preset export/import. Pricing: `$2.99/mo`, `$19.99/yr`, `$29.99` Lifetime.
+- **Privacy:** zero ads, zero accounts, local Wi-Fi remote with no cloud dependency.
 
 ---
 
-## 1. Стратегия «Перехват смежного спроса» (Search & Feed Hijacking)
+## 1. Adjacent-Demand Capture Strategy
 
-По запросу «студийный фон для Smart TV» ищут единицы. По запросам «проверить битые пиксели на ТВ без флешки», «закатная лампа своими руками», «как снять предметку без фотофона», «телесуфлёр с телефона на ТВ» и «безопасные часы для OLED» — **сотни тысяч человек каждый месяц**.
+Very few people search for "studio backdrop for Smart TV." **Hundreds of thousands every month** search for "how to check a new TV for dead pixels without USB," "sunset lamp alternative," "DIY product photography backdrop," "phone-controlled TV teleprompter," and "OLED-safe clock screensaver."
 
-Суть стратегии: **входим через знакомую массовую боль**, показываем 10-секундное решение прямо на телевизоре, который уже висит на стене, и только в конце даём ссылку на **Atelier Studio Pro**.
+Core approach: **enter through a familiar, high-volume problem**, demonstrate a 10-second fix on the TV already hanging on the wall, and link to **Atelier Studio Pro** at the end.
 
-| # | Массовый кластер | Что человек ищет сейчас | Поисковые запросы (RU / EN) | Режим-приманка в Atelier Studio | Триггер сохранения / перехода |
+| # | High-Volume Cluster | What People Search Right Now | Example Search Queries | Lead-In Mode in Atelier Studio | Save / Click Trigger |
 |---|---|---|---|---|---|
-| 1 | **Покупатели нового ТВ** (в магазине и дома) | «Чем проверить телевизор при покупке без флешки» | `проверка битых пикселей тв`, `заливка экрана тест`, `tv dead pixel test`, `smpte bars smart tv` | `Calibrate` (`bars` SMPTE, `grayscale`, `solidcycle`, `grid`, `safezones`) | Открывается в браузере ТВ за 3 секунды — без флешки, регистрации и YouTube-рекламы |
-| 2 | **Покупатели закатной лампы** (интерьер / декор) | «Закатная лампа», «уютный свет в комнату», «свет из окна на стену» | `закатная лампа эффект`, `тень от жалюзи свет`, `sunset lamp alternative`, `window shadow tv` | `Window & Gobos` (PRO + 15 сек демо: `blinds`, `window`, `arch`, `botanical`, `prism`) + `Fill Light` `2700–3500K` | Эффект дорогих архитектурных теней на 65″ ТВ без покупки лишних гаджетов |
-| 3 | **Селлеры маркетплейсов и обзорщики** | «Как красиво сфоткать товар дома», «фон для предметной съёмки» | `предметная съемка дома`, `блик на флаконе фото`, `product photography backdrop diy`, `light sweep video` | `Light Sweep` (диагональный блик, скорость до `0`, `sweepDual`) + `Backdrop` (матовые пастельные фоны) | Не нужен бумажный фотофон и стойки: поставил товар перед ТВ — кадр как из студии |
-| 4 | **Владельцы OLED-телевизоров** | «Скринсейвер для OLED», «минималистичные часы на ТВ», «фоторамка по Wi-Fi» | `часы для oled телевизора`, `защита от выгорания oled`, `oled safe clock`, `tv photo frame wifi` | `Ambient` (`clock`, `passepartout`, `minimal`, `sleepTimerMinutes`) + `OLED Guard` + загрузка по Wi-Fi | Тихие галерейные часы и паспарту с защитой матрицы, без рекламы и облаков |
-| 5 | **Эксперты, коучи, подкастеры** | «Бесплатный телесуфлёр с телефона», «как не забывать текст на камеру» | `телесуфлер на телевизор`, `как записывать рилс без запинок`, `tv teleprompter phone remote` | `Teleprompter` (PRO + 15 сек демо, зеркало `mirror`, синхрон с `/remote` по Wi-Fi) | Огромный текст за камерой на экране ТВ, управление скоростью прямо со смартфона |
-| 6 | **Монтажёры, VFX и стримеры** | «Хромакей на ТВ», «18% серая карта», «почему мерцает ТВ на камере» | `хромакей на телевизоре`, `антимерцание 50 60 гц`, `chroma key tv screen`, `18 grey card tv` | `VFX Key` (зелёный `#39A96B`, синий `#2E5FA8`, `18% Grey`, сетка `3×3` / `5×5` / `corners` / `reels916`, подсказка `50/60 Hz`) | Заменяет набор хромакея, серой карты и контрольных рамок `9:16` в одном окне |
+| 1 | **New TV Buyers** (in-store & at home) | "How to inspect a TV before accepting delivery without USB" | `tv dead pixel test`, `smpte bars smart tv`, `tv banding test` | `Calibrate` (`bars` SMPTE, `grayscale`, `solidcycle`, `grid`, `safezones`) | Opens in the TV browser in 3 seconds — no USB drive, login, or video ads |
+| 2 | **Sunset Lamp Buyers** (interior / decor) | "Sunset lamp," "cozy room light," "window shadows on wall" | `sunset lamp alternative`, `window shadow tv`, `blinds shadow light` | `Window & Gobos` (PRO + 15s demo: `blinds`, `window`, `arch`, `botanical`, `prism`) + `Fill Light` `2700–3500K` | Architectural shadow atmosphere on a 65″ TV without buying another gadget |
+| 3 | **E-Commerce Sellers & Reviewers** | "How to shoot products at home," "clean backdrop DIY" | `product photography backdrop diy`, `light sweep video`, `glass reflection trick` | `Light Sweep` (diagonal highlight, speed down to `0`, `sweepDual`) + `Backdrop` (matte pastel surfaces) | No seamless paper rolls or stands: set the product in front of the TV and shoot |
+| 4 | **OLED TV Owners** | "OLED screensaver," "minimal TV clock," "Wi-Fi photo frame" | `oled safe clock`, `oled burn-in protection`, `tv photo frame wifi` | `Ambient` (`clock`, `passepartout`, `minimal`, `sleepTimerMinutes`) + `OLED Guard` + Wi-Fi upload | Calm gallery clock & passe-partout frame with panel protection and zero ads |
+| 5 | **Creators, Coaches & Podcasters** | "Phone-controlled teleprompter," "stop forgetting lines on camera" | `tv teleprompter phone remote`, `diy teleprompter mirror`, `talking head setup` | `Teleprompter` (PRO + 15s demo, `mirror` mode, live `/remote` Wi-Fi sync) | Huge readable script behind the camera controlled from your phone |
+| 6 | **Editors, VFX & Streamers** | "Chroma key on TV," "18% grey card," "fix TV flicker on camera" | `chroma key tv screen`, `18 grey card tv`, `fix tv flicker 50 60 hz` | `VFX Key` (green `#39A96B`, blue `#2E5FA8`, `18% Grey`, `3×3` / `5×5` / `corners` / `reels916`, `50/60 Hz` hint) | Replaces green screen cloth, grey card, and `9:16` framing guides in one view |
 
-### Правило подачи для всех 6 кластеров
-1. **Не продавайте «приложение».** Продавайте готовый визуальный результат в первые 2 секунды.
-2. **Не ругайте чужие товары.** Фраза «зачем покупать ещё одну вещь, если в комнате уже висит экран 55″» работает сильнее любой критики.
-3. **Один ролик = одна боль = один режим.** Не перечисляйте все 8 режимов в одном видео — размазывается удержание.
-4. **Ставьте Web-ссылку первой** (`https://silka96.github.io/atelier-studio-tv/`): ноль трения, можно открыть сразу с телефона или ТВ-браузера, чтобы проверить.
-
----
-
-## 2. 15 готовых сценариев вирусных Reels / TikTok / YouTube Shorts
-
-Формат: вертикальное видео `9:16`, хронометраж `15–18 секунд`, естественный свет в комнате, желательно снимать в сумерках, чтобы экран ТВ читался как мягкий источник света.
-
-### Кластер 1: Покупатели нового ТВ (сценарии 1–3)
-
-#### Сценарий 1 — «Тест нового ТВ за 3 секунды без флешки»
-- **Хук (`0–2 сек`):** Палец тянется к USB-флешке рядом с новым телевизором, рука резко убирает её в сторону.
-- **Кадр / действие (`2–12 сек`):** На экране ТВ открывается `https://silka96.github.io/atelier-studio-tv/`, клик пультом в `Calibrate` → быстрое переключение `solidcycle` (чистые заливки), `grayscale` (градации серого) и `bars` (SMPTE). Крупный план матрицы с минимальной дистанции.
-- **Пейофф / CTA (`12–18 сек`):** Камера отъезжает, на экране чистые полосы SMPTE. Жест «готово».
-- **Текст на экране:** `Идёшь покупать ТВ? Не неси флешку.` → `Заливки, серый и SMPTE прямо в браузере ТВ` → `Сохрани, ссылка в описании`
-- **Описание поста (RU):** Сохрани перед покупкой телевизора или монитора — проверишь битые пиксели, равномерность серого и цветовые полосы SMPTE прямо через браузер ТВ, без флешки и рекламы. Открывается здесь: https://silka96.github.io/atelier-studio-tv/ (APK / пакеты для Smart TV: https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0).
-- **Caption (EN):** Buying a new TV? Skip the USB stick. Run solid color cycles, grayscale banding, and SMPTE bars right in your TV browser — zero ads, zero login. Live app: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#новыйтв #битыепиксели #проверкатв #смарттв #лайфхак #smarttv #deadpixeltest #tvcheck #smpte #techhacks`
-
-#### Сценарий 2 — «Почему проверять ТВ на YouTube — плохая идея»
-- **Хук (`0–2 сек`):** На экране ТВ крутится видео-тест, и вдруг выскакивает навязчивый оверлей/сжатие полос на тёмном сером.
-- **Кадр / действие (`2–12 сек`):** Переход в `Atelier Studio` → `Calibrate` → `grayscale` и `grid`. Показываем чёткую, не пережатую видеопотоком сетку и плавную шкалу серого, плюс управление стрелками с пульта.
-- **Пейофф / CTA (`12–18 сек`):** Быстрый показ страницы загрузок APK/Tizen/webOS/Roku.
-- **Текст на экране:** `Видеохостинг сжимает твой тест экрана` → `Чистый Canvas-рендер без сжатия и рекламы` → `Atelier Studio — бесплатно`
-- **Описание поста (RU):** Видео на ТВ часто пережимают градиенты и мешают проверять засветы и бандинг. В режиме `Calibrate` цвет рисуется прямо на экране (чистый Canvas), без сжатия, без аккаунта и рекламы. Запустить: https://silka96.github.io/atelier-studio-tv/about.html
-- **Caption (EN):** Streaming compression ruins grayscale and banding tests. Atelier Studio renders calibration bars, solid fills, and grids directly in the browser — sharp, ad-free, and remote-friendly. Try it: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#калибровкатв #бандинг #выбортв #тестэкрана #техноблог #tvcalibration #displaytest #hometheater #smarttvapps #techreview`
-
-#### Сценарий 3 — «Чек-лист приёмки ТВ у курьера за 60 секунд»
-- **Хук (`0–2 сек`):** Коробка от телевизора ещё не убрана, курьер в коридоре, камера смотрит на включённый экран.
-- **Кадр / действие (`2–12 сек`):** Быстрая нарезка по 2 секунды: `1. Solid white` (засветы), `2. Solid black` (облачность), `3. Red/Green/Blue` (битые субпиксели), `4. Grid` (геометрия/рамки), `5. Grayscale` (ступеньки).
-- **Пейофф / CTA (`12–18 сек`):** Камера фиксируется на идеальной картинке, экран переводится в `Ambient`.
-- **Текст на экране:** `Чек-лист приёмки ТВ за 60 сек` → `1. Заливки · 2. Серый · 3. Сетка · 4. SMPTE` → `Отправь тому, кто скоро купит ТВ`
-- **Описание поста (RU):** Не отпускай доставку, пока не прогнал эти 4 экрана. Всё собрано в бесплатном веб-приложении для ТВ (работает и как APK для Android TV): https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Never accept a TV delivery before running these 4 screens: solid color fills, grayscale ramp, geometry grid, and SMPTE bars. Free web & Smart TV tool: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#покупкатв #приемкатв #ремонт #умныйдом #советы #tvbuyingguide #techchecklist #smarttv #hometech #oled`
+### Presentation Rules for All 6 Clusters
+1. **Don't pitch "an app."** Show the visual result in the first 2 seconds.
+2. **Don't bash other gear.** Framing around "you already have a 55″ screen on the wall" converts far better than negative comparisons.
+3. **One video = one pain point = one mode.** Listing all 8 modes dilutes retention.
+4. **Lead with the live Web URL** (`https://silka96.github.io/atelier-studio-tv/`): zero friction, verifiable immediately in any browser.
 
 ---
 
-### Кластер 2: Покупатели закатной лампы (сценарии 4–6)
+## 2. 15 Ready-to-Shoot Reels / TikTok / YouTube Shorts Scripts
 
-#### Сценарий 4 — «Закатный свет из телевизора вместо ещё одной лампы»
-- **Хук (`0–2 сек`):** Комната в унылом верхнем свете (холодный потолочный свет). Щелчок пальцами — верхний свет гаснет.
-- **Кадр / действие (`2–12 сек`):** На экране ТВ включается `Window & Gobos` → `blinds` (тени жалюзи), затем `window` и `arch`. Мягкий тёплый оттенок `2700–3200K` заливает полку и лицо.
-- **Пейофф / CTA (`12–18 сек`):** Телефон в кадре меняет угол и мягкость теней одним движением.
-- **Текст на экране:** `Хотела закатную лампу...` → `Потом включила жалюзи на ТВ` → `15 сек бесплатного демо внутри`
-- **Описание поста (RU):** Зачем покупать лишнюю лампу, если в комнате уже висит экран 55″? Режим `Window & Gobos` в **Atelier Studio** проецирует мягкие тени жалюзи, оконных рам, арок и призм с регулировкой угла и теплоты. Запустить: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Almost bought another sunset lamp — then turned my TV into a warm window shadow projector. Blinds, arch, botanical & prism gobos controlled from your phone. Try the free 15s live demo: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#закатнаялампа #уютныйдом #интерьер #эстетика #освещение #sunsetlamp #cozyroom #roomvibes #ambienttv #homedecor`
+Format: vertical `9:16`, `15–18 seconds`, dim or evening room lighting so the TV reads as a soft light source.
 
-#### Сценарий 5 — «Уютный вечер в 1 клик (POV: возвращаешься домой)»
-- **Хук (`0–2 сек`):** Открывается входная дверь в тёмную квартиру, камера плавно заходит в гостиную.
-- **Кадр / действие (`2–12 сек`):** Телевизор уже мягко светится тёплым матовым фоном `Backdrop` (`Warm Clay` / `Alabaster Sand`), затем плавное переключение на `Fill Light` `2900K` и `botanical` гобо-тень.
-- **Пейофф / CTA (`12–18 сек`):** Крупный план чашки чая на фоне мягкого света от ТВ.
-- **Текст на экране:** `POV: выключил верхний свет навсегда` → `Матовый свет 2700K прямо с ТВ` → `Ноль рекламы · Ноль неона`
-- **Описание поста (RU):** Вместо кислотных неоновых заставок — спокойный матовый свет `2700K` и пастельные градиенты. Никакой рекламы и лишних подписок для базы. Попробуй прямо сейчас: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Ditch harsh overhead lights and neon screensavers. Calm matte 2700K glow and architectural window light straight from your Smart TV. Free base modes at https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#минимализм #атмосфера #дизайнинтерьера #вечернийсвет #вайб #minimalistinterior #warmglow #ambientlight #tvwallpaper #slowliving`
+### Cluster 1: New TV Buyers (Scripts 1–3)
 
-#### Сценарий 6 — «Секрет мягкого света для видеозвонков без кольцевой лампы»
-- **Хук (`0–2 сек`):** Лицо в синем/зелёном плоском свете от ноутбука во время созвона. Титр: «Выгляжу как привидение».
-- **Кадр / действие (`2–12 сек`):** Включаем `Fill Light` на ТВ рядом со столом, ползунком на телефоне выставляем `3800K` (мягкий нейтрально-тёплый). До/после сплит-экраном.
-- **Пейофф / CTA (`12–18 сек`):** Показываем `fillSplit` (двухцветный заполняющий свет в Pro) на 2 секунды.
-- **Текст на экране:** `Свет на созвоне: ноутбук vs ТВ` → `Fill Light 2700–6500K + пастельный тон` → `Кольцевая лампа не нужна`
-- **Описание поста (RU):** Самый большой софтбокс в твоей квартире — это телевизор. В режиме `Fill Light` выставляешь точную температуру по Кельвинам (`2700–6500K`) прямо с телефона. Ссылка: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Your TV is the biggest softbox in your room. Dial exact 2700–6500K fill light from your phone for cleaner video calls — no ring light glare. Live at https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#удаленка #видеозвонки #домашнийофис #светдлявидео #лайфхак #wfhtips #videocalllighting #softbox #desksetup #filllight`
+#### Script 1 — "Check a New TV in 3 Seconds Without a USB Stick"
+- **Hook (`0–2s`):** Hand reaches for a USB stick beside a brand-new TV, then tosses it aside.
+- **Action (`2–12s`):** Open `https://silka96.github.io/atelier-studio-tv/` on the TV browser, click `Calibrate`, cycle quickly through `solidcycle`, `grayscale`, and `bars` (SMPTE). Close-up of pixel uniformity.
+- **Payoff / CTA (`12–18s`):** Pull back to crisp SMPTE bars. Thumbs-up gesture.
+- **On-screen text:** `Buying a new TV? Skip the USB stick.` → `Solid fills, grayscale & SMPTE in your TV browser` → `Save this — link in bio`
+- **Caption:** Buying a new TV? Skip the USB stick. Run solid color cycles, grayscale banding checks, and SMPTE bars straight in your TV browser — zero ads, zero login. Live app: https://silka96.github.io/atelier-studio-tv/ (APK / Smart TV builds: https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0).
+- **Hashtags:** `#smarttv #deadpixeltest #tvcheck #smpte #techhacks #hometheater #oled #displaytest #tvbuyingguide #tech`
 
----
+#### Script 2 — "Why Streaming Video Apps Ruin TV Screen Tests"
+- **Hook (`0–2s`):** A compressed streaming test video shows blocky artifacts and an intrusive overlay on dark grey.
+- **Action (`2–12s`):** Switch to `Atelier Studio` → `Calibrate` → `grayscale` and `grid`. Show razor-sharp, uncompressed Canvas rendering controlled by the TV remote.
+- **Payoff / CTA (`12–18s`):** Brief flash of the APK/Tizen/webOS/Roku download hub.
+- **On-screen text:** `Video compression ruins your screen test` → `Pure Canvas rendering — zero compression, zero ads` → `Atelier Studio — Free`
+- **Caption:** Streaming compression ruins grayscale and banding tests. Atelier Studio renders calibration bars, solid fills, and geometry grids directly on Canvas — sharp, ad-free, and remote-friendly. Try it: https://silka96.github.io/atelier-studio-tv/about.html
+- **Hashtags:** `#tvcalibration #displaytest #hometheater #smarttvapps #techreview #bandingtest #oledtv #4ktv #techhacks #screen`
 
-### Кластер 3: Селлеры маркетплейсов и обзорщики (сценарии 7–9)
-
-#### Сценарий 7 — «Секрет дорогого блика на флаконе за 0 рублей»
-- **Хук (`0–2 сек`):** Флакон парфюма или крема на обычном столе выглядит скучно и плоско.
-- **Кадр / действие (`2–12 сек`):** Ставим флакон в 30 см перед ТВ, включаем `Light Sweep` (диагональный световой луч). По стеклу проходит идеальный студийный блик. Скорость ставим на `0` — вручную ловим лучший угол.
-- **Пейофф / CTA (`12–18 сек`):** Показываем итоговый кадр (выглядит как реклама за дорогой бюджет).
-- **Текст на экране:** `До: обычный стол` → `После: режим Light Sweep на ТВ` → `Сохрани для предметной съёмки`
-- **Описание поста (RU):** Для дорогого блика на стекле, часах или косметике не нужна студия со стойками. Ставишь товар перед ТВ, включаешь `Light Sweep` и двигаешь луч прямо с телефона (скорость можно поставить на `0`). Бесплатно: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Studio-grade diagonal glass reflection without studio gear. Place your product in front of your TV, run Light Sweep, and even freeze the beam (`speed = 0`) to nail the highlight. Free mode: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#предметнаясъемка #маркетплейсы #фототовара #съемкадлякарточек #контент #productphotography #diyphotography #ecommerce #lightinghack #studioathome`
-
-#### Сценарий 8 — «Фон для карточки товара, когда нет фотофона»
-- **Хук (`0–2 сек`):** Свёрнутый мятый ватман падает со стола, рука сминает его.
-- **Кадр / действие (`2–12 сек`):** На экране ТВ быстро сменяются матовые пастельные пресеты `Backdrop` (`Alabaster Sand`, `Mist Linen`, `Warm Clay`, `Sage Paper`). В кадре — наушники, чашка или косметика.
-- **Пейофф / CTA (`12–18 сек`):** Наглядная сетка 4 кадров товара на 4 разных матовых фонах.
-- **Текст на экране:** `Нет фотофона? Используй ТВ.` → `4 дорогих фона за 10 секунд` → `Матовый градиент без бликов`
-- **Описание поста (RU):** Когда нужно быстро отснять 10 карточек товара в разных палитрах — просто переключай пресеты `Backdrop` на ТВ со смартфона. Без складок, теней и покупки рулонов бумаги. Открыть: https://silka96.github.io/atelier-studio-tv/about.html
-- **Caption (EN):** No seamless paper? Switch between calm matte pastel backdrops right on your TV from your phone. Zero creases, zero shadows, fast catalog shoots. Try it: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#селлеры #карточкатовара #фотонателефон #фотофон #контентмейкер #smallbusiness #productshoot #contentcreator #flatlay #backdrop`
-
-#### Сценарий 9 — «Двойной луч Light Sweep для обзоров гаджетов»
-- **Хук (`0–2 сек`):** Смартфон или часы на тёмном столе, медленный проезд камеры — на гранях вспыхивают два параллельных блика.
-- **Кадр / действие (`2–12 сек`):** Закулисье: отъезжаем назад и показываем телевизор с режимом `Light Sweep` (`sweepDual`) — ширина, угол и плавность задаются в веб-пульте `/remote`.
-- **Пейофф / CTA (`12–18 сек`):** Показываем итоговый b-roll и ссылку на приложение.
-- **Текст на экране:** `Как снять киношный b-roll гаджета дома` → `Двойной луч Dual Sweep позади стола` → `Управление по Wi-Fi с телефона`
-- **Описание поста (RU):** Так снимают гладкие проезды по граням гаджетов без дорогих LED-палок. Сзади стола — обычный ТВ с включённым `Light Sweep`. Попробовать базовый луч бесплатно (и двойной в 15-сек демо): https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Cinematic gadget b-roll reflections at home: no LED tubes needed, just a TV running Dual Light Sweep behind your desk, controlled over Wi-Fi. Link: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#обзортехники #биролл #видеосъемка #гаджеты #мобильнаясъемка #broll #techreview #filmmaking #gearshot #videotips`
+#### Script 3 — "60-Second New TV Delivery Inspection Checklist"
+- **Hook (`0–2s`):** Box still on the floor, camera pans to the newly powered-on TV.
+- **Action (`2–12s`):** Rapid 2-second cuts: `1. Solid white` (backlight bleed), `2. Solid black` (clouding), `3. Red/Green/Blue` (stuck subpixels), `4. Grid` (geometry), `5. Grayscale` (banding steps).
+- **Payoff / CTA (`12–18s`):** Camera settles on a clean screen transitioning into `Ambient` mode.
+- **On-screen text:** `60-second TV delivery checklist` → `1. Solid fills · 2. Grayscale · 3. Grid · 4. SMPTE` → `Send this to someone buying a TV`
+- **Caption:** Never accept a TV delivery before running these 4 screens: solid color fills, grayscale ramp, geometry grid, and SMPTE bars. Free web & Smart TV tool: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#tvbuyingguide #techchecklist #smarttv #hometech #oled #newtv #calibration #deadpixel #homeupgrade #tips`
 
 ---
 
-### Кластер 4: Владельцы OLED-телевизоров (сценарии 10–11)
+### Cluster 2: Sunset Lamp Buyers (Scripts 4–6)
 
-#### Сценарий 10 — «Тихие часы для OLED с защитой матрицы»
-- **Хук (`0–2 сек`):** Огромный чёрный прямоугольник выключенного OLED-ТВ портит всю стену гостиной.
-- **Кадр / действие (`2–12 сек`):** Включаем `Ambient` → `clock` и `minimal`. Показываем лаконичную типографику, мягкий контраст, `OLED Guard` и настройку `sleepTimerMinutes` на пульте.
-- **Пейофф / CTA (`12–18 сек`):** На экране остаётся спокойное время на матовом фоне.
-- **Текст на экране:** `Хватит держать OLED чёрной дырой` → `Минималистичные часы + OLED Guard` → `Таймер сна · Ноль рекламы`
-- **Описание поста (RU):** Преврати чёрный экран в спокойные интерьерные часы. В **Atelier Studio** есть режим `Ambient` с защитой матрицы (`OLED Guard`), мягкой типографикой и таймером сна — без рекламы и лишних виджетов. Ссылка: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Stop leaving your OLED as a giant black rectangle. Quiet typographic clock, soft contrast, OLED Guard, and a built-in sleep timer — zero ads. Live app: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#oled #oledtv #минимализм #умныйдом #часынатв #oledburnin #tvclock #screensaver #smarttv #minimalsetup`
+#### Script 4 — "Warm Window Shadows From Your TV Instead of Another Lamp"
+- **Hook (`0–2s`):** Harsh overhead ceiling light. Finger snap — ceiling light turns off.
+- **Action (`2–12s`):** TV activates `Window & Gobos` → `blinds`, then `window` and `arch`. Warm `2700–3200K` light washes across the room and shelves.
+- **Payoff / CTA (`12–18s`):** Phone adjusts shadow angle and softness in real time.
+- **On-screen text:** `Almost bought a sunset lamp...` → `Turned my TV into a window projector instead` → `15s free live demo inside`
+- **Caption:** Almost bought another sunset lamp — then turned my TV into a warm window shadow projector. Blinds, arch, botanical & prism gobos controlled from your phone. Try the free 15s live demo: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#sunsetlamp #cozyroom #roomvibes #ambienttv #homedecor #warmglow #minimalistinterior #gobolight #livingroom #aesthetic`
 
-#### Сценарий 11 — «Музейная рамка Паспарту из ТВ за 10 секунд по Wi-Fi»
-- **Хук (`0–2 сек`):** Выбираем красивое фото на смартфоне и нажимаем «Загрузить на ТВ».
-- **Кадр / действие (`2–12 сек`):** Фото мгновенно появляется на телевизоре внутри матового музейного паспарту (`Ambient` → `passepartout`), локально по Wi-Fi, без облачных аккаунтов и сжатия.
-- **Пейофф / CTA (`12–18 сек`):** Общий план комнаты — ТВ выглядит как галерейный постер.
-- **Текст на экране:** `Картина в гостиной за 10 сек` → `Паспарту + загрузка по Wi-Fi` → `Без облаков и регистрации`
-- **Описание поста (RU):** Хочешь, чтобы ТВ выглядел как арт-постер, а не рекламная доска? Загрузи своё фото прямо с телефона по локальной Wi-Fi сети в режим `Passepartout` (`Ambient`). Приватно, без облаков: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Turn your TV into a gallery-style framed print in 10 seconds. Upload photos straight from your phone over local Wi-Fi into a clean matte passepartout frame — no cloud account needed. https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#фоторамка #интерьер #артдома #дизайнгстиной #smarttv #arttv #framealternative #tvart #interiordesign #wifi`
+#### Script 5 — "One-Click Cozy Evening (POV: Getting Home)"
+- **Hook (`0–2s`):** Front door opens into a dim apartment; camera glides into the living room.
+- **Action (`2–12s`):** TV glows softly with matte `Backdrop` (`Warm Clay` / `Alabaster Sand`), then shifts into `Fill Light` `2900K` and a gentle `botanical` gobo shadow.
+- **Payoff / CTA (`12–18s`):** Close-up of a teacup illuminated by soft TV glow.
+- **On-screen text:** `POV: you retired the overhead light` → `Matte 2700K glow straight from your TV` → `Zero ads · Zero neon`
+- **Caption:** Ditch harsh overhead lights and neon screensavers. Calm matte 2700K glow and architectural window light straight from your Smart TV. Free base modes at https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#minimalistinterior #warmglow #ambientlight #tvwallpaper #slowliving #eveningvibes #cozyhome #interiordesign #calmtech #smarttv`
 
----
-
-### Кластер 5: Эксперты, коучи, подкастеры (сценарии 12–13)
-
-#### Сценарий 12 — «Большой телесуфлёр на ТВ с пультом в руке»
-- **Хук (`0–2 сек`):** Спикер сбивается, опускает глаза в бумажку и машет рукой: «Дубль 14».
-- **Кадр / действие (`2–12 сек`):** Показываем телефон (вставляем текст сценария) → текст сразу летит по большому экрану ТВ в режиме `Teleprompter`. Камера стоит прямо под/над экраном — взгляд чётко в объектив.
-- **Пейофф / CTA (`12–18 сек`):** Показываем смену скорости, размера шрифта и кнопку зеркала `mirror`.
-- **Текст на экране:** `Дубль 14? Зачем.` → `Телесуфлёр на ТВ + пульт в телефоне` → `Взгляд ровно в камеру`
-- **Описание поста (RU):** Если записываешь экспертные Reels, курсы или YouTube — выведи текст прямо на телевизор и управляй скоростью со смартфона по Wi-Fi. Есть зеркальный режим `mirror` для классического стекла. Потестировать (15 сек живое демо Pro): https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Stop ruining takes looking at notes. Throw your script onto your TV in Teleprompter mode and control scroll speed, font size, and mirror flip straight from your phone over Wi-Fi. https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#телесуфлер #экспертныйблог #съемкарилс #подкаст #курсы #teleprompter #talkinghead #youtubestudio #contenttips #creatorgear`
-
-#### Сценарий 13 — «Двусторонний трюк: зеркальный режим для DIY-суфлёра»
-- **Хук (`0–2 сек`):** Телевизор лежит/стоит перед полупрозрачным стеклом (или монитор перед объективом).
-- **Кадр / действие (`2–12 сек`):** Одним кликом со смартфона нажимаем `mirror` в режиме `Teleprompter` — текст отражается идеально, читать легко, синхрон мгновенный.
-- **Пейофф / CTA (`12–18 сек`):** Сравнение «без зеркала» и «с зеркалом» + ссылка.
-- **Текст на экране:** `Секрет суфлёра за 100₽` → `1 клик: Mirror Mode по Wi-Fi` → `Синхронизация без задержек`
-- **Описание поста (RU):** Собираешь бюджетный телесуфлёр сам? В **Atelier Studio** уже встроен зеркальный режим (`mirror`), регулировка кегля и локальный пульт со смартфона без интернета и облаков. Подробнее: https://silka96.github.io/atelier-studio-tv/about.html
-- **Caption (EN):** DIY teleprompter glass? One tap toggles true Mirror Mode with live phone sync over local Wi-Fi — no cloud lag, no subscription needed to test the live demo. https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#съемкавидео #лайфхакдлявидео #ютубер #монтаж #студиядома #diyteleprompter #filmmakinghacks #videoproduction #mirrormode #youtubetips`
+#### Script 6 — "Soft Video Call Lighting Without a Ring Light"
+- **Hook (`0–2s`):** Flat blue laptop glare on face during a video call. Text: "Looking like a ghost."
+- **Action (`2–12s`):** Enable `Fill Light` on the TV beside the desk; slide color temperature on phone to `3800K`. Split-screen before/after.
+- **Payoff / CTA (`12–18s`):** Show `fillSplit` (two-tone fill in Pro) for 2 seconds.
+- **On-screen text:** `Video call lighting: laptop vs TV` → `Fill Light 2700–6500K + pastel tint` → `No ring light needed`
+- **Caption:** Your TV is the biggest softbox in your room. Dial exact 2700–6500K fill light from your phone for cleaner video calls — no ring light glare. Live at https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#wfhtips #videocalllighting #softbox #desksetup #filllight #remotework #homeoffice #lightinghack #zoomtips #creator`
 
 ---
 
-### Кластер 6: Монтажёры, VFX и стримеры (сценарии 14–15)
+### Cluster 3: E-Commerce Sellers & Reviewers (Scripts 7–9)
 
-#### Сценарий 14 — «Хромакей, трекинг и сетка Reels 9:16 на одном ТВ»
-- **Хук (`0–2 сек`):** Оператор пытается разгладить мятую зелёную ткань, задевает стойку — всё падает.
-- **Кадр / действие (`2–12 сек`):** На экране ТВ включаем `VFX Key` → зелёный `#39A96B`, синий `#2E5FA8`, маркеры `3×3`, `5×5`, `corners`, а затем сетка `reels916` (безопасная зона вертикального кадра).
-- **Пейофф / CTA (`12–18 сек`):** Регулировка `Gain` и быстрое переключение цвета прямо с телефона.
-- **Текст на экране:** `Хромакей без мятой ткани` → `Зелёный, синий + сетка Reels 9:16` → `VFX Key · Бесплатно`
-- **Описание поста (RU):** Для компактных вставок, обзоров и трекинга экрана больше не нужно разворачивать тряпку. В режиме `VFX Key` есть калиброванные зелёный/синий, `18% Grey`, трекинг-кресты (`3×3`, `5×5`, `corners`) и рамка `reels916`. Открыть: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Need clean screen replacement, tracking markers, or a 9:16 Reels framing guide? VFX Key mode gives you chroma green/blue, 18% grey, 3×3/5×5/corner markers, and Reels 9:16 overlay — free on any TV. https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#хромакей #vfx #монтажвидео #стример #постпродакшн #chromakey #vfxtracking #greenscreen #reelsframing #videoediting`
+#### Script 7 — "Expensive Glass Reflection Trick for $0"
+- **Hook (`0–2s`):** Perfume or skincare bottle looks flat and dull on a plain desk.
+- **Action (`2–12s`):** Place bottle 30 cm in front of the TV and run `Light Sweep`. A clean studio highlight glides across the glass. Drop speed to `0` to park the highlight manually.
+- **Payoff / CTA (`12–18s`):** Reveal the crisp final photo looking like a commercial shoot.
+- **On-screen text:** `Before: plain desk` → `After: Light Sweep on TV` → `Save for product shoots`
+- **Caption:** Studio-grade diagonal glass reflection without studio gear. Place your product in front of your TV, run Light Sweep, and even freeze the beam (`speed = 0`) to nail the highlight. Free mode: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#productphotography #diyphotography #ecommerce #lightinghack #studioathome #smallbusiness #flatlay #bottlephoto #contentcreator #photo`
 
-#### Сценарий 15 — «Почему ТВ мерцает на камере (18% серая + 50/60 Hz)»
-- **Хук (`0–2 сек`):** На экране камеры по телевизору бегут жирные чёрные полосы мерцания.
-- **Кадр / действие (`2–12 сек`):** Показываем `VFX Key` → встроенную подсказку анти-мерцания `50 / 60 Hz` и `18% Grey` карту для быстрого выставления баланса белого и экспозиции. Полосы пропадают.
-- **Пейофф / CTA (`12–18 сек`):** Чёткий кадр без фликера, финальный титр со ссылкой.
-- **Текст на экране:** `Мерцает ТВ на видео?` → `Подсказка 50/60 Hz + 18% Grey карта` → `Сохрани на следующую съёмку`
-- **Описание поста (RU):** Полосы по экрану в кадре = несовпадение выдержки и частоты сети (`50 / 60 Hz`). В режиме `VFX Key` в **Atelier Studio** сразу есть подсказка по выдержке и `18%` серая карта для баланса белого. Запустить: https://silka96.github.io/atelier-studio-tv/
-- **Caption (EN):** Rolling flicker bands ruin TV shots. VFX Key includes a built-in 50/60 Hz shutter hint plus an 18% neutral grey reference card for fast white balance and exposure. Free: https://silka96.github.io/atelier-studio-tv/
-- **Хештеги:** `#балансбелого #мерцание #экспозиция #видеомейкер #съемка #flickerfree #18grey #whitebalance #camerasettings #filmmaking`
+#### Script 8 — "Clean Product Backdrop When You Have No Seamless Paper"
+- **Hook (`0–2s`):** Crumpled poster board slides off the table.
+- **Action (`2–12s`):** Cycle matte pastel `Backdrop` presets on the TV (`Alabaster Sand`, `Mist Linen`, `Warm Clay`, `Sage Paper`) behind headphones, a ceramic mug, or cosmetics.
+- **Payoff / CTA (`12–18s`):** 4-up grid showing the same product across 4 cohesive matte palettes.
+- **On-screen text:** `No backdrop paper? Use your TV.` → `4 studio palettes in 10 seconds` → `Matte gradients, zero glare`
+- **Caption:** No seamless paper? Switch between calm matte pastel backdrops right on your TV from your phone. Zero creases, zero shadows, fast catalog shoots. Try it: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#smallbusiness #productshoot #contentcreator #flatlay #backdrop #ecommercephotography #diybackdrop #shopowner #minimal #studio`
+
+#### Script 9 — "Dual Light Sweep B-Roll for Gadget Reviews"
+- **Hook (`0–2s`):** Smartphone or watch on a dark table; slow camera push reveals two parallel specular highlights gliding along its edges.
+- **Action (`2–12s`):** Pull back behind the scenes to show the TV running `Light Sweep` (`sweepDual`) — width, angle, and smoothness adjusted via `/remote`.
+- **Payoff / CTA (`12–18s`):** Replay the hero b-roll shot with link overlay.
+- **On-screen text:** `Cinematic gadget b-roll at home` → `Dual Light Sweep behind the desk` → `Controlled over local Wi-Fi`
+- **Caption:** Cinematic gadget b-roll reflections at home: no LED tubes needed, just a TV running Dual Light Sweep behind your desk, controlled over Wi-Fi. Link: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#broll #techreview #filmmaking #gearshot #videotips #gadgets #cinematography #diyvideo #lighting #creator`
 
 ---
 
-## 3. 12 готовых постов для площадок и комьюнити (Copy-Paste)
+### Cluster 4: OLED TV Owners (Scripts 10–11)
 
-### 3.1. 4PDA — шаблон темы релиза (раздел Android TV, BBCode)
+#### Script 10 — "Quiet OLED-Safe Clock With Panel Guard"
+- **Hook (`0–2s`):** A giant black rectangle of an idle OLED TV dominates the living room wall.
+- **Action (`2–12s`):** Switch on `Ambient` → `clock` and `minimal`. Highlight crisp typography, low-glare contrast, `OLED Guard`, and `sleepTimerMinutes`.
+- **Payoff / CTA (`12–18s`):** Wide shot of the calm clock on a matte dark surface.
+- **On-screen text:** `Stop leaving your OLED as a black hole` → `Minimal clock + OLED Guard` → `Sleep timer · Zero ads`
+- **Caption:** Stop leaving your OLED as a giant black rectangle. Quiet typographic clock, soft contrast, OLED Guard, and a built-in sleep timer — zero ads. Live app: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#oledburnin #tvclock #screensaver #smarttv #minimalsetup #oledtv #hometech #ambientdisplay #interiordesign #calm`
+
+#### Script 11 — "Museum Passe-Partout Photo Frame via Wi-Fi in 10 Seconds"
+- **Hook (`0–2s`):** Pick a photo on the phone and tap "Upload to TV."
+- **Action (`2–12s`):** Photo immediately appears on the TV framed inside a matte museum passe-partout border (`Ambient` → `passepartout`), sent strictly over local Wi-Fi with zero cloud accounts.
+- **Payoff / CTA (`12–18s`):** Wide living room shot — TV reads like a framed gallery print.
+- **On-screen text:** `Gallery print on your wall in 10s` → `Passe-partout + local Wi-Fi upload` → `No cloud · No login`
+- **Caption:** Turn your TV into a gallery-style framed print in 10 seconds. Upload photos straight from your phone over local Wi-Fi into a clean matte passe-partout frame — no cloud account needed. https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#arttv #framealternative #tvart #interiordesign #wifi #gallerywall #smarttv #homedecor #minimalism #livingroom`
+
+---
+
+### Cluster 5: Creators, Coaches & Podcasters (Scripts 12–13)
+
+#### Script 12 — "Huge TV Teleprompter Controlled From Your Phone"
+- **Hook (`0–2s`):** Speaker glances down at paper notes, sighs, "Take 14."
+- **Action (`2–12s`):** Paste script on phone → text immediately scrolls smoothly across the TV in `Teleprompter` mode. Camera sits just above/below the screen for steady eye contact.
+- **Payoff / CTA (`12–18s`):** Show live speed, font size, and `mirror` toggle.
+- **On-screen text:** `Take 14? Skip it.` → `TV teleprompter + phone remote` → `Natural eye contact`
+- **Caption:** Stop ruining takes looking at notes. Throw your script onto your TV in Teleprompter mode and control scroll speed, font size, and mirror flip straight from your phone over Wi-Fi. https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#teleprompter #talkinghead #youtubestudio #contenttips #creatorgear #filmmaking #podcastsetup #videotips #solocreator #studio`
+
+#### Script 13 — "DIY Beam-Splitter Teleprompter Mirror Trick"
+- **Hook (`0–2s`):** TV placed horizontally under a DIY beam-splitter glass rig.
+- **Action (`2–12s`):** One tap toggles `mirror` in `Teleprompter` mode — text flips cleanly with zero cloud lag.
+- **Payoff / CTA (`12–18s`):** Side-by-side normal vs mirrored view + link.
+- **On-screen text:** `Budget teleprompter trick` → `1 tap: Mirror Mode over Wi-Fi` → `Instant phone sync`
+- **Caption:** DIY teleprompter glass? One tap toggles true Mirror Mode with live phone sync over local Wi-Fi — no cloud lag, free 15s live demo. https://silka96.github.io/atelier-studio-tv/about.html
+- **Hashtags:** `#diyteleprompter #filmmakinghacks #videoproduction #mirrormode #youtubetips #creator #camera #setup #studio #tech`
+
+---
+
+### Cluster 6: Editors, VFX & Streamers (Scripts 14–15)
+
+#### Script 14 — "Wrinkle-Free Chroma Key, Tracking & Reels 9:16 Grid"
+- **Hook (`0–2s`):** Creator struggles with a wrinkled green cloth that knocks over a stand.
+- **Action (`2–12s`):** Open `VFX Key` on the TV → calibrated green (`#39A96B`), blue (`#2E5FA8`), `3×3` / `5×5` / `corners` markers, and `reels916` vertical framing overlay.
+- **Payoff / CTA (`12–18s`):** Quick `Gain` adjustment from phone remote.
+- **On-screen text:** `Chroma key without wrinkles` → `Green, blue + Reels 9:16 grid` → `VFX Key · Free`
+- **Caption:** Need clean screen replacement, tracking markers, or a 9:16 Reels framing guide? VFX Key mode gives you chroma green/blue, 18% grey, 3×3/5×5/corner markers, and Reels 9:16 overlay — free on any TV. https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#chromakey #vfxtracking #greenscreen #reelsframing #videoediting #postproduction #streaming #filmmaking #vfx #creator`
+
+#### Script 15 — "Fix Rolling TV Flicker on Camera (50/60 Hz + 18% Grey)"
+- **Hook (`0–2s`):** Thick black flicker bars roll across a TV screen in camera footage.
+- **Action (`2–12s`):** Switch to `VFX Key` → point to the `50 / 60 Hz` shutter speed hint and the neutral `18% Grey` reference card for white balance. Flicker disappears.
+- **Payoff / CTA (`12–18s`):** Clean flicker-free shot with URL card.
+- **On-screen text:** `TV flickering on camera?` → `50/60 Hz hint + 18% Grey card` → `Save for your next shoot`
+- **Caption:** Rolling flicker bands ruin TV shots. VFX Key includes a built-in 50/60 Hz shutter hint plus an 18% neutral grey reference card for fast white balance and exposure. Free: https://silka96.github.io/atelier-studio-tv/
+- **Hashtags:** `#flickerfree #18grey #whitebalance #camerasettings #filmmaking #videography #exposure #shutterspeed #vfx #studio`
+
+---
+
+## 3. 12 Ready-to-Post Community Templates (Copy-Paste)
+
+### 3.1. Android TV Forum Release Post Template (BBCode)
 
 ```bbcode
 [b][size=4]Atelier Studio Pro v2.1.0[/size][/b]
-[i]Студийный фон, мягкий заполняющий свет (2700–6500K), тени гобо, телесуфлёр, VFX-хромакей, SMPTE-тест и безопасные OLED-часы для Smart TV[/i]
+[i]Studio backdrop, soft fill light (2700–6500K), gobo shadows, teleprompter, VFX chroma key, SMPTE test, and OLED-safe clock for Smart TV[/i]
 
-[b]Версия:[/b] 2.1.0
-[b]Платформы:[/b] Android TV / Google TV / Fire TV (APK/AAB), Samsung Tizen (WGT), LG webOS (IPK), Roku, Web/PWA
-[b]Язык интерфейса:[/b] Русский / English (мгновенное переключение)
-[b]Реклама / сбор данных:[/b] Нет рекламы, нет регистрации, управление по локальному Wi-Fi
+[b]Version:[/b] 2.1.0
+[b]Platforms:[/b] Android TV / Google TV / Fire TV (APK/AAB), Samsung Tizen (WGT), LG webOS (IPK), Roku, Web/PWA
+[b]Languages:[/b] English / Russian (instant toggle)
+[b]Ads / Tracking:[/b] Zero ads, zero login, local Wi-Fi remote only
 
-[b]Описание:[/b]
-Минималистичное приложение, которое превращает телевизор в матовый пастельный фон, мягкую световую панель без бликов, экран проверки матрицы, телесуфлёр или галерейные часы. Интерфейс заточен под 10-футовый просмотр и пульт ТВ (D-pad).
+[b]Overview:[/b]
+A minimalist app that transforms your TV into a matte pastel backdrop, soft glare-free lighting panel, display inspection suite, teleprompter, or gallery clock. Designed for 10-foot viewing and D-pad remote control.
 
-[b]8 режимов работы:[/b]
+[b]8 Modes:[/b]
 [list]
-[*] [b]Backdrop[/b] — матовые пастельные градиенты с мягким боке.
-[*] [b]Light Sweep[/b] — диагональный световой блик (управление углом, шириной, скоростью вплоть до [b]0[/b], в Pro — двойной луч).
-[*] [b]Fill Light[/b] — мягкий заполняющий свет с точной температурой [b]2700–6500K[/b] (в Pro — двухцветный [i]Fill Split[/i]).
-[*] [b]VFX Key[/b] — хромакей зелёный (#39A96B), синий (#2E5FA8), чёрный, белый и 18% Grey; маркеры 3×3, 5×5, corners, сетка Reels 9:16, подсказка анти-мерцания 50/60 Hz и [b]OLED Guard[/b].
-[*] [b]Calibrate[/b] — тестовые заливки (solidcycle), градации серого (grayscale), полосы SMPTE (bars), сетка (grid), safezones.
-[*] [b]Ambient[/b] — минималистичные часы, музейное паспарту (загрузка фото по локальному Wi-Fi), таймер сна.
-[*] [b]Window & Gobos (Pro)[/b] — проекции теней жалюзи, окон, арок, ботаники и призмы.
-[*] [b]Teleprompter (Pro)[/b] — телесуфлёр с синхронизацией текста со смартфона, зеркальным режимом ([i]mirror[/i]), регулировкой шрифта и скорости.
+[*] [b]Backdrop[/b] — matte pastel gradients with adjustable bokeh.
+[*] [b]Light Sweep[/b] — diagonal specular highlight (angle, width, speed down to [b]0[/b], Pro adds dual beam).
+[*] [b]Fill Light[/b] — calibrated [b]2700–6500K[/b] soft fill light (Pro adds two-tone [i]Fill Split[/i]).
+[*] [b]VFX Key[/b] — chroma green (#39A96B), blue (#2E5FA8), black, white & 18% Grey; 3×3, 5×5, corner markers, Reels 9:16 guide, 50/60 Hz flicker hint & [b]OLED Guard[/b].
+[*] [b]Calibrate[/b] — solid color cycles, grayscale ramp, SMPTE bars, grid & safe zones.
+[*] [b]Ambient[/b] — minimal clock, museum passe-partout frame (local Wi-Fi photo upload) & sleep timer.
+[*] [b]Window & Gobos (Pro)[/b] — blinds, window, arch, botanical & prism shadow projections.
+[*] [b]Teleprompter (Pro)[/b] — phone-synced script, [i]mirror[/i] mode, speed & font controls.
 [/list]
 
-[b]Что доступно бесплатно vs Pro:[/b]
-В Free работают 6 режимов (Backdrop, Light Sweep, Fill Light, VFX Key, Calibrate, Ambient), 10 пресетов, до 1 загруженного файла по Wi-Fi и 2 своих пресета. Любую Pro-функцию можно посмотреть в [b]15-секундном живом демо[/b] прямо на ТВ.
+[b]Free vs Pro:[/b]
+The free tier includes 6 modes (Backdrop, Light Sweep, Fill Light, VFX Key, Calibrate, Ambient), 10 presets, 1 Wi-Fi media upload, and 2 custom presets. Every Pro feature includes a [b]15-second live demo[/b] directly on the TV.
 
-[b]Управление пультом:[/b]
-Стрелки — навигация; внутри режима: [b]▲/▼[/b] яркость, [b]◀/▶[/b] температура/цвет; [b]OK[/b] — скрыть/показать HUD; [b]Back[/b] — возврат в меню.
+[b]Remote Controls:[/b]
+D-pad arrows to navigate; inside a mode: [b]▲/▼[/b] brightness, [b]◀/▶[/b] color temperature; [b]OK[/b] toggle HUD; [b]Back[/b] return to menu.
 
-[b]Ссылки и скачивание:[/b]
-• Прямая загрузка APK / AAB / IPK / WGT / Roku (GitHub Release v2.1.0): [url=https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0]github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0[/url]
-• Запустить прямо в браузере (Web/PWA): [url=https://silka96.github.io/atelier-studio-tv/]silka96.github.io/atelier-studio-tv/[/url]
-• Описание и пакеты для других ТВ: [url=https://silka96.github.io/atelier-studio-tv/about.html]silka96.github.io/atelier-studio-tv/about.html[/url]
-• Политика конфиденциальности: [url=https://silka96.github.io/atelier-studio-tv/privacy.html]silka96.github.io/atelier-studio-tv/privacy.html[/url]
-
-[b]FAQ:[/b]
-[spoiler=Нужен ли интернет для управления со смартфона?]Нет. Пульт работает по локальному Wi-Fi без облаков и аккаунтов.[/spoiler]
-[spoiler=Подойдёт ли для проверки нового ТВ в магазине?]Да, откройте Web-версию в браузере ТВ и выберите режим Calibrate — доступны заливки, серый, сетка и SMPTE без флешки.[/spoiler]
-[spoiler=Есть ли режим системного скринсейвера?]Да, в Android TV пакете реализован Daydream (Atelier Dream Service), также доступен прямой запуск через хеш #ambient.[/spoiler]
+[b]Links & Downloads:[/b]
+• APK / AAB / IPK / WGT / Roku (GitHub Release v2.1.0): [url=https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0]github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0[/url]
+• Live Web/PWA: [url=https://silka96.github.io/atelier-studio-tv/]silka96.github.io/atelier-studio-tv/[/url]
+• Overview & TV Guides: [url=https://silka96.github.io/atelier-studio-tv/about.html]silka96.github.io/atelier-studio-tv/about.html[/url]
+• Privacy Policy: [url=https://silka96.github.io/atelier-studio-tv/privacy.html]silka96.github.io/atelier-studio-tv/privacy.html[/url]
 ```
 
 ---
 
-### 3.2. Reddit — 5 нативных постов (EN, без спам-тона)
+### 3.2. Reddit — 5 Native Posts (EN)
 
 #### 1) `r/AndroidTV`
 **Title:** `I built a lightweight, ad-free ambient light, SMPTE calibration & clock app for Android TV (works offline + local Wi-Fi remote)`
@@ -350,7 +330,7 @@ Happy to hear what frustrates you most about home talking-head lighting and prom
 
 ---
 
-### 3.3. Product Hunt — полный пакет запуска
+### 3.3. Product Hunt — Full Launch Kit
 
 - **Name:** `Atelier Studio Pro`
 - **Tagline (58 chars, ≤ 60):** `Matte TV studio light, gobos, prompter & VFX key via Wi-Fi`
@@ -389,194 +369,185 @@ Download TV builds (APK/AAB/IPK/WGT/Roku): https://github.com/SiLka96/atelier-st
 I'd love to know which mode you'd actually leave running on your TV!
 ```
 
-- **Порядок 5 слайдов галереи:**
-  1. **Hero Slide:** Интерьерная фотография большого ТВ с мягким матовым светом и тенью жалюзи (`Window & Gobos`) — подпись: `Your TV, transformed into calm studio light & art`.
-  2. **Product Shot & Light Sweep:** Предметная съёмка стеклянного флакона перед ТВ с диагональным бликом `Light Sweep` + телефон с `/remote` в кадре.
-  3. **VFX Key & Calibration Grid:** Сплит из `SMPTE Calibrate`, `18% Grey` и зелёного `VFX Key` с сеткой `3×3` и `Reels 9:16`.
-  4. **Teleprompter + Wi-Fi Remote:** Крупный план телесуфлёра на ТВ и синхронного смартфона в руке (`Mirror Mode` + скорость + шрифт).
-  5. **OLED Ambient & Cross-Platform:** Тихие часы + рамка `Passepartout` и бейджи платформ (`Web/PWA`, `Android TV`, `Tizen`, `webOS`, `Roku`) с подписью `Zero ads · Local Wi-Fi · No cloud`.
+- **5-Slide Gallery Order:**
+  1. **Hero Slide:** Living room TV casting soft matte light and Venetian blind shadows (`Window & Gobos`) — caption: `Your TV, transformed into calm studio light & art`.
+  2. **Product Shot & Light Sweep:** Glass bottle in front of a TV displaying `Light Sweep` + phone running `/remote`.
+  3. **VFX Key & Calibration Grid:** Split showcasing `SMPTE Calibrate`, `18% Grey`, and chroma `VFX Key` with `3×3` markers and `Reels 9:16`.
+  4. **Teleprompter + Wi-Fi Remote:** Close-up of the TV teleprompter synced live with a phone (`Mirror Mode`, speed & font size).
+  5. **OLED Ambient & Cross-Platform:** Quiet clock + `Passepartout` frame with platform badges (`Web/PWA`, `Android TV`, `Tizen`, `webOS`, `Roku`) — caption: `Zero ads · Local Wi-Fi · No cloud`.
 
 ---
 
-### 3.4. VC.ru / Habr / Pikabu — 3 черновика (заголовки + хуки + структура)
+### 3.4. Long-Form & Tech Article Outlines (IndieHackers / Dev.to / Medium)
 
-#### 1) VC.ru (продуктово-маркетинговый кейс)
-- **Заголовок:** `Как я превратил телевизор в софтбокс, закатную лампу и телесуфлёр — без единой npm-зависимости и рекламы`
-- **Лид-хук:** В большинстве квартир стоит самая дорогая и большая световая панель — телевизор 55–65″ — и 90% времени она просто висит чёрным прямоугольником или крутит неоновые заставки с рекламой. Я решил забрать этот экран под задачи креаторов, селлеров и обычных владельцев ТВ.
-- **Структура статьи:**
-  1. Проблема: 4 разных девайса (фотофон, кольцевая лампа, закатная лампа, суфлёр) + боль проверки ТВ без флешки.
-  2. Решение: 8 режимов **Atelier Studio Pro** в 10-футовом интерфейсе `1×4` + управление со смартфона по локальному Wi-Fi.
-  3. Экономика и модель монетизации: честный Free (6 режимов), 15-секундное живое демо Pro прямо на ТВ и 3 SKU (`$2.99/мес`, `$19.99/год`, `$29.99` навсегда).
-  4. Как перехватывать смежный спрос без бюджета (короткий разбор 6 кластеров).
-  5. Ссылки для теста: Web (`https://silka96.github.io/atelier-studio-tv/`), лендинг (`https://silka96.github.io/atelier-studio-tv/about.html`), релиз (`https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0`).
+#### 1) IndieHackers (Product & Monetization Case Study)
+- **Title:** `Turning any 55" TV into a softbox, sunset lamp, and teleprompter — zero npm dependencies, zero ads`
+- **Hook:** Most apartments already own a giant 55–65″ light panel sitting idle as a black rectangle 90% of the time. I built a calm studio utility around it.
+- **Outline:**
+  1. The problem: 4 separate gadgets (backdrop, ring light, sunset lamp, teleprompter) + checking new TVs without a USB drive.
+  2. The solution: 8 modes in a clean `1×4` 10-foot interface + local Wi-Fi phone remote.
+  3. Fair Freemium monetization: 6 free modes, 15-second live Pro demo directly on TV, 3 SKUs (`$2.99/mo`, `$19.99/yr`, `$29.99` Lifetime).
+  4. Capturing adjacent demand across 6 search-intent clusters with $0 ad spend.
+  5. Links: Live Web (`https://silka96.github.io/atelier-studio-tv/`), Overview (`https://silka96.github.io/atelier-studio-tv/about.html`), Release (`https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0`).
 
-#### 2) Habr (инженерный лонгрид)
-- **Заголовок:** `Zero-dependency приложение сразу под 5 Smart TV платформ (Android TV, Tizen, webOS, Roku, PWA) с локальным Wi-Fi пультом`
-- **Лид-хук:** Как упаковать один Canvas-рендерер `60 fps` на чистом JS в нативные пакеты под Android TV (`Daydream` + Billing v7), Samsung Tizen (`WGT`), LG webOS (`IPK`), Roku и автономную PWA — без Electron, без облачных брокеров и без единой внешней npm-зависимости.
-- **Структура статьи:**
-  1. Архитектура `server.js` (HTTP + SSE + локальная загрузка файлов + синхронизация телесуфлёра).
-  2. 10-футовая эргономика: D-pad навигация и обработка аппаратных кодов **Back** (`10009` на Tizen, `461` на webOS).
-  3. Офлайн-QR генератор в SVG (ISO/IEC 18004) и формула перевода Кельвинов `2700–6500K` в RGB.
-  4. Мультиплатформенная сборка (`npm run package:all`), автотесты (`tests/verify-all.js`) и защита OLED (`OLED Guard`).
-  5. Выводы и ссылки: GitHub Release v2.1.0 (`https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0`), Live Demo (`https://silka96.github.io/atelier-studio-tv/`).
+#### 2) Dev.to / Medium (Engineering Deep Dive)
+- **Title:** `Shipping one zero-dependency Canvas app to 5 Smart TV platforms (Android TV, Tizen, webOS, Roku, PWA)`
+- **Hook:** How we packaged a single `60 fps` vanilla JS Canvas renderer for Android TV (`Daydream` + Billing v7), Samsung Tizen (`WGT`), LG webOS (`IPK`), Roku, and offline PWA — no Electron, no cloud brokers, zero npm dependencies.
+- **Outline:**
+  1. `server.js` architecture (HTTP + SSE + local media uploads + teleprompter sync).
+  2. 10-foot ergonomics: D-pad navigation and hardware **Back** key handling (`10009` on Tizen, `461` on webOS).
+  3. Offline SVG QR generator (ISO/IEC 18004) and `2700–6500K` Kelvin-to-RGB formula.
+  4. Multi-platform build pipeline (`npm run package:all`), automated verification (`tests/verify-all.js`), and `OLED Guard`.
+  5. Takeaways & links: GitHub Release v2.1.0 & Live Demo.
 
-#### 3) Pikabu (короткий практический пост с «до/после»)
-- **Заголовок:** `Сделал бесплатную штуку, которая проверяет новый ТВ без флешки и заменяет фотофон с закатной лампой`
-- **Лид-хук:** Знакомая ситуация: привезли новый телевизор, нужно проверить битые пиксели, а флешки под рукой нет — включаешь YouTube, а там реклама и пережатое видео. Сначала сделал простую страницу с заливками, а потом разогнался до 8 режимов.
-- **Структура поста:**
-  1. Короткая история «как всё началось».
-  2. Список 5 самых полезных бытовых фишек: проверка ТВ без флешки (`Calibrate`), блик для фото на Авито/маркетплейсах (`Light Sweep`), мягкий свет вместо лампы (`Fill Light`), тихие часы для OLED (`Ambient`), телесуфлёр с телефона (`Teleprompter` — 15 сек демо).
-  3. Честное уточнение: рекламы нет, аккаунт не нужен, базовые 6 режимов бесплатны.
-  4. Ссылки: браузер (`https://silka96.github.io/atelier-studio-tv/`), APK для Android TV (`https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0`).
-  5. Вопрос в комменты: «Какой ещё тестовый экран или фоновый режим вам не хватает на ТВ?»
+#### 3) Show HN / Community Practical Post
+- **Title:** `Show HN: Atelier Studio — Ad-free TV screen test, matte 2700–6500K fill light & Wi-Fi teleprompter`
+- **Hook:** Started as a simple uncompressed pixel-check page for a new TV without a USB stick; grew into 8 studio/ambient modes with zero ads and a local Wi-Fi phone remote.
+- **Outline:**
+  1. Short origin story.
+  2. Top 5 practical everyday uses (`Calibrate`, `Light Sweep`, `Fill Light`, `Ambient`, `Teleprompter`).
+  3. Honest note: zero ads, zero login, 6 modes free forever.
+  4. Live link + APK release link + open question: "What extra test pattern or ambient mode would you leave on your TV?"
 
 ---
 
-### 3.5. Telegram — 2 шаблона нативных посевов
+### 3.5. Broadcast Channel / Newsletter Templates (2 Angles)
 
-#### Шаблон A: для каналов о ТВ, гаджетах, умном доме и скидках
+#### Template A: Tech, Smart TV & Home Setup Audiences
 ```text
-Полезная закладка перед покупкой телевизора (и для тех, у кого он уже висит).
+Useful bookmark before you buy a TV (or if one is already on your wall).
 
-Нашёл минималистичную веб-штуку без рекламы и регистрации — Atelier Studio v2.1.0. Работает прямо в браузере ТВ, а также есть APK для Android TV и пакеты под Tizen / webOS / Roku.
+Check out Atelier Studio v2.1.0 — a minimalist, ad-free web & Smart TV utility. Runs right in your TV browser, with native builds for Android TV (APK), Tizen, webOS, and Roku.
 
-Зачем сохранить:
-• Проверка нового ТВ без флешки: чистые заливки, градации серого, сетка и полосы SMPTE без сжатия видеохостинга.
-• Защита и уют для OLED: тихие часы, режим музейной рамки «Паспарту» (фото залетают с телефона по локальному Wi-Fi без облаков) и таймер сна.
-• Мягкий свет 2700–6500K вместо резкого верхнего света по вечерам.
+Why save it:
+• New TV inspection without a USB stick: uncompressed solid color fills, grayscale ramp, geometry grid, and SMPTE bars.
+• OLED care & calm decor: quiet typographic clock, museum passe-partout frame (local Wi-Fi photo upload, zero cloud), and sleep timer.
+• Soft 2700–6500K evening light instead of harsh ceiling lamps.
 
-Рекламы нет, 6 режимов бесплатные. Pro-фишки (тени жалюзи/окон и телесуфлёр) можно глянуть в 15-секундном демо прямо на экране.
+Zero ads, 6 free modes. Pro features (window gobo shadows & teleprompter) offer a 15-second live demo on screen.
 
-Открыть сразу: https://silka96.github.io/atelier-studio-tv/
-Скачать APK / пакеты: https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
+Launch now: https://silka96.github.io/atelier-studio-tv/
+Download packages: https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
 ```
 
-#### Шаблон B: для каналов фотографов, видеографов и селлеров маркетплейсов
+#### Template B: Photographers, Videographers & E-Commerce Sellers
 ```text
-Лайфхак, если нужно быстро отснять товар или рилс, а студийного света и фотофона под рукой нет.
+Quick lighting trick when you need to shoot a product or talking-head video without studio gear.
 
-Обычный телевизор в комнате превращается в софтбокс, матовый фон и прибор для бликов через бесплатный веб-инструмент Atelier Studio:
-— Light Sweep: плавный диагональный блик для флаконов, часов и гаджетов (скорость можно поставить в 0 и вручную поймать угол).
-— Backdrop: матовые пастельные фоны без складок и бликов.
-— Fill Light: мягкий свет 2700–6500K для видеозвонков и предметки.
-— VFX Key: хромакей зелёный/синий, 18% серая карта, сетка Reels 9:16 и подсказка 50/60 Hz от мерцания.
-— Teleprompter (Pro, есть 15-сек демо): текст на ТВ с управлением со смартфона и зеркальным режимом.
+Turn an ordinary TV into a softbox, matte backdrop, and reflection strip with Atelier Studio:
+— Light Sweep: smooth diagonal highlight for glass bottles, watches, and gadgets (set speed to 0 to freeze the angle).
+— Backdrop: crease-free matte pastel gradients.
+— Fill Light: calibrated 2700–6500K soft panel for video calls and tabletop shoots.
+— VFX Key: chroma green/blue, 18% grey card, Reels 9:16 guide, and 50/60 Hz flicker hint.
+— Teleprompter (Pro, 15s live demo): phone-synced script with Mirror Mode.
 
-Всё управляется с телефона по локальному Wi-Fi — без облаков и рекламы.
-Запустить: https://silka96.github.io/atelier-studio-tv/
-Подробнее и загрузки: https://silka96.github.io/atelier-studio-tv/about.html
+Controlled over local Wi-Fi — zero cloud, zero ads.
+Open live: https://silka96.github.io/atelier-studio-tv/
+Overview & downloads: https://silka96.github.io/atelier-studio-tv/about.html
 ```
 
 ---
 
-## 4. YouTube SEO-перехват (вечнозелёный поиск Google + YouTube)
+## 4. YouTube SEO Capture (Evergreen Search Traffic)
 
-Короткие вертикальные или горизонтальные ролики-инструкции **ровно на 45 секунд** («без воды и приветствий»): первые 3 секунды — результат, далее 35 секунд пошагово, последние 7 секунд — URL на экране. Такие видео годами приводят горячий органический трафик из Google Search и YouTube.
+Tight **45-second** how-to videos ("no fluff, no intro"): first 3 seconds show the finished result, next 35 seconds show the exact steps, final 7 seconds show the URL on screen.
 
-### Ролик 1 — Проверка битых пикселей и засветов на ТВ
-- **Title (EN):** `How to Test a New TV for Dead Pixels & Banding Without USB (45s)`
-- **Title (RU):** `Как проверить новый ТВ на битые пиксели и засветы без флешки (45 сек)`
+### Video 1 — Dead Pixel & Banding Test on TV
+- **Title:** `How to Test a New TV for Dead Pixels & Banding Without USB (45s)`
 - **Description:** `Run uncompressed solid color fills, grayscale banding ramp, geometry grid, and SMPTE bars right in your Smart TV browser — zero ads, no USB drive required. Launch: https://silka96.github.io/atelier-studio-tv/ | APK & TV builds: https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0`
-- **Tags:** `dead pixel test tv, tv banding test, smpte bars smart tv, check new tv without usb, проверка битых пикселей тв, тест засветов телевизора`
+- **Tags:** `dead pixel test tv, tv banding test, smpte bars smart tv, check new tv without usb, display calibration tv`
 
-### Ролик 2 — Закатный свет и тени жалюзи из телевизора
-- **Title (EN):** `Sunset Lamp Alternative: Window Blinds & Warm Shadow Effect on Your TV`
-- **Title (RU):** `Замена закатной лампе: эффект жалюзи и тёплого окна прямо на телевизоре`
+### Video 2 — Sunset Lamp & Window Shadow Effect on TV
+- **Title:** `Sunset Lamp Alternative: Window Blinds & Warm Shadow Effect on Your TV`
 - **Description:** `Turn any 55–65" TV into an architectural shadow projector with blinds, window mullions, arch, and warm 2700K fill light controlled from your phone. Try the free 15s live demo: https://silka96.github.io/atelier-studio-tv/`
-- **Tags:** `sunset lamp alternative, window blinds shadow tv, gobo projector diy, warm ambient tv, закатная лампа своими руками, тени жалюзи на стене`
+- **Tags:** `sunset lamp alternative, window blinds shadow tv, gobo projector diy, warm ambient tv, cozy lighting`
 
-### Ролик 3 — Предметная съёмка с диагональным бликом от ТВ
-- **Title (EN):** `DIY Product Photography Reflection Trick Using a TV (Light Sweep)`
-- **Title (RU):** `Как снять дорогой блик для предметки без студии — трюк с телевизором`
+### Video 3 — Product Photography Specular Sweep Using a TV
+- **Title:** `DIY Product Photography Reflection Trick Using a TV (Light Sweep)`
 - **Description:** `Use a smooth diagonal Light Sweep behind glass bottles, watches, or cosmetics. Freeze the beam at speed 0 and switch matte pastel backdrops over Wi-Fi. Free web app: https://silka96.github.io/atelier-studio-tv/`
-- **Tags:** `product photography tv backdrop, specular highlight diy, light sweep effect, предметная съемка дома, фото товара на телефон, блик на флаконе`
+- **Tags:** `product photography tv backdrop, specular highlight diy, light sweep effect, tabletop lighting, ecommerce photo`
 
-### Ролик 4 — Телесуфлёр на телевизоре с пультом со смартфона
-- **Title (EN):** `Free-to-Test TV Teleprompter Controlled by Your Phone (Mirror Mode)`
-- **Title (RU):** `Телесуфлёр из телевизора с управлением со смартфона (зеркальный режим)`
+### Video 4 — Phone-Controlled TV Teleprompter
+- **Title:** `Free-to-Test TV Teleprompter Controlled by Your Phone (Mirror Mode)`
 - **Description:** `Sync your script from phone to TV over local Wi-Fi, adjust speed and font size live, and toggle Mirror Mode for glass splitters. Try the 15s live demo: https://silka96.github.io/atelier-studio-tv/ | Guide: https://silka96.github.io/atelier-studio-tv/about.html`
-- **Tags:** `tv teleprompter phone remote, diy teleprompter mirror mode, talking head setup, телесуфлер на телевизор, телесуфлер с телефона`
+- **Tags:** `tv teleprompter phone remote, diy teleprompter mirror mode, talking head setup, video script reader`
 
-### Ролик 5 — Хромакей, трекинг-маркеры и сетка Reels 9:16
-- **Title (EN):** `Clean Chroma Key Screen, 3x3 Tracking & Reels 9:16 Grid on Smart TV`
-- **Title (RU):** `Хромакей, трекинг-маркеры и сетка Reels 9:16 на экране телевизора`
+### Video 5 — Chroma Key, Tracking Markers & Reels 9:16 Grid
+- **Title:** `Clean Chroma Key Screen, 3x3 Tracking & Reels 9:16 Grid on Smart TV`
 - **Description:** `Calibrated chroma green (#39A96B), blue (#2E5FA8), corner brackets, 3x3 & 5x5 tracking crosshairs, plus a Reels 9:16 framing guide right on your TV. Free mode: https://silka96.github.io/atelier-studio-tv/`
-- **Tags:** `chroma key tv screen, vfx tracking markers, reels 9 16 grid overlay, хромакей на телевизоре, сетка reels для съемки`
+- **Tags:** `chroma key tv screen, vfx tracking markers, reels 9 16 grid overlay, green screen tv`
 
-### Ролик 6 — Безопасные OLED-часы и музейная рамка по Wi-Fi
-- **Title (EN):** `Minimal OLED-Safe TV Clock & Wi-Fi Passepartout Photo Frame (No Ads)`
-- **Title (RU):** `Минималистичные часы для OLED и фоторамка Паспарту по Wi-Fi без рекламы`
+### Video 6 — Minimal OLED-Safe TV Clock & Wi-Fi Frame
+- **Title:** `Minimal OLED-Safe TV Clock & Wi-Fi Passepartout Photo Frame (No Ads)`
 - **Description:** `Quiet typographic clock with OLED Guard protection, sleep timer, and matte passepartout photo frame uploaded over local Wi-Fi — no cloud account needed. Open: https://silka96.github.io/atelier-studio-tv/ | Privacy: https://silka96.github.io/atelier-studio-tv/privacy.html`
-- **Tags:** `oled safe clock screensaver, tv photo frame wifi, ambient tv no ads, часы для oled телевизора, защита от выгорания oled`
+- **Tags:** `oled safe clock screensaver, tv photo frame wifi, ambient tv no ads, oled burn in protection`
 
-### Ролик 7 — 18% серая карта и защита от мерцания 50/60 Hz
-- **Title (EN):** `Fix TV Flicker on Camera (50/60 Hz) & Use an 18% Neutral Grey Card`
-- **Title (RU):** `Как убрать мерцание ТВ на видео (50/60 Hz) и выставить баланс белого`
+### Video 7 — 18% Grey Card & 50/60 Hz Flicker Fix
+- **Title:** `Fix TV Flicker on Camera (50/60 Hz) & Use an 18% Neutral Grey Card`
 - **Description:** `Use the built-in 50/60 Hz shutter hint and calibrated 18% grey reference screen in VFX Key mode to stop rolling bands and nail exposure fast. Launch: https://silka96.github.io/atelier-studio-tv/`
-- **Tags:** `fix tv flicker camera, 50hz 60hz shutter speed, 18 percent grey card screen, мерцание телевизора на видео, 18 серая карта`
+- **Tags:** `fix tv flicker camera, 50hz 60hz shutter speed, 18 percent grey card screen, white balance tv`
 
-### Ролик 8 — Мягкий свет 2700–6500K для видеозвонков
-- **Title (EN):** `How to Use Your TV as a 2700–6500K Softbox for Better Video Calls`
-- **Title (RU):** `Как сделать мягкий студийный свет 2700–6500K из ТВ для видеозвонков`
+### Video 8 — Soft 2700–6500K Video Call Lighting
+- **Title:** `How to Use Your TV as a 2700–6500K Softbox for Better Video Calls`
 - **Description:** `Replace harsh ring light glare with a matte Kelvin-calibrated TV panel controlled from your phone. Live app: https://silka96.github.io/atelier-studio-tv/ | Downloads: https://silka96.github.io/atelier-studio-tv/about.html`
-- **Tags:** `tv softbox video calls, 2700k 6500k fill light, wfh lighting hack, свет для видеозвонков, заполняющий свет для видео`
+- **Tags:** `tv softbox video calls, 2700k 6500k fill light, wfh lighting hack, video call light`
 
 ---
 
-## 5. Контент-план запуска на 30 дней (бюджет: 0 ₽ / $0)
+## 5. 30-Day Zero-Budget Launch Calendar
 
-### Неделя 1 — Подготовка и «пробивка» самых широких болей (Кластеры 1 и 2)
-| День | Действие / публикация | Площадки | Цель |
+### Week 1 — Foundation & Broadest Pain Points (Clusters 1 & 2)
+| Day | Action / Post | Channels | Goal |
 |---|---|---|---|
-| 1 | Финальная проверка ссылок, QR, APK в GitHub Release v2.1.0, подготовка 3 обложек и описания профиля | Сайт / GitHub / Профили | Ноль битых ссылок |
-| 2 | Сценарий #1 («Тест ТВ без флешки») + YouTube SEO #1 (45 сек) | Reels / TikTok / Shorts / YouTube | Первые сохранения |
-| 3 | Публикация темы релиза на **4PDA** (Android TV) + нативный пост в `r/AndroidTV` | 4PDA / Reddit | Первые установки APK |
-| 4 | Сценарий #4 («Закатный свет и жалюзи на ТВ») | Reels / TikTok / Shorts | Вирусный охват |
-| 5 | Сценарий #2 («Почему видеохостинг сжимает тест экрана») + YouTube SEO #2 | Reels / TikTok / Shorts / YouTube | Поисковый хвост |
-| 6 | Пост в `r/LGOLED` + ответы на все комментарии (первые 2 часа) | Reddit | Лояльная OLED-база |
-| 7 | Сценарий #5 («Уютный вечер в 1 клик») + разбор топ-хука недели | Reels / TikTok / Shorts | Репосты и закладки |
+| 1 | Verify all live links, QR codes, GitHub Release v2.1.0 assets, and profile bios | Website / GitHub / Profiles | Zero broken links |
+| 2 | Script #1 ("TV Test Without USB") + YouTube SEO #1 (45s) | Reels / TikTok / Shorts / YouTube | Initial saves |
+| 3 | Native post in `r/AndroidTV` + Android TV forum release thread | Reddit / TV Forums | First APK downloads |
+| 4 | Script #4 ("Window Blinds & Warm Glow on TV") | Reels / TikTok / Shorts | Viral reach |
+| 5 | Script #2 ("Why Streaming Ruined Screen Tests") + YouTube SEO #2 | Reels / TikTok / Shorts / YouTube | Evergreen search tail |
+| 6 | Post in `r/LGOLED` + reply to all comments within first 2 hours | Reddit | Loyal OLED audience |
+| 7 | Script #5 ("One-Click Cozy Evening") + analyze top hook of week | Reels / TikTok / Shorts | Shares & bookmarks |
 
-### Неделя 2 — Креаторы, предметка и Product Hunt (Кластер 3)
-| День | Действие / публикация | Площадки | Цель |
+### Week 2 — Creators, Product Photography & Product Hunt (Cluster 3)
+| Day | Action / Post | Channels | Goal |
 |---|---|---|---|
-| 8 | Сценарий #7 («Дорогой блик на флаконе за 0 ₽») + YouTube SEO #3 | Reels / TikTok / Shorts / YouTube | Охват у селлеров |
-| 9 | Пост в `r/productphotography` + сбор обратной связи по палитрам | Reddit | Инсайты + переходы |
-| 10 | **Запуск на Product Hunt** (5 слайдов + First Maker Comment + ответы весь день) | Product Hunt | Пик визитов и звёзд |
-| 11 | Сценарий #8 («Нет фотофона? Используй ТВ») | Reels / TikTok / Shorts | Сохранения |
-| 12 | Нативный посев (Шаблон B) в 3–5 каналов фотографов/селлеров (по бартеру/взаимному обмену) | Telegram | Целевой трафик |
-| 13 | Сценарий #9 («Двойной луч Dual Sweep для обзоров гаджетов») | Reels / TikTok / Shorts | Интерес к Pro-демо |
-| 14 | Сценарий #3 («Чек-лист приёмки ТВ у курьера за 60 сек») | Reels / TikTok / Shorts | Массовые пересылки |
+| 8 | Script #7 ("Glass Reflection Trick for $0") + YouTube SEO #3 | Reels / TikTok / Shorts / YouTube | E-commerce seller reach |
+| 9 | Post in `r/productphotography` + gather palette feedback | Reddit | Insights & clicks |
+| 10 | **Product Hunt Launch** (5-slide gallery + Maker Comment + active replies all day) | Product Hunt | Traffic & stars spike |
+| 11 | Script #8 ("No Backdrop Paper? Use Your TV.") | Reels / TikTok / Shorts | Saves |
+| 12 | Cross-share Template B with 3–5 photo/seller newsletters or channels | Broadcast / Newsletters | Targeted traffic |
+| 13 | Script #9 ("Dual Light Sweep Gadget B-Roll") | Reels / TikTok / Shorts | Pro demo trials |
+| 14 | Script #3 ("60s New TV Delivery Checklist") | Reels / TikTok / Shorts | High share rate |
 
-### Неделя 3 — OLED, телесуфлёр и лонгриды (Кластеры 4 и 5)
-| День | Действие / публикация | Площадки | Цель |
+### Week 3 — OLED, Teleprompter & Deep Dives (Clusters 4 & 5)
+| Day | Action / Post | Channels | Goal |
 |---|---|---|---|
-| 15 | Сценарий #10 («Тихие часы для OLED + OLED Guard») + YouTube SEO #6 | Reels / TikTok / Shorts / YouTube | Поисковый трафик |
-| 16 | Статья на **Habr** (инженерный разбор zero-dependency + 5 платформ) | Habr | Авторитет + звёзды |
-| 17 | Сценарий #12 («Телесуфлёр на ТВ с пультом в телефоне») + YouTube SEO #4 | Reels / TikTok / Shorts / YouTube | Тесты Pro-демо |
-| 18 | Пост в `r/SmallYTChannel` + `r/videography` | Reddit | Переходы видеомейкеров |
-| 19 | Сценарий #11 («Музейная рамка Паспарту по Wi-Fi») | Reels / TikTok / Shorts | Эстетический охват |
-| 20 | Нативный посев (Шаблон A) в каналы про ТВ/умный дом + статья на **Pikabu** | Telegram / Pikabu | Массовый ру-трафик |
-| 21 | Сценарий #13 («Зеркальный режим для DIY-суфлёра») | Reels / TikTok / Shorts | Целевые сохранения |
+| 15 | Script #10 ("Quiet OLED Clock + OLED Guard") + YouTube SEO #6 | Reels / TikTok / Shorts / YouTube | Search traffic |
+| 16 | Publish Dev.to / Medium engineering deep dive (zero-dependency + 5 TV OSes) | Dev.to / Medium | Authority & stars |
+| 17 | Script #12 ("TV Teleprompter + Phone Remote") + YouTube SEO #4 | Reels / TikTok / Shorts / YouTube | Pro demo trials |
+| 18 | Posts in `r/SmallYTChannel` + `r/videography` | Reddit | Video creator visits |
+| 19 | Script #11 ("Passe-Partout Photo Frame via Wi-Fi") | Reels / TikTok / Shorts | Design reach |
+| 20 | Share Template A in Smart TV communities + Show HN practical post | Communities / HN | Broad organic reach |
+| 21 | Script #13 ("Mirror Mode for DIY Teleprompter") | Reels / TikTok / Shorts | Targeted saves |
 
-### Неделя 4 — VFX, масштабирование лучших форматов и статья на VC.ru (Кластер 6)
-| День | Действие / публикация | Площадки | Цель |
+### Week 4 — VFX, Winner Remakes & Case Study (Cluster 6)
+| Day | Action / Post | Channels | Goal |
 |---|---|---|---|
-| 22 | Сценарий #14 («Хромакей без ткани + Reels 9:16») + YouTube SEO #5 | Reels / TikTok / Shorts / YouTube | Трафик монтажёров |
-| 23 | Статья на **VC.ru** (кейс продукта + 6 кластеров спроса + модель монетизации) | VC.ru | Ссылки + обсуждения |
-| 24 | Сценарий #15 («Почему мерцает ТВ на камере: 50/60 Hz + 18% серая») + YouTube SEO #7 | Reels / TikTok / Shorts / YouTube | Сохранения у профи |
-| 25 | Сценарий #6 («Свет для видеозвонков без кольцевой лампы») + YouTube SEO #8 | Reels / TikTok / Shorts / YouTube | Офисная аудитория |
-| 26 | **Пересъёмка Топ-1 ролика месяца** с новым хуком (`0–2 сек`) и более динамичным до/после | Reels / TikTok / Shorts | Удвоение охвата |
-| 27 | **Пересъёмка Топ-2 ролика месяца** под вторую платформу / EN-версию | Reels / TikTok / Shorts | Международный трафик |
-| 28 | Пост-ответ на частый вопрос из комментов (формат «Вы спрашивали — показываю») | Reels / Telegram / 4PDA | Доверие и конверсия |
-| 29 | Обновление FAQ в теме 4PDA и `about.html` по реальным вопросам пользователей | 4PDA / GitHub | Снижение отказов |
-| 30 | Ретроспектива метрик за 30 дней: отбор 2 лучших кластеров на месяц 2 | Таблица KPI | План масштабирования |
+| 22 | Script #14 ("Chroma Key + Reels 9:16 Grid") + YouTube SEO #5 | Reels / TikTok / Shorts / YouTube | Editor traffic |
+| 23 | Publish IndieHackers case study (product + 6 demand clusters + monetization) | IndieHackers | Backlinks & feedback |
+| 24 | Script #15 ("50/60 Hz Flicker Hint + 18% Grey") + YouTube SEO #7 | Reels / TikTok / Shorts / YouTube | Pro saves |
+| 25 | Script #6 ("Video Call Softbox Without Ring Light") + YouTube SEO #8 | Reels / TikTok / Shorts / YouTube | WFH audience |
+| 26 | **Reshoot Top-1 video of the month** with a sharper `0–2s` hook | Reels / TikTok / Shorts | 2× reach |
+| 27 | **Reshoot Top-2 video of the month** with an alternate before/after angle | Reels / TikTok / Shorts | Broader reach |
+| 28 | Reply video answering the top comment question ("You asked — here it is") | Reels / Community | Trust & conversions |
+| 29 | Update FAQ in `about.html` and forum thread based on real user questions | GitHub / Forums | Lower bounce rate |
+| 30 | 30-day KPI retrospective: double down on the top 2 clusters for Month 2 | KPI Sheet | Scaling plan |
 
-### Целевые KPI на 30 дней (нулевой бюджет)
-- **Короткие видео (15 базовых + 2 пересъёмки):** 17 публикаций, средний показатель досмотра ≥ `45%`, коэффициент сохранений ≥ `3%` от просмотров.
-- **YouTube SEO (8 роликов по 45 сек):** 100% загрузка с точными EN/RU заголовками и ссылками в первых 2 строках описания; первые показы из поиска Google/YouTube к концу 4-й недели.
-- **Комьюнити (12 постов):** 1 релиз-тред на 4PDA, 5 нативных тредов на Reddit, 1 запуск Product Hunt, 3 статьи (VC.ru / Habr / Pikabu), 2 волны Telegram-посевов.
-- **Продуктовые метрики (целевой ориентир запуска):**
-  - Переходы на `https://silka96.github.io/atelier-studio-tv/` и `about.html`: **3 000–10 000** визитов за месяц.
-  - Скачивания из GitHub Release v2.1.0 (APK / AAB / IPK / WGT / Roku): **400–1 500** загрузок.
-  - Конверсия из 15-секундного живого демо Pro в просмотр тарифов: **15–25%**; из просмотра тарифов в покупку Pro (Annual / Lifetime): **2–5%**.
-  - Органическая обратная связь: не менее **30** конкретных комментариев/идей по новым пресетам и тестам для версии v2.2.
+### 30-Day Target KPIs ($0 Ad Spend)
+- **Short-form videos (15 base + 2 remakes):** 17 published, average completion rate `≥ 45%`, save rate `≥ 3%` of views.
+- **YouTube SEO (8 × 45s guides):** 100% uploaded with exact search-intent titles and links in the first 2 description lines.
+- **Community posts (12 total):** 1 release thread, 5 Reddit threads, 1 Product Hunt launch, 3 long-form/Show HN posts, 2 newsletter/channel waves.
+- **Product targets:**
+  - Visits to `silka96.github.io/atelier-studio-tv/` and `about.html`: **3,000–10,000** visits in Month 1.
+  - Downloads from GitHub Release v2.1.0 (APK / AAB / IPK / WGT / Roku): **400–1,500**.
+  - Conversion from 15s Pro live demo to pricing view: **15–25%**; pricing view to Pro purchase: **2–5%**.
+  - Organic user feedback: **30+** actionable feature/preset suggestions for v2.2.

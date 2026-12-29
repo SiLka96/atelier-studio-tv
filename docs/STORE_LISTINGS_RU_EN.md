@@ -1,100 +1,33 @@
 # Atelier Studio Pro v2.1.0 — Wide-Net Semantic ASO Pack (6 Locales)
 
-Готовый пакет метаданных и описаний с нулевым риском по политикам сторов (без сторонних товарных знаков и брендов конкурентов). Каждое ключевое слово напрямую соответствует реальным встроенным функциям **Atelier Studio Pro v2.1.0**.
+Ready-to-paste storefront metadata and descriptions with zero store-policy risk (no third-party trademarks or competitor brand names). Every keyword maps directly to a real built-in feature of **Atelier Studio Pro v2.1.0**.
 
-### 6 кластеров поискового интента
-1. **Studio & Creators** — студийный свет, софтбокс, рисующий и заполняющий свет, фон для предметной съёмки, виртуальный сет, свет для подкастов и стримов.
-2. **Sunset & Window Gobo Lamp** — сансет-лампа (закатный свет), проектор оконного света, тени гобо, жалюзи, атмосфера «золотого часа», уютный эмбиент.
-3. **Screensaver, Clock & Art Frame** — заставка для ТВ, минималистичные часы, арт-рамка с паспарту, Wi-Fi фоторамка, таймер сна.
-4. **Screen Test, New TV Check & OLED Care** — проверка на битые пиксели, тест экрана при покупке ТВ, калибровка дисплея, цветные полосы SMPTE, градации серого, защита OLED от выгорания.
-5. **Chroma Key & VFX** — зелёный и синий экран, хромакей, трекинг-маркеры VFX 3×3, 18% серая карта, белый экран.
-6. **Teleprompter** — телесуфлёр для ТВ, автокью, зеркальное чтение сценария, суфлёр для презентаций и записи видео.
+### 6 Search-Intent Clusters
+1. **Studio & Creators** — studio light, softbox, key and fill light, product photography backdrop, virtual set, podcast and streaming lighting.
+2. **Sunset & Window Gobo Lamp** — sunset lamp, window light projector, gobo shadows, Venetian blinds, golden hour mood, cozy ambient lighting.
+3. **Screensaver, Clock & Art Frame** — TV screensaver, minimalist clock, passe-partout art frame, Wi-Fi photo frame, sleep timer.
+4. **Screen Test, New TV Check & OLED Care** — dead pixel test, new TV inspection, display calibration, SMPTE color bars, grayscale ramp, OLED burn-in guard.
+5. **Chroma Key & VFX** — green and blue screen, chroma key, 3×3 VFX tracking markers, 18% grey card, pure white screen.
+6. **Teleprompter** — TV teleprompter, autocue, mirrored script reader, presentation and video recording prompter.
 
 ---
 
-## Общие метаданные и URL
+## Shared Metadata & URLs
 
 - **Bundle / Package ID:** `com.atelier.studio`
-- **Версия:** `2.1.0` (Build `210`)
-- **Название скринсейвера (Dream / Screensaver):** `Atelier Ambient`
-- **Возрастной рейтинг:** `Everyone / 0+ / PEGI 3 / 4+`
-- **Email поддержки:** `rudenko.slk@gmail.com`
-- **Сайт / О приложении:** `https://silka96.github.io/atelier-studio-tv/about.html`
+- **Version:** `2.1.0` (Build `210`)
+- **Screensaver Name (Dream / Screensaver):** `Atelier Ambient`
+- **Age Rating:** `Everyone / 0+ / PEGI 3 / 4+`
+- **Support Email:** `rudenko.slk@gmail.com`
+- **Website / About URL:** `https://silka96.github.io/atelier-studio-tv/about.html`
 - **Privacy Policy URL:** `https://silka96.github.io/atelier-studio-tv/privacy.html`
 - **Terms of Service URL:** `https://silka96.github.io/atelier-studio-tv/terms.html`
 
-> Полная шпаргалка по всем полям, чекбоксам и ответам ревьюерам для всех 6 сторов: [STORE_FIELDS_COMPLETE.md](STORE_FIELDS_COMPLETE.md).
+> Complete store form-fill sheet, checkboxes, and Reviewer Notes: [STORE_FIELDS_COMPLETE.md](STORE_FIELDS_COMPLETE.md).
 
 ---
 
-## 1. Русский (`ru-RU`)
-
-### Title (`<= 30 символов`)
-`Atelier Studio: Свет и Экран`
-
-### Subtitle (`<= 30 символов`)
-`Софтбокс, тест ТВ, телесуфлёр`
-
-### Short Description (`<= 80 символов`)
-`Студийный свет, закатная лампа, тест пикселей, хромакей, заставка и телесуфлёр.`
-
-### Keyword Field (`<= 100 символов`, через запятую без пробелов и дублей)
-`заставка,часы,хромакей,гобо,жалюзи,закат,рамка,пиксели,калибровка,oled,подкаст,серая,vfx,smpte`
-
-### Full Description (`3 400–3 900 символов`)
-```
-Превратите ваш Smart TV или студийный монитор в универсальный инструмент для съёмки, уютного освещения, проверки дисплея и минималистичного интерьера — без бликов, навязчивого неона, регистрации и рекламы.
-
-Atelier Studio Pro v2.1.0 объединяет шесть профессиональных сценариев в одном лёгком приложении с плавной 10-футовой навигацией с пульта ДУ.
-
-1. СТУДИЙНЫЙ СВЕТ И КОНТЕНТ ДЛЯ КРЕАТОРОВ
-Используйте большой экран как мягкий софтбокс, рисующий (Key Light) или заполняющий свет (Fill Light) с точной калибровкой цветовой температуры от тёплых 2700K до нейтральных 6500K. Режим идеально подходит для видеозвонков, подкастов, стримов, записи разговорных видео и создания ровного фона для предметной съёмки и виртуального сета без дорогого светового оборудования.
-
-2. ЗАКАТНАЯ ЛАМПА И ТЕНИ ГОБО (SUNSET & WINDOW GOBO)
-Создайте уютный эмбиент-свет и атмосферу «золотого часа» в комнате одним нажатием. Встроенный проектор оконного света формирует мягкие архитектурные тени гобо — классические жалюзи, оконные переплёты и плавную закатную палитру. Диагональная световая волна Light Sweep деликатно оживляет стену в вечернее время.
-
-3. ЗАСТАВКА ДЛЯ ТВ, ЧАСЫ И АРТ-РАМКА С ПАСПАРТУ
-Превратите телевизор в спокойный элемент интерьера, когда вы не смотрите фильмы. Доступна коллекция матовых пастельных фонов (Alabaster Sand, Mist Linen, Warm Clay, Sage Paper), минималистичные типографские часы Ambient Clock, арт-рамка с элегантным паспарту, режим фоторамки по Wi-Fi и удобный таймер сна (Sleep Timer) для комфортного засыпания.
-
-4. ТЕСТ ЭКРАНА, ПРОВЕРКА НОВОГО ТВ И ЗАЩИТА OLED
-Незаменимый набор при покупке нового телевизора или настройке монитора:
-• Проверка на битые и застрявшие пиксели на сплошных заливках (красный, зелёный, синий, белый, чёрный).
-• Тестовые цветные полосы SMPTE Color Bars для базовой калибровки дисплея и яркости.
-• Шкала градаций серого (Grayscale Ramp) для оценки контраста, бандинга и равномерности подсветки.
-• Бережная защита OLED-экранов от выгорания за счёт плавного сдвига элементов и матовых затемнённых поверхностей.
-
-5. ХРОМАКЕЙ, ЗЕЛЁНЫЙ ЭКРАН И VFX-МАРКЕРЫ
-Профессиональный модуль VFX Key превращает телевизор в компактный хромакей-фон для монтажа, предметного видео и визуальных эффектов:
-• Калиброванный зелёный экран (#39A96B) и синий экран (#2E5FA8).
-• 18% нейтральная серая карта (18% Grey Card) для точной настройки баланса белого и экспозиции камеры.
-• Сплошной белый экран для ровного контрового или заполняющего света.
-• Отключаемая сетка трекинг-маркеров 3×3 и угловые скобы регистрации для стабильного композитинга.
-
-6. ТЕЛЕСУФЛЁР ДЛЯ ТВ (TELEPROMPTER / AUTOCUE)
-Записывайте видеоролики, выступайте на презентациях и проводите прямые эфиры, не теряя зрительного контакта с камерой. Встроенный телесуфлёр с плавной прокруткой, регулировкой скорости и размера шрифта поддерживает зеркальное отображение текста для работы со светоделительным стеклом (mirror script reader).
-
-УДОБНОЕ УПРАВЛЕНИЕ С ПУЛЬТА
-• Влево / Вправо — переключение между режимами.
-• Вверх / Вниз — выбор пресета или оттенка.
-• OK — показать или скрыть компактную нижнюю панель управления.
-• Назад — чистое закрытие меню и возврат к полноэкранному режиму.
-
-ПРИВАТНОСТЬ И ЧИСТЫЙ ОПЫТ
-Atelier Studio работает без создания аккаунта, не показывает рекламу и не собирает личные данные. Часть продвинутых режимов (Window & Gobos, расширенные пресеты и PRO-инструменты) доступна по подписке Atelier Pro (месяц / год с 7-дневным пробным периодом) или с разовой пожизненной лицензией Lifetime.
-```
-
-### Release Notes (v2.1.0 RU)
-```
-• Обновлён интерфейс для комфортного просмотра с расстояния 3 метра на Smart TV.
-• Расширены режимы студийного света, теней гобо, закатного освещения и арт-рамки с паспарту.
-• Улучшены инструменты проверки экрана (тест битых пикселей, SMPTE, градации серого, защита OLED).
-• Оптимизированы VFX-маркеры 3×3, 18% серая карта и зеркальный телесуфлёр.
-• Унифицированы планы Atelier Pro: Monthly, Annual (7 дней бесплатно) и Lifetime.
-```
-
----
-
-## 2. English (`en-US`)
+## 1. English (`en-US`)
 
 ### Title (`<= 30 chars`)
 `Atelier Studio: Light & Screen`
@@ -105,7 +38,7 @@ Atelier Studio работает без создания аккаунта, не �
 ### Short Description (`<= 80 chars`)
 `Studio light, sunset lamp, dead pixel test, chroma key, clock & teleprompter.`
 
-### Apple Keyword Field (`<= 100 chars`, comma-separated, no spaces, no dupes from Title/Subtitle)
+### Keyword Field (`<= 100 chars`, comma-separated, no spaces, no dupes from Title/Subtitle)
 `screensaver,sunset,gobo,blinds,chroma,green,grey,smpte,oled,clock,frame,sleep,autocue,podcast,fill`
 
 ### Full Description (`3,400–3,900 chars`)
@@ -161,7 +94,7 @@ Atelier Studio requires no login, collects zero personal data, and shows zero ad
 
 ---
 
-## 3. Español (`es-ES / es-419`)
+## 2. Español (`es-ES / es-419`)
 
 ### Title (`<= 30 chars`)
 `Atelier Studio: Luz y Pantalla`
@@ -172,7 +105,7 @@ Atelier Studio requires no login, collects zero personal data, and shows zero ad
 ### Short Description (`<= 80 chars`)
 `Luz de estudio, lámpara atardecer, test píxeles, croma, reloj y teleprompter.`
 
-### Apple Keyword Field (`<= 100 chars`, no spaces)
+### Keyword Field (`<= 100 chars`, no spaces)
 `salvapantallas,gobo,persianas,atardecer,marco,reloj,sueno,calibrar,oled,gris,verde,vfx,smpte,podcast`
 
 ### Full Description (`1,500–2,500 chars`)
@@ -195,7 +128,7 @@ Cero anuncios y privacidad total: sin registro ni recopilación de datos persona
 
 ---
 
-## 4. Deutsch (`de-DE`)
+## 3. Deutsch (`de-DE`)
 
 ### Title (`<= 30 chars`)
 `Atelier Studio: Licht & Screen`
@@ -206,7 +139,7 @@ Cero anuncios y privacidad total: sin registro ni recopilación de datos persona
 ### Short Description (`<= 80 chars`)
 `Studiolicht, Sunset-Lampe, Pixelfehler-Test, Greenscreen, Uhr & Teleprompter.`
 
-### Apple Keyword Field (`<= 100 chars`, no spaces)
+### Keyword Field (`<= 100 chars`, no spaces)
 `bildschirmschoner,sonnenuntergang,gobo,jalousie,rahmen,timer,kalibrieren,oled,chroma,vfx,smpte,grau`
 
 ### Full Description (`1,500–2,500 chars`)
@@ -229,7 +162,7 @@ Keine Werbung, kein Tracking, keine Registrierung.
 
 ---
 
-## 5. Português (`pt-BR`)
+## 4. Português (`pt-BR`)
 
 ### Title (`<= 30 chars`)
 `Atelier Studio: Luz e Tela`
@@ -240,7 +173,7 @@ Keine Werbung, kein Tracking, keine Registrierung.
 ### Short Description (`<= 80 chars`)
 `Luz de estúdio, pôr do sol, teste de pixels, chroma key, relógio e prompter.`
 
-### Apple Keyword Field (`<= 100 chars`, no spaces)
+### Keyword Field (`<= 100 chars`, no spaces)
 `fundo,abajur,gobo,persiana,moldura,relogio,timer,calibracao,oled,verde,azul,cinza,vfx,smpte,podcast`
 
 ### Full Description (`1,500–2,500 chars`)
@@ -263,7 +196,7 @@ Zero anúncios e total privacidade: nenhum dado pessoal é coletado.
 
 ---
 
-## 6. Français (`fr-FR`)
+## 5. Français (`fr-FR`)
 
 ### Title (`<= 30 chars`)
 `Atelier Studio : Lumière & TV`
@@ -274,7 +207,7 @@ Zero anúncios e total privacidade: nenhum dado pessoal é coletado.
 ### Short Description (`<= 80 chars`)
 `Lumière studio, coucher de soleil, test pixels, fond vert, horloge, prompteur.`
 
-### Apple Keyword Field (`<= 100 chars`, no spaces)
+### Keyword Field (`<= 100 chars`, no spaces)
 `veille,gobo,store,cadre,horloge,minuterie,calibrage,oled,chroma,bleu,gris,blanc,vfx,smpte,podcast`
 
 ### Full Description (`1,500–2,500 chars`)
@@ -293,4 +226,71 @@ Atelier Studio Pro v2.1.0 rassemble six usages essentiels dans une interface sob
 Navigation intuitive à la télécommande : Gauche/Droite change de mode, Haut/Bas parcourt les préréglages, OK affiche/masque la barre et Retour ferme les menus.
 
 Zéro publicité et respect de la vie privée : aucune donnée personnelle n'est collectée.
+```
+
+---
+
+## 6. Russian (`ru-RU`)
+
+### Title (`<= 30 chars`)
+`Atelier Studio: Свет и Экран`
+
+### Subtitle (`<= 30 chars`)
+`Софтбокс, тест ТВ, телесуфлёр`
+
+### Short Description (`<= 80 chars`)
+`Студийный свет, закатная лампа, тест пикселей, хромакей, заставка и телесуфлёр.`
+
+### Keyword Field (`<= 100 chars`, comma-separated, no spaces, no dupes)
+`заставка,часы,хромакей,гобо,жалюзи,закат,рамка,пиксели,калибровка,oled,подкаст,серая,vfx,smpte`
+
+### Full Description (`3,400–3,900 chars`)
+```
+Превратите ваш Smart TV или студийный монитор в универсальный инструмент для съёмки, уютного освещения, проверки дисплея и минималистичного интерьера — без бликов, навязчивого неона, регистрации и рекламы.
+
+Atelier Studio Pro v2.1.0 объединяет шесть профессиональных сценариев в одном лёгком приложении с плавной 10-футовой навигацией с пульта ДУ.
+
+1. СТУДИЙНЫЙ СВЕТ И КОНТЕНТ ДЛЯ КРЕАТОРОВ
+Используйте большой экран как мягкий софтбокс, рисующий (Key Light) или заполняющий свет (Fill Light) с точной калибровкой цветовой температуры от тёплых 2700K до нейтральных 6500K. Режим идеально подходит для видеозвонков, подкастов, стримов, записи разговорных видео и создания ровного фона для предметной съёмки и виртуального сета без дорогого светового оборудования.
+
+2. ЗАКАТНАЯ ЛАМПА И ТЕНИ ГОБО (SUNSET & WINDOW GOBO)
+Создайте уютный эмбиент-свет и атмосферу «золотого часа» в комнате одним нажатием. Встроенный проектор оконного света формирует мягкие архитектурные тени гобо — классические жалюзи, оконные переплёты и плавную закатную палитру. Диагональная световая волна Light Sweep деликатно оживляет стену в вечернее время.
+
+3. ЗАСТАВКА ДЛЯ ТВ, ЧАСЫ И АРТ-РАМКА С ПАСПАРТУ
+Превратите телевизор в спокойный элемент интерьера, когда вы не смотрите фильмы. Доступна коллекция матовых пастельных фонов (Alabaster Sand, Mist Linen, Warm Clay, Sage Paper), минималистичные типографские часы Ambient Clock, арт-рамка с элегантным паспарту, режим фоторамки по Wi-Fi и удобный таймер сна (Sleep Timer) для комфортного засыпания.
+
+4. ТЕСТ ЭКРАНА, ПРОВЕРКА НОВОГО ТВ И ЗАЩИТА OLED
+Незаменимый набор при покупке нового телевизора или настройке монитора:
+• Проверка на битые и застрявшие пиксели на сплошных заливках (красный, зелёный, синий, белый, чёрный).
+• Тестовые цветные полосы SMPTE Color Bars для базовой калибровки дисплея и яркости.
+• Шкала градаций серого (Grayscale Ramp) для оценки контраста, бандинга и равномерности подсветки.
+• Бережная защита OLED-экранов от выгорания за счёт плавного сдвига элементов и матовых затемнённых поверхностей.
+
+5. ХРОМАКЕЙ, ЗЕЛЁНЫЙ ЭКРАН И VFX-МАРКЕРЫ
+Профессиональный модуль VFX Key превращает телевизор в компактный хромакей-фон для монтажа, предметного видео и визуальных эффектов:
+• Калиброванный зелёный экран (#39A96B) и синий экран (#2E5FA8).
+• 18% нейтральная серая карта (18% Grey Card) для точной настройки баланса белого и экспозиции камеры.
+• Сплошной белый экран для ровного контрового или заполняющего света.
+• Отключаемая сетка трекинг-маркеров 3×3 и угловые скобы регистрации для стабильного композитинга.
+
+6. ТЕЛЕСУФЛЁР ДЛЯ ТВ (TELEPROMPTER / AUTOCUE)
+Записывайте видеоролики, выступайте на презентациях и проводите прямые эфиры, не теряя зрительного контакта с камерой. Встроенный телесуфлёр с плавной прокруткой, регулировкой скорости и размера шрифта поддерживает зеркальное отображение текста для работы со светоделительным стеклом (mirror script reader).
+
+УДОБНОЕ УПРАВЛЕНИЕ С ПУЛЬТА
+• Влево / Вправо — переключение между режимами.
+• Вверх / Вниз — выбор пресета или оттенка.
+• OK — показать или скрыть компактную нижнюю панель управления.
+• Назад — чистое закрытие меню и возврат к полноэкранному режиму.
+
+ПРИВАТНОСТЬ И ЧИСТЫЙ ОПЫТ
+Atelier Studio работает без создания аккаунта, не показывает рекламу и не собирает личные данные. Часть продвинутых режимов (Window & Gobos, расширенные пресеты и PRO-инструменты) доступна по подписке Atelier Pro (месяц / год с 7-дневным пробным периодом) или с разовой пожизненной лицензией Lifetime.
+```
+
+### Release Notes (v2.1.0 RU)
+```
+• Обновлён интерфейс для комфортного просмотра с расстояния 3 метра на Smart TV.
+• Расширены режимы студийного света, теней гобо, закатного освещения и арт-рамки с паспарту.
+• Улучшены инструменты проверки экрана (тест битых пикселей, SMPTE, градации серого, защита OLED).
+• Оптимизированы VFX-маркеры 3×3, 18% серая карта и зеркальный телесуфлёр.
+• Унифицированы планы Atelier Pro: Monthly, Annual (7 дней бесплатно) и Lifetime.
 ```

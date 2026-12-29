@@ -1,120 +1,121 @@
-# Atelier Studio Pro v2.1 — Студийный фон, свет и VFX-экран для Smart TV
+# Atelier Studio Pro v2.1 — Studio Backdrop, Lighting & VFX Display for Smart TV
 
-**Atelier Studio Pro** — минималистичное zero-dependency приложение для Smart TV (Samsung Tizen, LG webOS, Android TV / Google TV / Fire TV) и Web/PWA, превращающее телевизор в матовый пастельный студийный фон, мягкую световую панель `2700–6500K`, проектор оконных теней (gobos), телесуфлёр и VFX-хромакей с управлением со смартфона по локальной Wi-Fi сети — без облаков и без установки второго приложения.
+**Atelier Studio Pro** is a minimalist, zero-dependency app for Smart TVs (Samsung Tizen, LG webOS, Android TV / Google TV / Fire TV, Roku) and Web/PWA that turns your television into a matte pastel studio backdrop, soft `2700–6500K` fill light panel, window shadow (gobo) projector, teleprompter, and VFX chroma key — controllable from your phone over local Wi-Fi with zero cloud services and no second app install.
 
-Стратегия продукта и документация:
+Product strategy and documentation:
 - **Web/PWA (Live):** https://silka96.github.io/atelier-studio-tv/
 - **SEO Landing & Downloads (Live):** https://silka96.github.io/atelier-studio-tv/about.html
+- **Direct TV Install & Sideload Hub:** https://silka96.github.io/atelier-studio-tv/install.html
 - **Privacy Policy:** https://silka96.github.io/atelier-studio-tv/privacy.html
 - **Terms of Service:** https://silka96.github.io/atelier-studio-tv/terms.html
-- **Релизы (APK / AAB / IPK / WGT / Roku / tvOS):** https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
-- **Гайд публикации в сторах:** [docs/STORE_SUBMISSION_PLAYBOOK.md](docs/STORE_SUBMISSION_PLAYBOOK.md)
+- **Releases (APK / AAB / IPK / WGT / Roku / PWA):** https://github.com/SiLka96/atelier-studio-tv/releases/tag/v2.1.0
+- **Store Submission Playbook:** [docs/STORE_SUBMISSION_PLAYBOOK.md](docs/STORE_SUBMISSION_PLAYBOOK.md)
 - **Complete Store Form-Fill Sheet:** [docs/STORE_FIELDS_COMPLETE.md](docs/STORE_FIELDS_COMPLETE.md)
 - **Wide-Net ASO Pack (6 locales):** [docs/STORE_LISTINGS_RU_EN.md](docs/STORE_LISTINGS_RU_EN.md)
 - **SMM & Community Launch Playbook:** [docs/SMM_GROWTH_PLAYBOOK.md](docs/SMM_GROWTH_PLAYBOOK.md)
-- **Стратегия продукта:** [docs/PRODUCT_STRATEGY.md](docs/PRODUCT_STRATEGY.md)
+- **Product Strategy:** [docs/PRODUCT_STRATEGY.md](docs/PRODUCT_STRATEGY.md)
 
-## Быстрый старт
+## Quick Start
 
-Требуется только Node.js (`>= 18`). Внешних npm-зависимостей нет.
+Only Node.js (`>= 18`) is required. There are zero external npm dependencies.
 
 ```powershell
 cd c:\Project\wallpaper
 npm start
 ```
 
-После запуска сервер выведет адреса:
+After startup, the server prints:
 - **TV Display:** `http://localhost:3737/`
-- **Phone Remote (LAN):** `http://<ваш-IP>:3737/remote`
+- **Phone Remote (LAN):** `http://<your-IP>:3737/remote`
 - **Local Remote:** `http://localhost:3737/remote`
 
-Команды разработки и проверки:
+Development and verification commands:
 
 ```powershell
-npm test          # Запуск полного набора тестов (tests/verify-all.js)
-npm run package:all  # Сборка пакетов для Web/PWA, Tizen, webOS и Android TV в dist/
+npm test             # Run the full verification suite (tests/verify-all.js)
+npm run package:all  # Build packages for Web/PWA, Tizen, webOS, and Android TV into dist/
 ```
 
-> На Windows, чтобы открыть `/remote` с реального телефона в той же Wi-Fi сети, убедитесь, что порт `3737` разрешён в брандмауэре Windows.
+> On Windows, to open `/remote` from a physical phone on the same Wi-Fi network, ensure port `3737` is allowed through Windows Firewall.
 
-## 10-футовый ТВ-интерфейс v2.1
+## 10-Foot TV Interface v2.1
 
-Интерфейс оптимизирован для чтения и управления с дивана на расстоянии 3 метров:
+Designed for effortless reading and remote navigation from 3 meters (10 feet) away:
 
-- **Двухуровневое меню:** чистый главный экран **`1×4`** с 4 ключевыми режимами (`Фон и боке`, `Световой блик`, `Мягкий свет`, `Окна и тени`) и дополнительное меню-дровер **«Ещё»** с тремя вкладками: **«Все режимы и утилиты»**, **«Коллекция сцен (26)»** и **«Настройки ТВ»**.
-- **Выделение Atelier Pro и 15-секундное живое демо:** платные функции и сцены оформлены в шампань-золотом стиле (`#C9A46B`). Перед показом модалки сравнения **Free vs Pro** любую Pro-функцию можно запустить в **15-секундном живом демо** прямо на экране ТВ с таймером и быстрой кнопкой перехода к тарифам/QR.
-- **Полная навигация пультом ТВ и двуязычность:** поддержка стрелок `▲ ▼ ◀ ▶`, `OK` (`Enter`), `Назад` (`Esc`/`Backspace`), аппаратных кнопок **Back** на **Samsung Tizen** (`10009`) и **LG webOS** (`461`), а также мгновенного переключения языка **`Русский / English`** (синхронизируется через `POST /api/state` и `public/i18n-tv.js`).
+- **Two-tier menu:** a clean **`1×4`** home screen featuring the 4 core modes (`Backdrop & Bokeh`, `Light Sweep`, `Fill Light`, `Window & Gobos`) plus a **"More"** drawer with three tabs: **All Modes & Utilities**, **Scene Collection (26)**, and **TV Settings**.
+- **Atelier Pro styling & 15-second live demo:** Pro features and scenes use a subtle champagne-gold accent (`#C9A46B`). Before showing the **Free vs Pro** comparison modal, any Pro feature can be launched in a **15-second live demo** directly on the TV screen with a countdown timer and quick upgrade/QR action.
+- **Full TV remote navigation & bilingual UI:** supports D-pad arrows `▲ ▼ ◀ ▶`, `OK` (`Enter`), `Back` (`Esc`/`Backspace`), hardware **Back** keys on **Samsung Tizen** (`10009`) and **LG webOS** (`461`), and instant **`English / Russian`** language switching (synced via `POST /api/state` and `public/i18n-tv.js`).
 
-## 8 студийных режимов
+## 8 Studio Modes
 
-1. **Backdrop** — мягкие пастельные градиенты с настраиваемым размытием и плотностью боке.
-2. **Light Sweep** — диагональный световой блик для предметной съёмки (регулировка скорости вплоть до `0` для ручного позиционирования, ширины, угла и двойного луча `sweepDual`).
-3. **Fill Light** — матовая световая панель с точной формулой Кельвинов `2700–6500K`, примесью пастельного тона и раздельным двухцветным режимом (`fillSplit`).
-4. **VFX Key** — матовый зелёный, синий, чёрный, белый и `18% Grey` фон с трекинг-маркерами (`none`, `3×3`, `5×5`, `corners`, `reels916`), регулировкой `Gain`, подсказкой анти-фликера (`50 / 60 Hz`) и **OLED Guard**.
-5. **Window & Gobos** *(PRO)* — проекции оконных теней и света (`blinds`, `window`, `arch`, `botanical`, `prism`) с мягкостью, углом и лёгким дрейфом.
-6. **Teleprompter** *(PRO)* — телесуфлёр с синхронизацией текста между смартфоном и ТВ (`/api/teleprompter`), регулировкой скорости, размера шрифта и зеркального режима (`mirror`).
-7. **Calibrate** — эталонные таблицы для камеры и монитора (`bars` SMPTE, `grayscale`, `grid`, `solidcycle`, `safezones`).
-8. **Ambient** — галерейный режим / скринсейвер (`clock`, `passepartout`, `minimal`) со встроенным таймером сна (`sleepTimerMinutes`).
+1. **Backdrop** — soft pastel gradients with adjustable blur and bokeh density.
+2. **Light Sweep** — diagonal specular highlight sweep for product photography (speed adjustable down to `0` for manual positioning, plus width, angle, and dual-beam `sweepDual`).
+3. **Fill Light** — matte softbox light panel with an accurate `2700–6500K` Kelvin formula, pastel tint blending, and split two-tone mode (`fillSplit`).
+4. **VFX Key** — matte green, blue, black, white, and `18% Grey` fields with tracking markers (`none`, `3×3`, `5×5`, `corners`, `reels916`), `Gain` control, anti-flicker hint (`50 / 60 Hz`), and **OLED Guard**.
+5. **Window & Gobos** *(PRO)* — projected window shadows and daylight shapes (`blinds`, `window`, `arch`, `botanical`, `prism`) with softness, angle, and gentle drift.
+6. **Teleprompter** *(PRO)* — TV teleprompter with live phone-to-TV script sync (`/api/teleprompter`), speed and font size controls, and horizontal mirror mode (`mirror`).
+7. **Calibrate** — reference test patterns for cameras and displays (`bars` SMPTE, `grayscale`, `grid`, `solidcycle`, `safezones`).
+8. **Ambient** — gallery frame / screensaver mode (`clock`, `passepartout`, `minimal`) with built-in sleep timer (`sleepTimerMinutes`).
 
-## Сравнение Free и Pro
+## Free vs Pro Comparison
 
-| Возможность | Free | Atelier Pro |
+| Feature | Free | Atelier Pro |
 | --- | --- | --- |
-| Режимы `Backdrop`, `Light Sweep`, `Fill Light`, `VFX Key`, `Calibrate`, `Ambient` | Да | Да |
-| Встроенные пресеты (`BUILTIN_PRESETS`) | 10 бесплатных | Все 26 (10 + 16 PRO) |
-| Загрузка медиа по Wi-Fi (`/api/upload`) | До 1 файла | Без ограничений |
-| Пользовательские пресеты | До 2 пресетов | До 48 пресетов |
-| Экспорт / импорт пресетов (`atelier-presets.json`) | Ограничено лимитом Free | Да |
-| Режимы `Window & Gobos` и `Teleprompter` | Предпросмотр | Полный доступ |
-| `Fill Split` и `Dual Sweep` | — | Да |
+| `Backdrop`, `Light Sweep`, `Fill Light`, `VFX Key`, `Calibrate`, `Ambient` modes | Yes | Yes |
+| Built-in presets (`BUILTIN_PRESETS`) | 10 free | All 26 (10 + 16 PRO) |
+| Local Wi-Fi media uploads (`/api/upload`) | Up to 1 file | Unlimited |
+| Custom user presets | Up to 2 presets | Up to 48 presets |
+| Export / import presets (`atelier-presets.json`) | Free limit applies | Yes |
+| `Window & Gobos` and `Teleprompter` modes | Preview | Full access |
+| `Fill Split` and `Dual Sweep` | — | Yes |
 
-## Мультиплатформенная сборка (`npm run package:all`)
+## Multi-Platform Build (`npm run package:all`)
 
-Скрипт [scripts/package-platforms.js](scripts/package-platforms.js) формирует готовые артефакты в `dist/` и файл `dist/BUILD_MANIFEST.json`:
+The [scripts/package-platforms.js](scripts/package-platforms.js) script generates ready-to-deploy artifacts in `dist/` along with `dist/BUILD_MANIFEST.json`:
 
-- **Web / PWA** (`dist/web-pwa/`) — автономное веб-приложение с `manifest.json` и `sw.js`.
-- **Samsung Tizen** (`dist/tizen/`) — веб-приложение с `config.xml`.
-- **LG webOS** (`dist/webos/`) — веб-приложение с `appinfo.json`.
-- **Android TV / Google TV / Fire TV** (`dist/android-tv-assets/` + нативная обёртка `platforms/android-tv/`):
-  - `AtelierDreamService.kt` — системный скринсейвер (Daydream) для ТВ.
-  - `BillingBridge.kt` — мост **Google Play Billing v7** для подписок и разовой покупки Lifetime.
-  - `MainActivity.kt` и `AndroidManifest.xml` — контейнер WebView с поддержкой D-pad и полноэкранного режима.
+- **Web / PWA** (`dist/web-pwa/`) — offline-capable web app with `manifest.json` and `sw.js`.
+- **Samsung Tizen** (`dist/tizen/`) — Smart TV widget with `config.xml`.
+- **LG webOS** (`dist/webos/`) — Smart TV app with `appinfo.json`.
+- **Android TV / Google TV / Fire TV** (`dist/android-tv-assets/` + native wrapper `platforms/android-tv/`):
+  - `AtelierDreamService.kt` — system screensaver (Daydream) for Android TV.
+  - `BillingBridge.kt` — **Google Play Billing v7** bridge for subscriptions and one-time Lifetime purchase.
+  - `MainActivity.kt` and `AndroidManifest.xml` — fullscreen WebView host with D-pad navigation support.
 
-## Управление с клавиатуры и пульта ТВ
+## Keyboard & TV Remote Controls
 
-- **Стрелки** — навигация по карточкам/категориям/пресетам на главном экране; яркость (`↑/↓`) и цветовая температура (`←/→`) внутри активного режима.
-- **Enter** — вход в режим / показ автоскрывающейся панели HUD.
-- **Esc / Backspace** и аппаратные кнопки **Back** на пультах **Samsung Tizen** (`10009`) / **LG webOS** (`461`) — возврат в меню (при блокировке экрана со смартфона двойное нажатие снимает блокировку).
-- **`#ambient`** — прямой запуск галерейного режима/скринсейвера по хешу URL (`http://localhost:3737/#ambient`).
+- **Arrow keys** — navigate cards, categories, and presets on the home screen; adjust brightness (`↑/↓`) and color temperature (`←/→`) inside an active mode.
+- **Enter** — enter a mode / toggle the auto-hiding HUD bar.
+- **Esc / Backspace** and hardware **Back** keys on **Samsung Tizen** (`10009`) / **LG webOS** (`461`) — return to the menu (when screen lock is active from the phone remote, double-press unlocks it).
+- **`#ambient`** — direct launch into gallery/screensaver mode via URL hash (`http://localhost:3737/#ambient`).
 
-## Структура проекта
+## Project Structure
 
 ```
 c:\Project\wallpaper\
-├── server.js                  # HTTP + SSE + подписки + загрузка файлов + пресеты + телесуфлёр
+├── server.js                  # HTTP + SSE + subscriptions + uploads + presets + teleprompter
 ├── package.json
 ├── docs/
-│   └── PRODUCT_STRATEGY.md    # Продуктовая стратегия и монетизация
+│   └── PRODUCT_STRATEGY.md    # Product strategy & monetization
 ├── scripts/
-│   └── package-platforms.js   # Сборщик для Web/PWA, Tizen, webOS, Android TV
+│   └── package-platforms.js   # Packager for Web/PWA, Tizen, webOS, Android TV
 ├── platforms/
 │   ├── tizen/config.xml
 │   ├── webos/appinfo.json
 │   └── android-tv/            # AndroidManifest.xml, MainActivity.kt, AtelierDreamService.kt, BillingBridge.kt
 ├── tests/
-│   └── verify-all.js          # Автотесты (синтаксис, домен, QR ISO/IEC 18004, API/безопасность, сборка)
+│   └── verify-all.js          # Automated checks (syntax, domain, QR ISO/IEC 18004, API/security, build)
 └── public/
     ├── index.html             # TV Display App
     ├── remote.html            # Mobile Web Remote
-    ├── styles.css             # Дизайн-система Matte Pastel (Light & Dark темы)
-    ├── shared.js              # Палитры, режимы, 26 пресетов, формула Кельвин → RGB
-    ├── billing.js             # Тарифы, определение платформы и клиент биллинга
-    ├── renderer.js            # 60fps Canvas-рендерер всех 8 режимов
-    ├── tv.js                  # Логика ТВ, D-pad, HUD, OLED Guard, секвенсор
-    ├── remote.js              # Логика веб-пульта и живой SSE-синхронизации
-    ├── i18n-tv.js             # Локализация интерфейса ТВ и пульта (Русский / English)
-    ├── qr.js                  # Офлайн-генератор QR-кодов в SVG (ISO/IEC 18004)
-    ├── manifest.json          # PWA манифест
+    ├── styles.css             # Matte Pastel design system (Light & Dark themes)
+    ├── shared.js              # Palettes, modes, 26 presets, Kelvin -> RGB formula
+    ├── billing.js             # Plans, platform detection & billing client
+    ├── renderer.js            # 60fps Canvas renderer for all 8 modes
+    ├── tv.js                  # TV controller, D-pad, HUD, OLED Guard, sequencer
+    ├── remote.js              # Web remote logic & live SSE sync
+    ├── i18n-tv.js             # Runtime TV & remote localization (English / Russian)
+    ├── qr.js                  # Offline SVG QR generator (ISO/IEC 18004)
+    ├── manifest.json          # PWA manifest
     ├── sw.js                  # Service Worker
-    └── icon.svg               # Иконка приложения
+    └── icon.svg               # App icon
 ```

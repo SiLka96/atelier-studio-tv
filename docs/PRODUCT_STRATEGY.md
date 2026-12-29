@@ -1,161 +1,160 @@
-# Продуктовая стратегия Atelier Studio Pro
+# Atelier Studio Pro — Product Strategy
 
-**Atelier Studio Pro** — мультиплатформенное студийное приложение для Smart TV (Android TV / Google TV, Amazon Fire TV, Apple TV, Samsung Tizen, LG webOS, Roku), превращающее существующий экран 4K/OLED в управляемую световую панель, студийный фон, хромакей, проектор теней (gobo), телесуфлёр, инструмент калибровки и интерьерные часы — с мгновенным управлением с телефона по локальному Wi-Fi (QR-код, без регистрации и без облака).
+**Atelier Studio Pro** is a multi-platform studio display app for Smart TVs (Android TV / Google TV, Amazon Fire TV, Samsung Tizen, LG webOS, Roku) and Web/PWA that transforms any existing 4K/OLED television into a controllable softbox fill light panel, studio backdrop, chroma key, window shadow (gobo) projector, teleprompter, calibration utility, and minimalist ambient clock — instantly controllable from your phone over local Wi-Fi via QR code, with no account registration and no cloud dependency.
 
-Эстетика продукта строится вокруг спокойного матового пастельного минимализма в духе Apple (`#EAE7E1` Light Alabaster и `#1C1B19` Warm Charcoal), матового стекла, нулевого неона, отсутствия рекламы и отсутствия сторонних товарных знаков.
+The visual identity is built around calm, matte-pastel minimalism (`#EAE7E1` Light Alabaster and `#1C1B19` Warm Charcoal), frosted glass surfaces, zero neon, zero advertisements, and zero third-party trademarks.
 
 ---
 
-## 1. Позиционирование продукта
+## 1. Product Positioning
 
-### Почему Atelier Studio Pro выигрывает у привычных решений
+### Why Atelier Studio Pro Beats Conventional Alternatives
 
-| Альтернатива | Ограничения | Преимущество Atelier Studio Pro |
+| Alternative | Limitations | Atelier Studio Pro Advantage |
 | :--- | :--- | :--- |
-| **USB-флешка с картинками** | Статичный контент, нет настройки температуры (2700–6500K), яркости, анти-фликера под выдержку и живых отражений; каждый раз нужно бегать к ТВ | Живая параметрическая сцена, точный Kelvin, плавные Light Sweeps, мгновенная правка с телефона без переключения источника |
-| **HDMI-кабель с ноутбука** | Занимает порт и стол, провоцирует шум вентилятора, риск выгорания статичного интерфейса, неудобно на съёмке | Автономное ТВ-приложение с Zero-Cloud архитектурой, OLED Guard, управлением через QR-пульт и сохранением пресетов |
-| **Бесплатные приложения-«заливки»** | Агрессивная реклама, неон/кислотные цвета, отсутствие калибровки, водяные знаки, баги на пультах D-Pad | Чистый студийный инструмент без рекламы и водяных знаков, D-Pad-навигация, 26 кураторских пресетов и профессиональные режимы |
-| **Аппаратный свет и фоны (\$100–300+)** | Занимают место в квартире, требуют стоек и розеток, не дают анимированных бликов и теней окон | Использует уже купленный 4K-экран за \$0 дополнительного железа; экономит место и даёт сопоставимую мягкую площадь засветки |
+| **USB drive with static images** | Static assets only; no color temperature control (`2700–6500K`), brightness, anti-flicker tuning, or animated reflections; requires walking to the TV for every change | Live parametric scenes, accurate Kelvin tuning, smooth Light Sweeps, instant phone adjustments without switching inputs |
+| **HDMI cable from a laptop** | Occupies a port and desk space, introduces fan noise, risks static UI burn-in, awkward on shoots | Standalone Smart TV app with zero-cloud architecture, OLED Guard, QR phone remote, and saved presets |
+| **Free "solid color" TV apps** | Aggressive ads, harsh neon hues, no calibration tools, watermarks, broken D-pad navigation | Clean studio instrument with zero ads and zero watermarks, full D-pad navigation, 26 curated presets, and pro modes |
+| **Hardware lights & backdrops ($100–300+)** | Bulky, require stands and outlets, cannot render animated sweeps or window shadows | Reuses your existing 4K screen for $0 in extra hardware; saves space while providing a large, soft diffused surface |
 
-**Формулировка ценности (Value Proposition):**
-> «Превратите любой Smart TV в тихую дизайнерскую студию за 10 секунд — мягкий свет 2700–6500K, отражения для предметки, хромакей, тени окон и телесуфлёр с управлением с телефона.»
+**Value Proposition:**
+> "Turn any Smart TV into a quiet designer studio in 10 seconds — soft `2700–6500K` fill light, product photography sweeps, chroma key, window shadows, and a teleprompter controlled right from your phone."
 
 ---
 
-## 2. Оценка рынка и целевые сегменты
+## 2. Market Sizing & Target Segments
 
-### Ключевые сегменты аудитории
+### Core Audience Segments
 
-1. **Продавцы маркетплейсов и микро-e-commerce** (самая высокая платёжеспособность и частота использования): предметная съёмка косметики, украшений, керамики, электроники. Нужны `Light Sweep`, `Fill Light`, калиброванный белый/18% серый и пресеты под серийный каталог.
-2. **Блогеры, стримеры и создатели коротких видео**: мягкий контровой/заполняющий свет, эстетичные пастельные фоны (`Backdrop`), телесуфлёр с зеркалированием (`Teleprompter`), анти-фликер (50/60 Гц).
-3. **Предметные фотографы и видеографы**: мобильная выездная «студия» на экране клиента, хромакей с трекинг-маркерами (`VFX Key`), SMPTE-калибровка и безопасные рамки (`Calibrate`).
-4. **Удалёнщики и домашние офисы**: аккуратный мягкий фон для видеозвонков вместо беспорядка за спиной и интерьерные часы / фокус-таймер (`Ambient`).
-5. **Небольшие контент-студии и коворкинги**: переключение сцен между клиентами через QR-код, пользовательские медиафоны с паспарту, экспорт и синхронизация пресетов.
+1. **Marketplace sellers & micro e-commerce** (highest willingness to pay and repeat usage): product photography for cosmetics, jewelry, ceramics, and electronics. Key features: `Light Sweep`, `Fill Light`, calibrated white / `18% Grey`, and repeatable catalog presets.
+2. **Creators, streamers & short-form video producers**: soft key/fill lighting, aesthetic pastel backdrops (`Backdrop`), mirrored teleprompter (`Teleprompter`), and anti-flicker hints (`50/60 Hz`).
+3. **Product photographers & videographers**: portable on-location studio surface on a client's TV, chroma key with tracking markers (`VFX Key`), SMPTE calibration bars, and safe-zone grids (`Calibrate`).
+4. **Remote workers & home offices**: calm, minimalist video call backdrop replacing room clutter, plus an ambient clock and focus timer (`Ambient`).
+5. **Small content studios & coworking spaces**: instant scene switching between clients via QR code, custom gallery media with passe-partout matte borders, and preset export/import.
 
-### Приоритет монетизации по сегментам
+### Monetization Priority by Segment
 
-| Сегмент | Главная ценность в Pro | Готовность платить | Целевой тариф |
+| Segment | Primary Pro Value | Willingness to Pay | Target Plan |
 | :--- | :--- | :--- | :--- |
-| Продавцы маркетплейсов | Dual Sweep, безлимитные пресеты, 18% серый | Высокая | Annual / Lifetime |
-| Видеографы / фотографы | Gobos, Chroma markers, SMPTE/grid, экспорт | Высокая | Lifetime |
-| Блогеры и стримеры | Teleprompter, Split Fill, Sequencer | Средняя–высокая | Annual |
-| Удалёнщики | Ambient Focus Timer, пастельные пресеты | Средняя | Monthly / Annual |
-| Студии | Безлимитные медиафоны, все 26 пресетов | Очень высокая | Lifetime |
+| Marketplace sellers | Dual Sweep, unlimited presets, 18% grey | High | Annual / Lifetime |
+| Videographers / photographers | Gobos, Chroma markers, SMPTE/grid, export | High | Lifetime |
+| Creators & streamers | Teleprompter, Split Fill, Sequencer | Medium–High | Annual |
+| Remote workers | Ambient Focus Timer, pastel presets | Medium | Monthly / Annual |
+| Studios | Unlimited media frames, all 26 presets | Very High | Lifetime |
 
 ---
 
-## 3. Сравнение с конкурентами
+## 3. Competitive Comparison
 
-| Критерий | Atelier Studio Pro | Studio Screen (tvOS) | ColorScreen (Android TV) | Мобильные ChromaKey-аппы | Аппаратная LED-панель (\$100–300) |
+| Criterion | Atelier Studio Pro | Single-Platform Studio Apps | Ad-Supported Color Screens | Mobile Chroma Key Apps | Hardware LED Panel ($100–300) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Платформы** | Android TV, Fire TV, tvOS, Tizen, webOS, Roku | Только tvOS | Только Android TV | iOS / Android (малый экран) | Физическое железо |
-| **Управление с телефона (QR Wi-Fi)** | Да, без облака и аккаунта | Ограниченное | Нет | На самом телефоне | Иногда Bluetooth-пульт |
-| **Реклама и водяные знаки** | 0 рекламы, 0 водяных знаков | Нет | Баннеры/межстраничная | Водяной знак в Free | Нет |
-| **Цветовая температура (Kelvin)** | 2700–6500K + Split Fill | Базовая | RGB-ползунки | Нет | 2700–6500K |
-| **Light Sweep (блики на предметке)** | Да, одиночный и двойной | Нет | Нет | Нет | Нет |
-| **Window & Gobos (тени)** | Да, Pro-режим + демо | Нет | Нет | Нет | Нужны насадки (\$40+) |
-| **Teleprompter с зеркалированием** | Да, Pro-режим | Нет | Нет | Да, но экран 6" | Нет |
-| **Калибровка (SMPTE, сетки, 18% серый)** | Да | Нет | Нет | Нет | Нет |
-| **OLED Guard** | Да | Нет | Нет | Нет | Не применимо |
-| **Цена** | Free / \$2.99 мес / \$19.99 год / \$29.99 навсегда | ~\$9.99–19.99 | Free с рекламой | \$4.99–9.99/мес | \$100–300 единовременно |
+| **Platforms** | Android TV, Fire TV, Tizen, webOS, Roku, Web/PWA | Single TV OS only | Android TV only | iOS / Android (small screen) | Physical hardware |
+| **Phone Remote (QR Wi-Fi)** | Yes, zero cloud & no account | Limited | No | On-phone only | Sometimes Bluetooth remote |
+| **Ads & Watermarks** | 0 ads, 0 watermarks | None | Banner / interstitial ads | Watermark on Free tier | None |
+| **Color Temperature (Kelvin)** | `2700–6500K` + Split Fill | Basic | RGB sliders only | No | `2700–6500K` |
+| **Light Sweep (product reflections)** | Yes, single & dual beam | No | No | No | No |
+| **Window & Gobos (shadows)** | Yes, Pro mode + live demo | No | No | No | Requires modifiers ($40+) |
+| **Mirrored Teleprompter** | Yes, Pro mode | No | No | Yes, but 6" display | No |
+| **Calibration (SMPTE, grids, 18% grey)** | Yes | No | No | No | No |
+| **OLED Guard** | Yes | No | No | No | Not applicable |
+| **Pricing** | Free / $2.99 mo / $19.99 yr / $29.99 lifetime | ~$9.99–19.99 | Free w/ ads | $4.99–9.99/mo | $100–300 upfront |
 
 ---
 
-## 4. Воронка Free → Pro
+## 4. Free → Pro Funnel
 
-### Принцип честного Freemium
-Бесплатная версия должна быть полностью рабочей для базовой съёмки **навсегда, без рекламы и без водяных знаков**. Это формирует доверие, высокий рейтинг в сторах и органический сарафан среди авторов.
+### Fair Freemium Principle
+The free tier remains genuinely useful for everyday shoots **forever, with zero ads and zero watermarks**. This builds trust, drives strong store ratings, and fuels word-of-mouth referrals among creators.
 
-### Матрица возможностей Free vs Pro
+### Free vs Pro Feature Matrix
 
-| Функция / Лимит | Free (навсегда) | Pro |
+| Feature / Limit | Free (Forever) | Pro |
 | :--- | :--- | :--- |
-| Реклама и водяные знаки | Нет | Нет |
-| Базовые режимы: `Backdrop`, `Light Sweep`, `Fill Light`, `VFX Key`, `Calibrate`, `Ambient` | Полный доступ | Полный доступ |
-| Встроенные пресеты (`BUILTIN_PRESETS`) | **10 бесплатных** | **Все 26** (10 free + 16 pro) |
-| Пользовательские медиафайлы (`maxMedia`) | 1 файл | Безлимитно |
-| Пользовательские пресеты (`maxUserPresets`) | 2 пресета | До 48 пресетов |
-| `Window & Gobos` (паттерны теней и солнца) | Превью-демо (`gobos_window_demo`) | Полный доступ |
-| `Teleprompter` (синхронизация и зеркало) | Превью (`teleprompter_preview`) | Полный доступ |
-| `Split Fill`, `Dual Light Sweep`, `Sequencer` | Закрыто (мягкий апселл) | Полный доступ |
-| Паспарту для медиа (`media_matte`) и экспорт пресетов (`presets_export`) | Закрыто | Полный доступ |
+| Ads & watermarks | None | None |
+| Core modes: `Backdrop`, `Light Sweep`, `Fill Light`, `VFX Key`, `Calibrate`, `Ambient` | Full access | Full access |
+| Built-in presets (`BUILTIN_PRESETS`) | **10 free** | **All 26** (10 free + 16 Pro) |
+| Custom media uploads (`maxMedia`) | 1 file | Unlimited |
+| Custom user presets (`maxUserPresets`) | 2 presets | Up to 48 presets |
+| `Window & Gobos` (sunlight & shadow patterns) | Preview demo (`gobos_window_demo`) | Full access |
+| `Teleprompter` (sync & horizontal mirror) | Preview (`teleprompter_preview`) | Full access |
+| `Split Fill`, `Dual Light Sweep`, `Sequencer` | Locked (soft upsell) | Full access |
+| Passe-partout matte (`media_matte`) & preset export (`presets_export`) | Locked | Full access |
 
-### Механика 15-сек live demo, 7-дневного триала и разделения каналов (`store` vs `direct-lan`)
-1. **Мягкий триггер на реальной потребности**: пользователь открывает Pro-пресет, `Window & Gobos` или `Teleprompter`, видит аккуратный экран превью с понятной ценностью.
-2. **15-секундное живое демо (Live Demo)**: перед экраном оплаты любой Pro-режим можно включить на 15 секунд в полном качестве прямо на ТВ, чтобы проверить свет и отражения на реальной сцене. По завершении сцена плавно возвращается к сохранённому Free-состоянию.
-3. **7-Day Free Trial (`$0` на 7 дней, затем `$19.99/год`)**: снимает страх покупки на ТВ-пульте — можно проверить свет прямо на реальной съёмке.
-4. **Разделение каналов оплаты (`store` vs `direct-lan`)**:
-   - **Store-сборки (`isStoreChannel() === true`)**: `tizen`, `webos`, `roku`, `fire-tv`, `android-tv`, `tvos` или наличие `window.AtelierNativeBilling` — оплата и восстановление покупок (`restorePurchases()`) проходят строго через нативный биллинг платформы (`atelier_studio_pro_monthly`, `atelier_studio_pro_yearly`, `atelier_studio_pro_lifetime`). Внешние платёжные QR-коды и поля ввода сторонних кодов скрываются для полного соответствия политикам магазинов.
-   - **Direct-LAN / Web-сборка (`isStoreChannel() === false`)**: локальный веб-пульт по Wi-Fi QR-коду с возможностью активации через лицензионный код.
-5. **Кросс-промо бандлы экосистемы Atelier**: после покупки или на экране `About` мягко предлагаются пакетные сценарии для заведений и студий — **Atelier Venue Pack (Signage + Score)** для кафе, салонов и клубов, а также связка **Studio Pro + Signage** для контент-студий и коворкингов.
-6. **Нулевой навязчивый прессинг**: никаких всплывающих окон во время съёмки и никаких прерываний активной сцены.
+### 15-Second Live Demo, 7-Day Trial & Channel Separation (`store` vs `direct-lan`)
+1. **Soft intent-based trigger**: when a user selects a Pro preset, `Window & Gobos`, or `Teleprompter`, a calm preview dialog explains its concrete studio value.
+2. **15-second live demo**: before the paywall, any Pro mode can be launched for 15 seconds at full quality directly on the TV so users can judge the lighting on their real subject. Afterward, the scene smoothly restores the previous Free state.
+3. **7-Day Free Trial ($0 for 7 days, then $19.99/yr)**: removes hesitation on TV remote checkout so creators can test Pro during a real shoot.
+4. **Channel separation (`store` vs `direct-lan`)**:
+   - **Store builds (`isStoreChannel() === true`)**: `tizen`, `webos`, `roku`, `fire-tv`, `android-tv`, or when `window.AtelierNativeBilling` is present — purchases and `restorePurchases()` flow strictly through native platform billing (`atelier_studio_pro_monthly`, `atelier_studio_pro_yearly`, `atelier_studio_pro_lifetime`). External payment QR codes and third-party license input fields are hidden for full store policy compliance.
+   - **Direct-LAN / Web build (`isStoreChannel() === false`)**: local Wi-Fi QR phone remote with optional license-key activation.
+5. **Atelier ecosystem cross-promotion**: post-purchase and `About` surfaces softly highlight complementary studio/venue bundles — **Atelier Venue Pack (Signage + Score)** for cafés, salons, and venues, and **Studio Pro + Signage** for content studios and coworking spaces.
+6. **Zero intrusive pressure**: no pop-ups during active shoots and no interruptions of a running scene.
 
 ---
 
-## 5. Региональное ценообразование
+## 5. Regional Pricing
 
-Базовая сетка США:
-- **Monthly:** `\$2.99 / mo`
-- **Annual:** `\$19.99 / yr` (`\$1.67 / mo`, экономия **44%** относительно помесячной оплаты)
-- **Lifetime:** `\$29.99` (единовременно)
+US baseline pricing:
+- **Monthly:** `$2.99 / mo`
+- **Annual:** `$19.99 / yr` (`$1.67 / mo`, **44% savings** vs monthly)
+- **Lifetime:** `$29.99` (one-time payment)
 
-| Регион | Monthly | Annual (−44%) | Lifetime | Примечание по ППС / валюте |
+| Region | Monthly | Annual (−44%) | Lifetime | PPP / Currency Note |
 | :--- | :--- | :--- | :--- | :--- |
-| **US** | \$2.99 | \$19.99 | \$29.99 | Базовый прайс |
-| **EU** | €2.99 | €19.99 | €29.99 | С учётом локального НДС (VAT included) |
-| **UK** | £2.49 | £16.99 | £24.99 | Округление под психологический порог |
-| **CIS** | ~\$1.49 (149 ₽ / экв.) | ~\$9.99 (990 ₽ / экв.) | ~\$14.99 (1 490 ₽ / экв.) | Адаптация под ППС (~50% от US) |
-| **LatAm** | ~\$1.79 | ~\$11.99 | ~\$17.99 | Локальные тиры Google Play / Apple (~60% от US) |
-| **Asia / India** | ~\$0.99 (₹89) | ~\$6.99 (₹599) | ~\$10.99 (₹899) | Высокая эластичность спроса (~33–37% от US) |
+| **US** | $2.99 | $19.99 | $29.99 | Baseline pricing |
+| **EU** | €2.99 | €19.99 | €29.99 | VAT included |
+| **UK** | £2.49 | £16.99 | £24.99 | Psychological price points |
+| **CIS** | ~$1.49 | ~$9.99 | ~$14.99 | PPP-adjusted (~50% of US) |
+| **LatAm** | ~$1.79 | ~$11.99 | ~$17.99 | Local Google Play tiers (~60% of US) |
+| **Asia / India** | ~$0.99 | ~$6.99 | ~$10.99 | High elasticity (~33–37% of US) |
 
 ---
 
-## 6. Юнит-экономика и LTV
+## 6. Unit Economics & LTV
 
-### Ключевые допущения
-- **Комиссия сторов:** **15%** (программы малого бизнеса Google Play, Apple App Store Small Business, Amazon Appstore; с учётом эквайринга/промо средняя чистая выручка ≈ 85% от чека).
-- **Инфраструктура и CDN:** близки к **\$0.00 / польз.**, так как сцены рендерятся процедурно на стороне ТВ (Canvas/CSS), а пульт работает по локальному Wi-Fi без облачного стриминга видео.
-- **Структура продаж Pro (ориентир):** 25% Monthly, 50% Annual, 25% Lifetime.
-- **Средний чистый чек первого года (blended net ARPU на платящего):**
-  - Monthly (среднее удержание 5 мес): `\$2.99 × 5 × 0.85 = \$12.71`
-  - Annual: `\$19.99 × 0.85 = \$16.99`
-  - Lifetime: `\$29.99 × 0.85 = \$25.49`
-  - **Взвешенный LTV платящего (Year 1):** `0.25×12.71 + 0.50×16.99 + 0.25×25.49 ≈ \$18.05` (при продлении Annual на 2-й год LTV вырастает до ~\$23–25).
+### Key Assumptions
+- **Store fee:** **15%** (Google Play / Amazon Appstore small-business programs; blended net proceeds ≈ 85% of gross).
+- **Infrastructure & CDN:** near **$0.00 / user**, because all scenes render procedurally on the TV (Canvas/CSS) and the remote operates over local Wi-Fi with zero cloud video streaming.
+- **Target Pro mix:** 25% Monthly, 50% Annual, 25% Lifetime.
+- **Blended Year-1 net ARPU per paying user:**
+  - Monthly (5-month average retention): `$2.99 × 5 × 0.85 = $12.71`
+  - Annual: `$19.99 × 0.85 = $16.99`
+  - Lifetime: `$29.99 × 0.85 = $25.49`
+  - **Weighted Year-1 payer LTV:** `0.25×12.71 + 0.50×16.99 + 0.25×25.49 ≈ $18.05` (with Year-2 Annual renewals, LTV expands to ~$23–25).
 
-### Сценарии выручки (Net, после комиссии 15%)
+### Revenue Scenarios (Net, after 15% store fee)
 
-| Метрика | 1 000 MAU (старт) | 10 000 MAU (рост) | 50 000 MAU (масштаб) |
+| Metric | 1,000 MAU (Launch) | 10,000 MAU (Growth) | 50,000 MAU (Scale) |
 | :--- | :--- | :--- | :--- |
-| Конверсия Free → Pro | 2.0% | 3.5% | 5.0% |
-| Новых/активных платящих | 20 | 350 | 2 500 |
-| **Net Revenue (Year 1 / blended LTV \$18.05)** | **\$361** | **\$6 318** | **\$45 125** |
-| **Чистая маржа (инфраструктура ≈ \$0)** | >95% | >95% | >95% |
+| Free → Pro conversion | 2.0% | 3.5% | 5.0% |
+| Paying users | 20 | 350 | 2,500 |
+| **Net Revenue (Year 1 / blended LTV $18.05)** | **$361** | **$6,318** | **$45,125** |
+| **Gross margin (infra ≈ $0)** | >95% | >95% | >95% |
 
-*Консервативный сценарий (2% на 1K MAU) полностью окупает хостинг и сертификаты; целевой диапазон 3.5–5% на 10K–50K MAU формирует устойчивый высокомаржинальный продукт.*
+*Even the conservative 2% scenario at 1K MAU covers hosting and certificates; reaching 3.5–5% conversion at 10K–50K MAU builds a durable, high-margin product.*
 
 ---
 
-## 7. ASO-стратегия по платформам
+## 7. Platform ASO Strategy
 
-Для каждой площадки адаптируются подзаголовок, скриншоты с D-Pad-фокусом и пул ключевых слов (без упоминания чужих брендов).
+Each storefront tailors its subtitle, D-pad-focused screenshots, and keyword pool (with zero third-party brand names).
 
-| Платформа | Фокус позиционирования | Основные ключевые слова (EN) |
+| Platform | Positioning Focus | Primary Keywords (EN) |
 | :--- | :--- | :--- |
-| **Google Play TV (Android TV)** | Универсальная ТВ-студия + QR-пульт с телефона | `studio light tv`, `chroma key tv`, `softbox screen`, `fill light 2700k 6500k`, `product photography sweep`, `teleprompter tv`, `smpte calibration`, `ambient clock` |
-| **Amazon Fire TV** | Простой домашний свет и фон для стримеров и продавцов | `photo studio background`, `green screen tv`, `video call backdrop`, `warm light panel`, `window shadow gobo`, `desk lamp tv`, `focus timer` |
-| **Apple TV (tvOS)** | Эстетика, минимализм, OLED-безопасные интерьерные сцены | `minimalist studio light`, `aesthetic tv backdrop`, `pastel ambient clock`, `kelvin fill light`, `tv calibration bars`, `teleprompter mirror`, `gallery screen` |
-| **Samsung Tizen** | Интерьерный свет и профессиональная калибровка 4K/OLED | `ambient mode light`, `art gallery clock`, `monitor calibration`, `soft studio backdrop`, `light sweep reflection`, `gobo shadows`, `smpte test pattern` |
-| **LG webOS** | Безопасный свет для OLED (OLED Guard) и VFX-инструменты | `oled safe studio`, `chroma key screen`, `18 grey reference`, `color temperature panel`, `video background tv`, `quiet ambient clock`, `safe zone grid` |
-| **Roku** | Мгновенный запуск с пульта для фото, звонков и уюта | `soft light screen`, `photo backdrop tv`, `green screen studio`, `warm ambient light`, `clock screensaver`, `fill light panel`, `studio sweep` |
+| **Google Play TV (Android TV)** | All-in-one TV studio + QR phone remote | `studio light tv`, `chroma key tv`, `softbox screen`, `fill light 2700k 6500k`, `product photography sweep`, `teleprompter tv`, `smpte calibration`, `ambient clock` |
+| **Amazon Fire TV** | Easy home lighting & backdrop for creators and sellers | `photo studio background`, `green screen tv`, `video call backdrop`, `warm light panel`, `window shadow gobo`, `desk lamp tv`, `focus timer` |
+| **Samsung Tizen** | Ambient interior light & 4K/OLED display calibration | `ambient mode light`, `art gallery clock`, `monitor calibration`, `soft studio backdrop`, `light sweep reflection`, `gobo shadows`, `smpte test pattern` |
+| **LG webOS** | OLED-safe lighting (OLED Guard) & VFX tools | `oled safe studio`, `chroma key screen`, `18 grey reference`, `color temperature panel`, `video background tv`, `quiet ambient clock`, `safe zone grid` |
+| **Roku** | Instant remote launch for photos, calls & calm interiors | `soft light screen`, `photo backdrop tv`, `green screen studio`, `warm ambient light`, `clock screensaver`, `fill light panel`, `studio sweep` |
 
 ---
 
-## 8. Чеклист безопасности политик магазинов
+## 8. Store Policy Safety Checklist
 
-- [x] **Без чужих брендов и товарных знаков:** в названии, описании, пресетах и UI отсутствуют упоминания сторонних брендов ТВ, софта и фототехники (например, *Photoshop*, *Elgato*, *Nanlite*, *Aputure*, *Sony* и т.д.).
-- [x] **Защита от Repetitive Content / клонов:** единое многофункциональное студийное приложение (8 режимов + QR-пульт), а не серия однотипных программ «зелёный экран», «синий экран», «белый экран».
-- [x] **Без межстраничной рекламы на ТВ:** нулевая рекламная нагрузка (0 interstitial, 0 banner, 0 rewarded video), особенно критично для правил Google Play TV / Apple TV / Roku.
-- [x] **Предупреждение OLED Guard:** встроенная защита и уведомление о бережном отношении к OLED-панелям (деликатный сдвиг пикселей и рекомендации по длительной статичной яркости в `Calibrate`, `Fill Light`, `Ambient`).
-- [x] **Прозрачная подписка:** на экране оплаты чётко указаны цена, период, экономия (−44% на Annual), условия 7-дневного триала (`Then $19.99/yr or cancel anytime`) и простая отмена в настройках магазина.
-- [x] **Нативный биллинг платформ (`store` vs `direct-lan`):** в стор-сборках (`isStoreChannel() === true`) покупки и восстановление (`restorePurchases()`) проходят строго через официальный биллинг соответствующего стора; внешние QR/коды скрыты, а в `direct-lan`/web-сборке доступен локальный сценарий активации.
-- [x] **Локальная приватность (Zero-Cloud):** пользовательские фото и тексты телесуфлёра обрабатываются локально в домашней сети, без сбора лишних персональных данных.
+- [x] **Zero third-party brands or trademarks:** names, descriptions, presets, and UI omit third-party TV, software, and lighting brand names.
+- [x] **Protection against Repetitive Content policies:** a single multi-mode studio app (8 modes + QR remote), not separate single-color utility clones.
+- [x] **Zero interstitial ads on TV:** zero ad load (0 interstitial, 0 banner, 0 rewarded video), critical for Google Play TV / Roku certification.
+- [x] **OLED Guard notice:** built-in pixel micro-shift and guidance for long static bright scenes in `Calibrate`, `Fill Light`, and `Ambient`.
+- [x] **Transparent subscription terms:** paywall clearly displays price, billing period, annual savings (−44%), 7-day trial terms (`Then $19.99/yr or cancel anytime`), and cancellation via store settings.
+- [x] **Native platform billing (`store` vs `direct-lan`):** store builds (`isStoreChannel() === true`) process purchases and `restorePurchases()` exclusively through official platform billing; external QR/license inputs are hidden in store channels and reserved for `direct-lan`/web builds.
+- [x] **Local-first privacy (Zero-Cloud):** user media and teleprompter scripts stay on the local home network with zero unnecessary personal data collection.
