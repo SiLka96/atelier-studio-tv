@@ -28,20 +28,25 @@ def make_ar_member(name, data, mtime=None):
 
 
 def make_tar_gz(entries):
-    """entries: list of (arcname, bytes_data, mode)."""
+    """entries: list of (arcname, bytes_data_or_None, mode). None writes a directory entry."""
     buf = io.BytesIO()
     now = int(time.time())
     with tarfile.open(fileobj=buf, mode="w:gz", format=tarfile.GNU_FORMAT) as tf:
         for arcname, data, mode in entries:
             ti = tarfile.TarInfo(name=arcname)
-            ti.size = len(data)
             ti.mtime = now
             ti.mode = mode
             ti.uid = 0
             ti.gid = 0
             ti.uname = "root"
             ti.gname = "root"
-            tf.addfile(ti, io.BytesIO(data))
+            if data is None:
+                ti.type = tarfile.DIRTYPE
+                ti.size = 0
+                tf.addfile(ti)
+            else:
+                ti.size = len(data)
+                tf.addfile(ti, io.BytesIO(data))
     return buf.getvalue()
 
 
@@ -66,6 +71,8 @@ def collect_dir_files(base_dir, exclude_dirs=None, exclude_exts=None):
 
 
 def build_webos_ipk():
+    import json
+
     out_path = os.path.join(RELEASES, f"{APP_ID}_{VERSION}_all.ipk")
     source_dir = os.path.join(ROOT, "dist", "webos")
     if not os.path.isdir(source_dir) or not os.listdir(source_dir):
@@ -82,22 +89,52 @@ def build_webos_ipk():
         with open(abs_p, "rb") as f:
             app_files[rel_p] = f.read()
 
+    pkginfo_bytes = (
+        json.dumps({"id": APP_ID, "version": VERSION, "app": APP_ID}, indent=2) + "\n"
+    ).encode("utf-8")
+
+    installed_size = sum(len(v) for v in app_files.values()) + len(pkginfo_bytes)
     control_txt = (
         f"Package: {APP_ID}\n"
         f"Version: {VERSION}\n"
         f"Section: misc\n"
         f"Priority: optional\n"
         f"Architecture: all\n"
-        f"Installed-Size: {sum(len(v) for v in app_files.values()) // 1024 + 1}\n"
-        f"Maintainer: Atelier Studio <rudenko.slk@gmail.com>\n"
-        f"Description: Calm matte ambient wallpaper, studio fill light, gobos and VFX calibration display for LG webOS Smart TV.\n"
+        f"Installed-Size: {installed_size}\n"
+        f"Maintainer: N/A <nobody@example.com>\n"
+        f"Description: This is a webOS application.\n"
+        f"webOS-Package-Format-Version: 2\n"
+        f"webOS-Packager-Version: x.y.x\n"
     ).encode("utf-8")
 
-    control_tgz = make_tar_gz([("./control", control_txt, 0o644)])
+    control_tgz = make_tar_gz([("control", control_txt, 0o644)])
 
-    data_entries = []
+    app_base = f"usr/palm/applications/{APP_ID}"
+    pkg_base = f"usr/palm/packages/{APP_ID}"
+    nested_dirs = set()
+    for rel_p in app_files.keys():
+        parts = rel_p.split("/")[:-1]
+        cur = app_base
+        for part in parts:
+            cur = f"{cur}/{part}"
+            nested_dirs.add(cur)
+
+    data_entries = [
+        ("usr", None, 0o755),
+        ("usr/palm", None, 0o755),
+        ("usr/palm/applications", None, 0o755),
+        (app_base, None, 0o755),
+    ]
+    for d in sorted(nested_dirs):
+        data_entries.append((d, None, 0o755))
+    data_entries.extend([
+        ("usr/palm/packages", None, 0o755),
+        (pkg_base, None, 0o755),
+    ])
     for rel_p in sorted(app_files.keys()):
-        data_entries.append((f"./usr/palm/applications/{APP_ID}/{rel_p}", app_files[rel_p], 0o644))
+        data_entries.append((f"{app_base}/{rel_p}", app_files[rel_p], 0o644))
+    data_entries.append((f"{pkg_base}/packageinfo.json", pkginfo_bytes, 0o644))
+
     data_tgz = make_tar_gz(data_entries)
 
     debian_binary = b"2.0\n"

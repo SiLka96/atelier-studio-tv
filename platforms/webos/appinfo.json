@@ -9,5 +9,6 @@
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
   "bgColor": "#EAE7E1",
-  "disableBackHistoryAPI": true
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
 }
